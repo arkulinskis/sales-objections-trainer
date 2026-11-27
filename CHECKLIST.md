@@ -16,7 +16,7 @@ answer, hear the model answer, take notes), voice everything with a local AI mod
 ## Voice
 - [x] A/B of 12 Kokoro male voices + 6 Chatterbox clones, scored with UTMOS + Whisper: Chatterbox imitating am_puck wins (4.52)
 - [x] Free ten voiced (20 clips) and shipped in the app (`theme/assets/vo`)
-- [ ] All 2,000 clips: rendering in the background (`voices/render.py`, resumable, every chunk Whisper-checked)
+- [ ] All 2,000 clips: rendering in the background (`voices/render.py`, resumable, every chunk Whisper-checked; ~160 of 2,000 done on 2026-11-27, about a day to go)
 - [x] Upload script for the private Cloudflare R2 bucket (`tools/upload_r2.py`); the user creates the bucket + key
 
 ## App (native Anvil Forms)
@@ -30,8 +30,8 @@ answer, hear the model answer, take notes), voice everything with a local AI mod
 - [x] Screenshots read and fixed (layout gaps, centred buttons, category order, numbers, contrast)
 
 ## Ship
-- [ ] GitHub repo + push, SEO push, App Board sync
+- [x] GitHub repo + push, SEO push, App Board sync
 - [x] Prepsto feedback link `zp7q4xj` (arkulinskis@gmail.com invited)
-- [ ] graphify code graph
-- [ ] Pitch video (/app-video) + 5 reels (/app-reels)
-- [ ] Hand-over: Anvil steps, R2 + Stripe steps, assumptions
+- [x] graphify code graph (graphify-out/, 1,261 nodes)
+- [x] Pitch video (1:30, salesobjections-video/) + 5 reels (app-reels/salesobjections-1..5), not uploaded
+- [x] Hand-over: Anvil steps, R2 + Stripe steps, assumptions
