@@ -16,7 +16,7 @@ answer, hear the model answer, take notes), voice everything with a local AI mod
 ## Voice
 - [x] A/B of 12 Kokoro male voices + 6 Chatterbox clones, scored with UTMOS + Whisper: Chatterbox imitating am_puck wins (4.52)
 - [x] Free ten voiced (20 clips) and shipped in the app (`theme/assets/vo`)
-- [ ] All 2,000 clips: rendering in the background (`voices/render.py`, resumable, every chunk Whisper-checked; ~160 of 2,000 done on 2026-11-27, about a day to go)
+- [ ] All 2,000 clips: rendering in the background (`voices/render.py`, resumable, every chunk Whisper-checked; 261 of 2,000 done when it crashed on a Chatterbox leak on 2026-11-27; fixed in render.py and resumed, several hours to go)
 - [x] Upload script for the private Cloudflare R2 bucket (`tools/upload_r2.py`); the user creates the bucket + key
 
 ## App (native Anvil Forms)
