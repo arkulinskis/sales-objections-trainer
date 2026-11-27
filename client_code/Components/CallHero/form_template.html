@@ -1,0 +1,39 @@
+---
+custom_component: true
+properties:
+- default_value: VAL-001
+  description: The free objection whose clips the Hear it button plays
+  name: oid
+  type: string
+toolbox_item:
+  group: Sales Objections Trainer
+  title: Landing hero (call to signature)
+---
+<div class="ch" aria-label="An objection on a video call, your recorded answer, and the signed order form">
+  <div class="ch-card ch-call">
+    <div class="ch-who">
+      <span class="ch-av" aria-hidden="true">MB</span>
+      <div><b>Marcus Bell, CFO</b><small><i class="ic ic-video"></i>Video call · proposal review</small></div>
+      <span class="ch-live">Objection</span>
+    </div>
+    <p class="ch-quote">“I see features and I see a price. What I don't see is the return. Where's the ROI?”</p>
+  </div>
+
+  <div class="ch-card ch-you">
+    <div class="ch-you-top"><span class="ch-dot" aria-hidden="true"></span><b>Your answer</b><span class="ch-time">0:32</span></div>
+    <div class="ch-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="ch-model"><i class="ic ic-headphones"></i>Model answer: “Let me use your numbers rather than ours...”</p>
+  </div>
+
+  <div class="ch-card ch-deal">
+    <div class="ch-deal-top"><i class="ic ic-doc"></i><b>Order form</b><small>60 seats · 12 months</small></div>
+    <svg class="ch-sign" viewBox="0 0 240 60" aria-hidden="true"><path d="M6 44c14-22 24-30 30-26s-8 26-2 26 16-30 24-30-4 24 4 24 10-14 16-14 2 12 10 12 18-20 30-20 6 16 16 16 26-10 40-12 30 0 52-4"/></svg>
+    <div class="ch-line"><span>Signed, Corvane Logistics</span></div>
+    <span class="ch-stamp" aria-hidden="true">Signed</span>
+  </div>
+
+  <div class="ch-play">
+    <anvil-component type="Button" name="hear_button" prop:text="Hear this objection" prop:role='["btn", "btn-primary", "ic-play"]'></anvil-component>
+    <anvil-component type="Label" name="hear_label" prop:role='["ch-hear"]'></anvil-component>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap hm">
+      <div class="ui-page-head">
+        <div>
+          <anvil-component type="Label" name="hello" prop:role='["page-title"]' prop:text="Today"></anvil-component>
+          <anvil-component type="Label" name="stats" prop:role='["hm-stats"]'></anvil-component>
+        </div>
+        <a class="ui-btn" href="#library"><i class="ic ic-grid"></i>Browse the library</a>
+      </div>
+
+      <div class="hm-grid">
+        <div class="hm-main">
+          <section class="ui-card hm-due">
+            <div class="ui-row between">
+              <h2>Due for review</h2>
+              <anvil-component type="Label" name="due_count" prop:role='["hm-big"]'></anvil-component>
+            </div>
+            <anvil-component type="Label" name="due_text" prop:role='["muted-text"]'></anvil-component>
+            <div class="ui-row">
+              <anvil-component type="Button" name="due_button" prop:text="Start the review run" prop:role='["btn", "btn-primary", "ic-headphones"]'></anvil-component>
+              <a class="ui-btn ghost" href="#review">See the list</a>
+            </div>
+          </section>
+
+          <section class="hm-next">
+            <div class="ui-row between">
+              <h2>Next up</h2>
+              <anvil-component type="Button" name="new_button" prop:text="Run 10 new ones" prop:role='["btn", "btn-sm", "ic-mic"]'></anvil-component>
+            </div>
+            <anvil-component type="RepeatingPanel" name="next_panel" prop:item_template="Sales_Objections_Trainer.Items.ObjectionCard" prop:role='["lb-grid", "hm-cards"]'></anvil-component>
+            <anvil-component type="Label" name="done_text" prop:role='["msg-note"]' prop:text="You've practised every objection you can open. Review keeps them sharp."></anvil-component>
+          </section>
+
+          <section class="hm-cats-wrap">
+            <h2>Progress by category</h2>
+            <p class="muted small">Practised in light red, mastered (box 4 or 5 in your review boxes) in red. Pick a category to drill it.</p>
+            <anvil-component type="RepeatingPanel" name="cats_panel" prop:item_template="Sales_Objections_Trainer.Items.CatBar" prop:role='["hm-cats"]'></anvil-component>
+          </section>
+        </div>
+
+        <aside class="hm-side">
+          <div class="ui-card hm-pack" anvil:name="pack_card">
+            <h3>You're practising the free ten</h3>
+            <anvil-component type="Label" name="pack_text" prop:role='["muted-text"]'></anvil-component>
+            <a class="ui-btn primary sm" href="#pack">See the full pack</a>
+          </div>
+          <div class="ui-card hm-notes">
+            <div class="ui-row between"><h3>Recent notes</h3><a class="small" href="#review/notes">All notes</a></div>
+            <anvil-component type="RepeatingPanel" name="notes_panel" prop:item_template="Sales_Objections_Trainer.Items.NoteRow"></anvil-component>
+            <anvil-component type="Label" name="no_notes" prop:role='["fine-print"]' prop:text="Notes you write on an objection show up here."></anvil-component>
+          </div>
+          <div class="ui-card hm-tip">
+            <h3>Ten minutes a day</h3>
+            <p class="muted small">Start the review run with headphones on and switch on hands-free on the first objection. The buyer talks, you answer, the model answer plays, you rate it, and the next one starts. Ten objections take about ten minutes.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,17 @@
+<div class="tq-host">
+  <details class="tq" anvil:name="box" anvil:dom-node="details">
+    <summary>
+      <anvil-component type="Label" name="name" prop:role='["tq-name"]' bind:text="self.item['name']"></anvil-component>
+      <anvil-component type="Label" name="school" prop:role='["tq-school"]' bind:text="self.item['school']"></anvil-component>
+    </summary>
+    <div class="tq-body">
+      <anvil-component type="Label" name="what" prop:role='["tq-what"]' bind:text="self.item['what']"></anvil-component>
+      <div class="tq-when"><b>When to use it</b><anvil-component type="Label" name="when" bind:text="self.item['when']"></anvil-component></div>
+      <anvil-component type="RepeatingPanel" name="steps_panel" prop:item_template="Sales_Objections_Trainer.Items.Bullet" prop:role='["tq-steps"]'></anvil-component>
+      <figure class="tq-example"><anvil-component type="Label" name="example" prop:role='["t"]'></anvil-component></figure>
+      <div class="tq-when"><b>Watch out</b><anvil-component type="Label" name="pitfall" bind:text="self.item['pitfall']"></anvil-component></div>
+      <anvil-component type="Label" name="sources" prop:role='["fine-print"]'></anvil-component>
+      <a class="ui-btn sm" anvil:name="practise_link"><i class="ic ic-mic"></i><anvil-component type="Label" name="practise_text" prop:role='["t"]'></anvil-component></a>
+    </div>
+  </details>
+</div>

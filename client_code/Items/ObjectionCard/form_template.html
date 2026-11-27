@@ -1,0 +1,13 @@
+<div class="oc-host">
+  <a class="oc" anvil:name="card">
+    <div class="oc-top">
+      <anvil-component type="Label" name="cat" prop:role='["oc-cat"]'></anvil-component>
+      <anvil-component type="Label" name="free_badge" prop:text="Free" prop:role='["badge", "badge-good"]'></anvil-component>
+      <anvil-component type="Label" name="lock_badge" prop:text="Full pack" prop:role='["oc-lock"]'></anvil-component>
+      <anvil-component type="Label" name="extra" prop:role='["oc-extra"]'></anvil-component>
+    </div>
+    <anvil-component type="Label" name="line" prop:role='["oc-line"]'></anvil-component>
+    <anvil-component type="Label" name="situation" prop:role='["oc-sit"]' bind:text="self.item['situation']"></anvil-component>
+    <anvil-component type="Label" name="facts" prop:role='["oc-facts"]'></anvil-component>
+  </a>
+</div>

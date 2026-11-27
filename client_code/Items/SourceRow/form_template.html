@@ -1,0 +1,7 @@
+<div class="sr-host">
+  <a class="srow" anvil:name="link" target="_blank" rel="noopener">
+    <anvil-component type="Label" name="num" prop:role='["srow-n"]'></anvil-component>
+    <anvil-component type="Label" name="title" prop:role='["srow-t"]' bind:text="self.item['title']"></anvil-component>
+    <anvil-component type="Label" name="pub" prop:role='["fine-print"]' bind:text="self.item.get('publisher', '')"></anvil-component>
+  </a>
+</div>

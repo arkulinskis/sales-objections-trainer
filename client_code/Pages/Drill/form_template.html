@@ -1,0 +1,129 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap dr">
+      <div class="dr-top">
+        <a class="dr-back" href="#library"><i class="ic ic-back"></i><span>Library</span></a>
+        <anvil-component type="Label" name="queue_label" prop:role='["dr-queue"]'></anvil-component>
+      </div>
+
+      <div class="dr-grid">
+        <div class="dr-main">
+          <header class="dr-head">
+            <div class="dr-chips">
+              <anvil-component type="Label" name="cat_chip" prop:role='["chip", "chip-red"]'></anvil-component>
+              <anvil-component type="Label" name="medium_chip" prop:role='["chip"]'></anvil-component>
+              <anvil-component type="Label" name="deal_chip" prop:role='["chip"]'></anvil-component>
+              <anvil-component type="Label" name="persona_chip" prop:role='["chip"]'></anvil-component>
+              <anvil-component type="Label" name="level_chip" prop:role='["chip"]'></anvil-component>
+            </div>
+            <anvil-component type="Label" name="title_label" prop:role='["dr-id"]'></anvil-component>
+            <anvil-component type="Label" name="situation" prop:role='["dr-situation"]'></anvil-component>
+          </header>
+
+          <div class="dr-steps" anvil:name="open_part">
+            <section class="ui-card dr-step dr-buyer">
+              <div class="dr-step-head"><span class="dr-num">1</span><h2>The buyer says</h2></div>
+              <div class="ui-row">
+                <anvil-component type="Button" name="hear_button" prop:text="Hear the objection" prop:role='["btn", "btn-primary", "btn-lg", "ic-play"]'></anvil-component>
+                <anvil-component type="Button" name="words_button" prop:text="Hide the words" prop:role='["btn", "btn-ghost", "btn-sm", "ic-eye"]'></anvil-component>
+              </div>
+              <anvil-component type="Label" name="objection_text" prop:role='["dr-quote"]'></anvil-component>
+              <anvil-component type="CheckBox" name="phone_check" prop:text="Phone-line sound" prop:role='["dr-check"]'></anvil-component>
+            </section>
+
+            <section class="ui-card dr-step dr-you">
+              <div class="dr-step-head"><span class="dr-num">2</span><h2>Your answer</h2></div>
+              <p class="muted small dr-hint">Answer out loud, as if the buyer were in front of you. Your recordings stay in this browser.</p>
+              <div class="dr-rec">
+                <anvil-component type="Button" name="rec_button" prop:text="Record my answer" prop:role='["btn", "btn-primary", "ic-mic"]'></anvil-component>
+                <canvas class="dr-meter" anvil:dom-node="meter" aria-hidden="true"></canvas>
+                <anvil-component type="Label" name="rec_label" prop:role='["dr-timer"]'></anvil-component>
+              </div>
+              <anvil-component type="RepeatingPanel" name="takes_panel" prop:item_template="Sales_Objections_Trainer.Items.TakeRow" prop:role='["dr-takes"]'></anvil-component>
+              <div anvil:name="written_part" class="dr-written">
+                <label class="ui-field"><span>Or type your written reply</span>
+                  <anvil-component type="TextArea" name="typed_box" prop:placeholder="Write the reply you would send" prop:height="120"></anvil-component>
+                </label>
+              </div>
+            </section>
+
+            <section class="ui-card dr-step dr-model">
+              <div class="dr-step-head"><span class="dr-num">3</span><h2>What works</h2></div>
+              <anvil-component type="Button" name="reveal_button" prop:text="Hear the model answer" prop:role='["btn", "btn-primary", "ic-headphones"]'></anvil-component>
+              <div anvil:name="model_part" class="dr-model-body">
+                <anvil-component type="Label" name="response_text" prop:role='["dr-answer"]'></anvil-component>
+                <div class="ui-row">
+                  <anvil-component type="Button" name="replay_button" prop:text="Play it again" prop:role='["btn", "btn-sm", "ic-play"]'></anvil-component>
+                  <anvil-component type="RepeatingPanel" name="tech_panel" prop:item_template="Sales_Objections_Trainer.Items.TechChip" prop:role='["contents"]'></anvil-component>
+                </div>
+                <dl class="dr-facts">
+                  <div><dt>Why it works</dt><dd><anvil-component type="Label" name="why_text"></anvil-component></dd></div>
+                  <div><dt>The next step it asks for</dt><dd><anvil-component type="Label" name="next_text"></anvil-component></dd></div>
+                  <div><dt>Avoid</dt><dd><anvil-component type="Label" name="avoid_text"></anvil-component></dd></div>
+                  <div><dt><anvil-component type="Label" name="tip_title" prop:role='["t"]'></anvil-component></dt><dd><anvil-component type="Label" name="tip_text"></anvil-component></dd></div>
+                </dl>
+                <anvil-component type="Label" name="missing_text" prop:role='["msg-note"]' prop:text="The answers of the full pack haven't been imported yet. An admin can load them in Admin, Pack."></anvil-component>
+              </div>
+            </section>
+
+            <section class="ui-card dr-step dr-rate" anvil:name="rate_part">
+              <div class="dr-step-head"><span class="dr-num">4</span><h2>How close was your answer?</h2></div>
+              <div class="dr-rates">
+                <anvil-component type="Button" name="nailed_button" prop:text="Nailed it" prop:role='["btn", "rate-good", "ic-check"]'></anvil-component>
+                <anvil-component type="Button" name="close_button" prop:text="Close" prop:role='["btn", "rate-mid", "ic-target"]'></anvil-component>
+                <anvil-component type="Button" name="missed_button" prop:text="Missed it" prop:role='["btn", "rate-bad", "ic-refresh"]'></anvil-component>
+              </div>
+              <anvil-component type="Label" name="rate_result" prop:role='["msg-note"]'></anvil-component>
+              <div class="ui-row">
+                <anvil-component type="Button" name="next_button" prop:text="Next objection" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component>
+              </div>
+            </section>
+          </div>
+
+          <section class="ui-card dr-locked" anvil:name="locked_part">
+            <i class="ic ic-lock"></i>
+            <h2>This one is in the full pack</h2>
+            <anvil-component type="Label" name="locked_quote" prop:role='["dr-quote"]'></anvil-component>
+            <anvil-component type="Label" name="locked_text" prop:role='["muted-text"]'></anvil-component>
+            <div class="ui-row">
+              <a class="ui-btn primary" href="#pack">See the full pack <i class="ic ic-arrow"></i></a>
+              <anvil-component type="Button" name="free_button" prop:text="Practise a free one" prop:role='["btn"]'></anvil-component>
+            </div>
+          </section>
+
+          <section class="ui-empty" anvil:name="missing_part">
+            <i class="ic ic-search"></i>
+            <h2>We couldn't find that objection</h2>
+            <p>It may have been renumbered. Pick another one from the library.</p>
+            <a class="ui-btn primary" href="#library">Open the library</a>
+          </section>
+        </div>
+
+        <aside class="dr-side" anvil:name="side_part">
+          <div class="ui-card dr-notes">
+            <div class="ui-row between">
+              <h3>Your notes</h3>
+              <anvil-component type="Button" name="star_button" prop:text="Star" prop:role='["btn", "btn-sm", "btn-ghost", "ic-star"]'></anvil-component>
+            </div>
+            <div anvil:name="notes_member">
+              <label class="ui-field"><span class="sr-only">Your notes on this objection</span>
+                <anvil-component type="TextArea" name="note_box" prop:placeholder="What tripped you up? Which line will you steal? Notes save as you type." prop:height="170"></anvil-component>
+              </label>
+              <anvil-component type="Label" name="note_status" prop:role='["fine-print"]'></anvil-component>
+            </div>
+            <div anvil:name="notes_guest" class="dr-guest">
+              <p class="muted small">Create a free account to keep notes, star objections and have the ones you miss come back for review.</p>
+              <a class="ui-btn primary sm" href="#auth/signup">Create a free account</a>
+            </div>
+          </div>
+          <div class="ui-card dr-auto">
+            <h3>Hands-free run</h3>
+            <p class="muted small">The buyer speaks, you hear a beep, you answer. When you stop talking, the model answer plays. Rate it and the next objection starts on its own.</p>
+            <anvil-component type="Button" name="auto_button" prop:text="Start hands-free" prop:role='["btn", "btn-block", "ic-headphones"]'></anvil-component>
+            <anvil-component type="Label" name="auto_label" prop:role='["fine-print"]'></anvil-component>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

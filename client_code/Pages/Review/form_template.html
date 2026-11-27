@@ -1,0 +1,46 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap rv">
+      <div class="ui-page-head">
+        <div>
+          <anvil-component type="Label" name="title" prop:role='["page-title"]' prop:text="Review"></anvil-component>
+          <p class="muted">Missed ones come back in ten minutes, close ones in hours, nailed ones in days and then weeks.</p>
+        </div>
+      </div>
+      <nav class="ui-tabs">
+        <a href="#review/due" anvil:name="tab_due"><i class="ic ic-refresh"></i><anvil-component type="Label" name="due_tab_text" prop:role='["t"]'></anvil-component></a>
+        <a href="#review/starred" anvil:name="tab_starred"><i class="ic ic-star"></i><anvil-component type="Label" name="star_tab_text" prop:role='["t"]'></anvil-component></a>
+        <a href="#review/notes" anvil:name="tab_notes"><i class="ic ic-note"></i><anvil-component type="Label" name="notes_tab_text" prop:role='["t"]'></anvil-component></a>
+      </nav>
+
+      <div anvil:name="list_part">
+        <div class="ui-row between rv-bar">
+          <anvil-component type="Label" name="list_text" prop:role='["muted-text"]'></anvil-component>
+          <anvil-component type="Button" name="run_button" prop:text="Run them all" prop:role='["btn", "btn-primary", "ic-headphones"]'></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="list_panel" prop:item_template="Sales_Objections_Trainer.Items.ObjectionCard" prop:role='["lb-grid"]'></anvil-component>
+        <div class="ui-empty" anvil:name="list_empty">
+          <i class="ic ic-check"></i>
+          <anvil-component type="Label" name="empty_title" prop:role='["empty-title"]'></anvil-component>
+          <anvil-component type="Label" name="empty_text" prop:role='["muted-text"]'></anvil-component>
+          <a class="ui-btn primary" href="#library">Practise something new</a>
+        </div>
+      </div>
+
+      <div anvil:name="notes_part">
+        <div class="ui-row rv-bar">
+          <label class="ui-field rv-search"><span class="sr-only">Search your notes</span>
+            <anvil-component type="TextBox" name="search_box" prop:placeholder="Search your notes"></anvil-component>
+          </label>
+          <anvil-component type="Button" name="export_button" prop:text="Download as Markdown" prop:role='["btn", "ic-download"]'></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="notes_panel" prop:item_template="Sales_Objections_Trainer.Items.NoteRow" prop:role='["rv-notes"]'></anvil-component>
+        <div class="ui-empty" anvil:name="notes_empty">
+          <i class="ic ic-note"></i>
+          <h2>No notes yet</h2>
+          <p>While you practise an objection, write what tripped you up or the line you want to steal. It saves as you type.</p>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

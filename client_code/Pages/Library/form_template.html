@@ -1,0 +1,57 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap lb">
+      <div class="ui-page-head">
+        <div>
+          <anvil-component type="Label" name="title" prop:role='["page-title"]' prop:text="Objection library"></anvil-component>
+          <anvil-component type="Label" name="lead" prop:role='["page-lead"]'></anvil-component>
+        </div>
+        <div class="ui-row">
+          <anvil-component type="Button" name="random_button" prop:text="Surprise me" prop:role='["btn", "ic-shuffle"]'></anvil-component>
+          <anvil-component type="Button" name="run_button" prop:text="Practise these" prop:role='["btn", "btn-primary", "ic-mic"]'></anvil-component>
+        </div>
+      </div>
+
+      <div class="lb-filters ui-card tight">
+        <label class="ui-field lb-search"><span class="sr-only">Search objections</span>
+          <anvil-component type="TextBox" name="search_box" prop:placeholder="Search: budget, liability cap, renewal, procurement..." prop:role='["lb-q"]'></anvil-component>
+        </label>
+        <div class="lb-selects">
+          <anvil-component type="DropDown" name="cat_drop" prop:role='["lb-drop"]'></anvil-component>
+          <anvil-component type="DropDown" name="deal_drop" prop:role='["lb-drop"]'></anvil-component>
+          <anvil-component type="DropDown" name="medium_drop" prop:role='["lb-drop"]'></anvil-component>
+          <anvil-component type="DropDown" name="persona_drop" prop:role='["lb-drop"]'></anvil-component>
+        </div>
+        <div class="lb-row2">
+          <div class="ui-seg" role="group" aria-label="Difficulty">
+            <anvil-component type="Button" name="lv_all" prop:text="Any level" prop:role='["seg"]'></anvil-component>
+            <anvil-component type="Button" name="lv_1" prop:text="Common" prop:role='["seg"]'></anvil-component>
+            <anvil-component type="Button" name="lv_2" prop:text="Tricky" prop:role='["seg"]'></anvil-component>
+            <anvil-component type="Button" name="lv_3" prop:text="Hard" prop:role='["seg"]'></anvil-component>
+          </div>
+          <anvil-component type="CheckBox" name="free_check" prop:text="Free only" prop:role='["lb-check"]'></anvil-component>
+          <anvil-component type="Label" name="tech_label" prop:role='["chip", "chip-red"]'></anvil-component>
+          <anvil-component type="Button" name="clear_button" prop:text="Clear filters" prop:role='["btn", "btn-ghost", "btn-sm", "ic-x"]'></anvil-component>
+        </div>
+      </div>
+
+      <anvil-component type="Label" name="count_label" prop:role='["lb-count"]'></anvil-component>
+      <anvil-component type="RepeatingPanel" name="results" prop:item_template="Sales_Objections_Trainer.Items.ObjectionCard" prop:role='["lb-grid"]'></anvil-component>
+      <div class="ui-empty" anvil:name="empty">
+        <i class="ic ic-search"></i>
+        <h2>No objection matches all of that</h2>
+        <p>Try fewer filters or a shorter search word.</p>
+      </div>
+      <div class="lb-more">
+        <anvil-component type="Button" name="more_button" prop:text="Show more" prop:role='["btn"]'></anvil-component>
+      </div>
+      <div class="lb-upsell" anvil:name="upsell">
+        <div>
+          <h2>Unlock every answer</h2>
+          <anvil-component type="Label" name="upsell_text" prop:role='["muted-text"]'></anvil-component>
+        </div>
+        <a class="ui-btn primary" href="#pack">See the full pack <i class="ic ic-arrow"></i></a>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

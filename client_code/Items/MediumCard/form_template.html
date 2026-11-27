@@ -1,0 +1,9 @@
+<div class="md-host">
+  <article class="ui-card md">
+    <div class="md-head"><i class="ic" anvil:dom-node="icon"></i><anvil-component type="Label" name="name" prop:role='["md-name"]' bind:text="self.item['name']"></anvil-component></div>
+    <anvil-component type="Label" name="summary" prop:role='["md-sum"]' bind:text="self.item['summary']"></anvil-component>
+    <anvil-component type="RepeatingPanel" name="do_panel" prop:item_template="Sales_Objections_Trainer.Items.Bullet"></anvil-component>
+    <anvil-component type="RepeatingPanel" name="dont_panel" prop:item_template="Sales_Objections_Trainer.Items.Bullet"></anvil-component>
+    <a class="md-link" anvil:name="link"><anvil-component type="Label" name="link_text" prop:role='["t"]'></anvil-component></a>
+  </article>
+</div>

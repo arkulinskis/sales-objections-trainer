@@ -1,0 +1,44 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pb">
+      <div class="pb-head">
+        <anvil-component type="Label" name="title" prop:role='["page-title"]' prop:text="The objection playbook"></anvil-component>
+        <p class="pb-lead">What the research says about handling objections in software, SaaS and services deals: the principles, the techniques the model answers use, and how each medium changes the job. Every claim links to its source.</p>
+        <nav class="pb-jump" aria-label="On this page">
+          <a href="#playbook/principles">Principles</a>
+          <a href="#playbook/techniques">Techniques</a>
+          <a href="#playbook/mediums">By medium</a>
+          <a href="#playbook/sources">Sources</a>
+        </nav>
+      </div>
+
+      <section class="pb-sec" id="pb-principles">
+        <h2>Eight principles</h2>
+        <anvil-component type="RepeatingPanel" name="principles_panel" prop:item_template="Sales_Objections_Trainer.Items.Principle" prop:role='["pb-principles"]'></anvil-component>
+      </section>
+
+      <section class="pb-sec" id="pb-techniques">
+        <div class="ui-row between">
+          <h2>Techniques</h2>
+          <label class="ui-field pb-filter"><span class="sr-only">Filter techniques</span>
+            <anvil-component type="TextBox" name="filter_box" prop:placeholder="Filter: label, trade, pilot..."></anvil-component>
+          </label>
+        </div>
+        <p class="muted">Open one to see how it works, an example line, the trap to avoid, and the objections in the pack that use it.</p>
+        <anvil-component type="RepeatingPanel" name="tech_panel" prop:item_template="Sales_Objections_Trainer.Items.TechniqueCard" prop:role='["pb-techs"]'></anvil-component>
+      </section>
+
+      <section class="pb-sec" id="pb-mediums">
+        <h2>Same objection, different medium</h2>
+        <p class="muted">A price objection on a cold call, in a redline and in a Slack message needs three different answers. Here is what changes.</p>
+        <anvil-component type="RepeatingPanel" name="medium_panel" prop:item_template="Sales_Objections_Trainer.Items.MediumCard" prop:role='["pb-mediums"]'></anvil-component>
+      </section>
+
+      <section class="pb-sec" id="pb-sources">
+        <h2>Sources</h2>
+        <anvil-component type="Label" name="sources_text" prop:role='["muted-text"]'></anvil-component>
+        <anvil-component type="RepeatingPanel" name="sources_panel" prop:item_template="Sales_Objections_Trainer.Items.SourceRow" prop:role='["pb-sources"]'></anvil-component>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

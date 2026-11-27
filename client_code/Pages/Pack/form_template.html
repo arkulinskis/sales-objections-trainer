@@ -1,0 +1,65 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="pk">
+      <section class="pk-hero">
+        <div class="ui-wrap pk-hero-in">
+          <div>
+            <anvil-component type="Label" name="title" prop:role='["pk-title"]' prop:text="Every objection your buyers will throw at you. Every answer."></anvil-component>
+            <anvil-component type="Label" name="lead" prop:role='["pk-lead"]'></anvil-component>
+          </div>
+          <div class="ui-card pk-price">
+            <anvil-component type="Label" name="price" prop:role='["pk-amount"]'></anvil-component>
+            <p class="muted small">One payment. Yours for good, with every update.</p>
+            <ul class="pk-list">
+              <li><i class="ic ic-check"></i>All 1,000 objections for software, SaaS and services deals</li>
+              <li><i class="ic ic-check"></i>Every model answer, with why it works, the next step and the trap</li>
+              <li><i class="ic ic-check"></i>2,000 voice clips: the buyer and the answer, one natural voice</li>
+              <li><i class="ic ic-check"></i>Six mediums: phone, video, in person, email, RFP and chat</li>
+            </ul>
+            <anvil-component type="Button" name="buy_button" prop:text="Get the full pack" prop:role='["btn", "btn-primary", "btn-lg", "btn-block"]'></anvil-component>
+            <a class="ui-btn primary lg pk-signup" href="#auth/signup" anvil:name="signup_link">Create a free account first</a>
+            <anvil-component type="Label" name="status_text" prop:role='["msg-note"]'></anvil-component>
+          </div>
+        </div>
+      </section>
+
+      <div class="ui-wrap">
+        <section class="pk-sec">
+          <h2>What's inside</h2>
+          <div class="pk-cols">
+            <div>
+              <h3>Ten kinds of objection</h3>
+              <anvil-component type="RepeatingPanel" name="cat_panel" prop:item_template="Sales_Objections_Trainer.Items.CountRow" prop:role='["pk-counts"]'></anvil-component>
+            </div>
+            <div>
+              <h3>Six places they come up</h3>
+              <anvil-component type="RepeatingPanel" name="medium_panel" prop:item_template="Sales_Objections_Trainer.Items.CountRow" prop:role='["pk-counts"]'></anvil-component>
+              <h3 class="pk-h3b">Seven kinds of deal</h3>
+              <anvil-component type="RepeatingPanel" name="deal_panel" prop:item_template="Sales_Objections_Trainer.Items.CountRow" prop:role='["pk-counts"]'></anvil-component>
+            </div>
+          </div>
+        </section>
+
+        <section class="pk-sec">
+          <div class="ui-row between">
+            <h2>Start with the free ten</h2>
+            <a class="ui-btn" href="#library/free=1">See them in the library</a>
+          </div>
+          <p class="muted">One from every category, across phone, video, in person, email and chat. Full answers, full voice, no card.</p>
+          <anvil-component type="RepeatingPanel" name="free_panel" prop:item_template="Sales_Objections_Trainer.Items.ObjectionCard" prop:role='["lb-grid"]'></anvil-component>
+        </section>
+
+        <section class="pk-sec">
+          <h2>Questions</h2>
+          <div class="lp-faq">
+            <details><summary>Who is it for?</summary><p>Account executives, SDRs, account managers and customer success people who handle renewals, agency and engineering-services founders, and anyone who sells contracts: SaaS subscriptions, enterprise licences, development work, managed services, fixed bids and time and materials. Not cars, not houses.</p></details>
+            <details><summary>Where do the answers come from?</summary><p>Each model answer is written for its exact situation, buyer and medium, using techniques from published research: Gong's analysis of tens of thousands of sales calls, Carew's LAER, Sandler, SPIN, the Challenger research, Chris Voss's tactical empathy and Harvard's negotiation program. The playbook lists every source.</p></details>
+            <details><summary>Can I buy it for my team?</summary><p>Today the pack is sold per person. For a team licence, use Submit feedback at the bottom of the page and tell us how many seats you need.</p></details>
+            <details><summary>What happens to my notes and progress?</summary><p>They stay. Everything you practised on the free ten carries over, and your recordings never leave your browser.</p></details>
+            <details><summary>How does payment work?</summary><p>A single card payment through Stripe. We hold the payment for a short review before it is taken, and the pack opens right away while we check.</p></details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>
