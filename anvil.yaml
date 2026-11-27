@@ -438,13 +438,36 @@ db_schema:
     server: full
     title: Full pack waitlist
 metadata:
-  description: 'Sales Objections Trainer: say what it does in one sentence (link previews).'
-  logo_img: asset:icon-512.png
-  title: Sales Objections Trainer
+  description: "1,000 voiced B2B sales objections with model answers. Hear the buyer, record your answer, hear what works for that medium."
+  logo_img: "asset:icon-512.png"
+  title: "Sales Objections Trainer: B2B objection practice"
 name: Sales Objections Trainer
 native_deps:
   head_html: |
     <script src="_/theme/legal-kit.js?v=553ab8f963"></script>
+    <!-- seo:start (APP_MAKER/seo: edit seo/apps/salesobjections.json and run seo.py, not here) -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="keywords" content="sales objection handling, objection handling practice, SaaS sales training, B2B sales objections, sales roleplay app, objection handling examples, renewal objections, procurement negotiation, software sales training, sales call practice, price objection responses, contract negotiation training">
+    <meta name="author" content="Arkvital">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sales Objections Trainer">
+    <meta property="og:title" content="Sales Objections Trainer: B2B objection practice">
+    <meta property="og:description" content="1,000 voiced B2B sales objections with model answers. Hear the buyer, record your answer, hear what works for that medium.">
+    <meta property="og:locale" content="en_CA">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Sales Objections Trainer: B2B objection practice">
+    <meta name="twitter:description" content="1,000 voiced B2B sales objections with model answers. Hear the buyer, record your answer, hear what works for that medium.">
+    <noscript><div class="seo-noscript">
+    <h1>Sales Objections Trainer: B2B objection practice</h1>
+    <p>1,000 voiced B2B sales objections with model answers. Hear the buyer, record your answer, hear what works for that medium.</p>
+    <p>Sales Objections Trainer is a practice gym for objection handling in B2B deals. Each of its 1,000 objections comes with a situation (the deal, the buyer, the stage), the buyer&#x27;s line in a natural voice, and a model answer written for that medium: phone, video, in person, email, RFP and redlines, or a LinkedIn or Slack message.</p>
+    <p>You answer out loud and record yourself, then hear the model answer with why it works, the next step it asks for and the trap to avoid. Rating your take schedules it for review, so the objections you miss come back until you have them. The playbook explains the 36 techniques behind the answers, with sources. Ten objections are free; the full pack is one payment.</p>
+    <p>Who it's for: Account executives, SDRs, account managers and founders who sell software, SaaS, engineering services and contracts</p>
+    <h2>What it does</h2><ul><li>1,000 objections across price, ROI, timing, authority, need, competition, risk, procurement, renewals and services delivery</li><li>Every buyer line and model answer voiced in one natural male voice</li><li>Record your answer in the browser, or type it for written objections</li><li>Model answers per medium with why it works, the next step and the trap to avoid</li><li>Spaced repetition: missed objections come back in minutes, nailed ones in weeks</li><li>Hands-free runs for headphones: hear, answer, compare, next</li><li>Notes and stars, downloadable as Markdown</li><li>A research playbook of 36 techniques and 6 mediums with sources</li></ul>
+    <h2>Questions</h2><h3>What kind of sales is it for?</h3><p>Software, SaaS subscriptions and renewals, enterprise licences, engineering and development services, managed services, fixed-price bids and time-and-materials contracts. Not cars or houses.</p><h3>Is it free?</h3><p>Ten objections are free for good, with voice and every practice feature. The full pack of 1,000 is a one-time purchase.</p><h3>Who hears my recordings?</h3><p>Nobody. Recordings stay in your browser on your device and are never uploaded.</p><h3>Where do the model answers come from?</h3><p>Each one is written for its situation and medium using published research and methods such as Gong&#x27;s call analysis, LAER, Sandler, SPIN, Challenger and tactical empathy. The playbook lists every source.</p>
+    <p><a href="/about">About Sales Objections Trainer</a> &middot; <a href="/llms.txt">Sales Objections Trainer for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. Sales Objections Trainer needs JavaScript in your browser.</p>
+    </div></noscript>
+    <!-- seo:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#ffffff">
     <meta name="apple-mobile-web-app-capable" content="yes">
