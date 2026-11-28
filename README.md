@@ -7,7 +7,7 @@ rate yourself and keep notes. 10 objections are free; the other 990 are the paid
 [Anvil](https://anvil.works) as native Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
 
 - **App repo:** github.com/arkulinskis/sales-objections-trainer (branch `master`). Anvil pulls `master`.
-- **Live:** not published yet (planned https://salesobjections.anvil.app).
+- **Live:** https://salesobjections.anvil.app (Anvil editor: https://anvil.works/build/apps/GUE67NBSBYN37RSO).
 - **Content (private, NOT in this repo):** `C:\Users\arkvi\Documents\CLAUDE\sales-objections-pack` (the 1,000
   objections, research, voice clips, build and upload scripts). See "The pack" below.
 
