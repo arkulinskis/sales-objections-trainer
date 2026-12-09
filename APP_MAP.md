@@ -6,7 +6,7 @@
 around them with an offset instead of whole files.
 
 **What it is:** 1,000 voiced B2B sales objections with model answers. Hear the buyer, record your answer, hear what works for that medium.
-**Live:** https://salesobjections.anvil.app · **Repo:** github.com/arkulinskis/sales-objections-trainer · **Layout:** native Anvil Forms · **Deploy:** master
+**Live:** https://salesobjections.yourupskill.com · **Repo:** github.com/arkulinskis/sales-objections-trainer · **Layout:** native Anvil Forms · **Deploy:** master
 **Guide** (workflow, design rules, product knowledge): `.claude/skills/salesobjections/SKILL.md`
 
 ## How to change it

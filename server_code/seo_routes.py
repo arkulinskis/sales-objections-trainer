@@ -67,7 +67,7 @@ SEO = {
    "Each one is written for its situation and medium using published research and methods such as Gong's call analysis, LAER, Sandler, SPIN, Challenger and tactical empathy. The playbook lists every source."
   ]
  ],
- "site": "https://salesobjections.anvil.app",
+ "site": "https://salesobjections.yourupskill.com",
  "updated": "2026-11-27",
  "icon": "icon-512.png",
  "colors": {
