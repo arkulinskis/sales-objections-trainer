@@ -1,48 +1,52 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 /* app.css: design tokens (light + dark) and shared pieces, each page's styles, and at the end the role layer that
    gives Anvil components (Button, Label, TextBox, notifications, dialogs, RepeatingPanel grids) the same look.
    Restyle the app by changing the tokens at the top (both the light and the dark blocks). */
 
 /* core.css: design tokens + the shared components. Restyle an app mostly by changing the tokens below
-   (colours, fonts, radius, shadow); fonts are loaded in web/head.html. Light and dark are both required. */
+   (colours, fonts, radius, shadow). Light and dark are both required.
+   Theme (2026-12-19): handbook style 04 Typographic / Type-first, palette "Ink & cobalt": warm paper, ink, one cobalt.
+   Flat (no shadows), square (0 radius), 2 px ink rules and 1 px warm-grey hairlines; Archivo Black display, Space Grotesk body. */
 :root {
-  --c-bg: #ffffff;          /* page: white, the contract paper */
-  --c-surface: #ffffff;     /* cards, menus, inputs */
-  --c-surface-2: #f8f2f3;   /* subtle fills, hovers (a breath of red, not cream) */
-  --c-ink: #1b1416;         /* text */
-  --c-muted: #5c5155;       /* secondary text */
-  --c-faint: #6a5f63;       /* hints, placeholders (4.5:1 on every surface: WCAG AA) */
-  --c-line: #eadcdf;        /* borders */
-  --c-brand: #d0142c;       /* deal red: primary buttons, links, focus (5.4:1 on white) */
-  --c-brand-ink: #ffffff;   /* text on brand */
-  --c-brand-soft: #fdecee;  /* brand tints */
-  --c-brand-deep: #8f0c1d;  /* pressed red, stamps */
-  --c-accent: #1b1416;      /* the second colour is ink: red, white and black */
+  --c-bg: #FFFDF8;          /* page: warm paper (design-ok: cream-background, overused-font: handbook style 04 palette B and its fonts) */
+  --c-surface: #FFFFFF;     /* cards, menus, inputs */
+  --c-surface-2: #F4F1EA;   /* subtle fills, hovers */
+  --c-ink: #151515;         /* text and the 2 px rules (18:1 on paper) */
+  --c-muted: #4A4740;       /* secondary text (9.1:1) */
+  --c-faint: #5E5A52;       /* hints, placeholders (6:1 on every surface: WCAG AA) */
+  --c-line: #CFCBC2;        /* hairlines */
+  --c-rule: #151515;        /* the heavy rules: header, sections, inputs */
+  --c-brand: #0047FF;       /* cobalt: primary buttons, links, focus (6.2:1 on paper) */
+  --c-brand-ink: #FFFFFF;   /* text on cobalt (6.3:1) */
+  --c-brand-soft: #E7EDFF;  /* cobalt tints */
+  --c-brand-deep: #0035C0;  /* pressed cobalt, labels on tints */
+  --c-accent: #151515;      /* the second colour is ink */
   --c-good: #17734a; --c-good-soft: #e2f3ea;
   --c-warn: #8f5600; --c-warn-soft: #fbf0dc;
   --c-bad: #b3261e;  --c-bad-soft: #fbe6e4;
   --c-on-status: #fff;
-  --radius: 14px; --radius-sm: 9px;
-  --shadow: 0 1px 2px rgba(60, 10, 18, .06), 0 10px 28px -12px rgba(60, 10, 18, .16);
-  --shadow-lg: 0 24px 60px -18px rgba(60, 10, 18, .32);
-  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Archivo", "Hanken Grotesk", system-ui, sans-serif;
+  --radius: 0px; --radius-sm: 0px;
+  --shadow: none;
+  --shadow-lg: 0 0 0 2px var(--c-rule);
+  --font-body: "Space Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: "Archivo Black", Impact, "Arial Black", Arial, sans-serif;
   --maxw: 1160px;
   --header-h: 64px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --c-bg: #140d0f; --c-surface: #1e1518; --c-surface-2: #2a1d21; --c-ink: #f7eff0; --c-muted: #c7b8bb; --c-faint: #ab9ca0;
-    --c-line: #3b2b30; --c-brand: #ff5a6b; --c-brand-ink: #1c0508; --c-brand-soft: #3d151c; --c-brand-deep: #ff8592; --c-accent: #f7eff0;
-    --c-good: #5fd19b; --c-good-soft: #15291f; --c-warn: #f0b34f; --c-warn-soft: #2d2311; --c-bad: #ff8a80; --c-bad-soft: #321a19; --c-on-status: #140d0f;
-    --shadow: 0 1px 0 rgba(255, 255, 255, .03), 0 12px 30px -14px rgba(0, 0, 0, .7); --shadow-lg: 0 24px 60px -18px rgba(0, 0, 0, .8); color-scheme: dark;
+    --c-bg: #131211; --c-surface: #1C1B19; --c-surface-2: #272522; --c-ink: #F2EEE6; --c-muted: #BDB7AB; --c-faint: #A8A296;
+    --c-line: #3A3733; --c-rule: #F2EEE6; --c-brand: #7D9BFF; --c-brand-ink: #0B0B0B; --c-brand-soft: #1A2240; --c-brand-deep: #A9BCFF; --c-accent: #F2EEE6;
+    --c-good: #5fd19b; --c-good-soft: #15291f; --c-warn: #f0b34f; --c-warn-soft: #2d2311; --c-bad: #ff8a80; --c-bad-soft: #321a19; --c-on-status: #131211;
+    --shadow: none; --shadow-lg: 0 0 0 2px var(--c-rule); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --c-bg: #140d0f; --c-surface: #1e1518; --c-surface-2: #2a1d21; --c-ink: #f7eff0; --c-muted: #c7b8bb; --c-faint: #ab9ca0;
-  --c-line: #3b2b30; --c-brand: #ff5a6b; --c-brand-ink: #1c0508; --c-brand-soft: #3d151c; --c-brand-deep: #ff8592; --c-accent: #f7eff0;
-  --c-good: #5fd19b; --c-good-soft: #15291f; --c-warn: #f0b34f; --c-warn-soft: #2d2311; --c-bad: #ff8a80; --c-bad-soft: #321a19; --c-on-status: #140d0f;
-  --shadow: 0 1px 0 rgba(255, 255, 255, .03), 0 12px 30px -14px rgba(0, 0, 0, .7); --shadow-lg: 0 24px 60px -18px rgba(0, 0, 0, .8); color-scheme: dark;
+  --c-bg: #131211; --c-surface: #1C1B19; --c-surface-2: #272522; --c-ink: #F2EEE6; --c-muted: #BDB7AB; --c-faint: #A8A296;
+  --c-line: #3A3733; --c-rule: #F2EEE6; --c-brand: #7D9BFF; --c-brand-ink: #0B0B0B; --c-brand-soft: #1A2240; --c-brand-deep: #A9BCFF; --c-accent: #F2EEE6;
+  --c-good: #5fd19b; --c-good-soft: #15291f; --c-warn: #f0b34f; --c-warn-soft: #2d2311; --c-bad: #ff8a80; --c-bad-soft: #321a19; --c-on-status: #131211;
+  --shadow: none; --shadow-lg: 0 0 0 2px var(--c-rule); color-scheme: dark;
 }
 
 /* Design kit: motion tokens, browser surfaces, wrapping, press feedback, reduced motion (APP_MAKER/design/kit.css). */
@@ -910,3 +914,146 @@ html.ui-dark .ch-av { background: var(--c-surface-2); color: var(--c-ink); }
 @media (prefers-reduced-motion: reduce) { .ytf .ytf-cover img, .ytf .ytf-play { transition: none; } }
 @media (max-width: 800px) { .ytf .ytf-in { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
 @media (max-width: 480px) { .ytf .ytf-play svg { width: 56px; height: 40px; } }
+
+/* ==================================================================================================================
+   Theme layer (2026-12-19): handbook style 04 Typographic / Type-first, "Ink & cobalt", across the whole app.
+   Type carries the design: Archivo Black uppercase headings, tracked small-caps labels in Space Grotesk, 2 px ink
+   rules and 1 px hairlines instead of shadows, square boxes, cobalt as the one accent. Colours are the tokens above,
+   so light and dark both follow. Hovers are colour shifts (160 ms), never lifts.
+   ================================================================================================================== */
+html { font-synthesis-weight: none; }  /* Archivo Black has one weight: never fake a bolder one */
+body, .ui { font-size: 16px; }
+
+/* headings and titles: display type */
+.ui :is(h1, h2, h3, h4), .ui :where(.anvil-role-page-title, .anvil-role-sec-title, .anvil-role-card-title, .anvil-role-empty-title, .anvil-role-bk-title,
+  .anvil-role-pf-title, .anvil-role-au-title, .anvil-role-dlg-title, .anvil-role-pk-title, .anvil-role-stat-num, .anvil-role-hm-big, .anvil-role-pk-amount),
+  .anvil-modal-title, .anvil-modal-content .ui h2.dlg-h {
+  font-family: var(--font-display); font-weight: 400; font-stretch: normal; text-transform: uppercase; letter-spacing: -.012em; line-height: .98; }
+.ui h1, .ui :where(.anvil-role-page-title), .ui-page-head h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: .94; letter-spacing: -.02em; }
+.ui h2, .ui :where(.anvil-role-sec-title) { font-size: clamp(1.35rem, 2.6vw, 1.9rem); }
+.ui h3 { font-size: 1.1rem; letter-spacing: 0; }
+.ui-page-head { border-bottom: 2px solid var(--c-rule); padding-bottom: 18px; margin-bottom: 28px; }
+.ui a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* labels: tracked small caps */
+.ui-field > span, .ad-users th, .ad-users-head b, .ad-lib-head b, .dr-facts dt, .tq-when b, .ui :where(.anvil-role-oc-cat) {
+  font: 700 .74rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .16em; }
+.dr-facts dt, .ui :where(.anvil-role-oc-cat) { color: var(--c-brand-deep); }
+
+/* buttons: flat type boxes */
+:is(.ui-btn, .anvil-role-btn > button, a.anvil-role-btn) { border-radius: 0; border: 2px solid var(--c-rule); background: transparent; color: var(--c-ink); box-shadow: none;
+  font: 700 .82rem/1.15 var(--font-body); text-transform: uppercase; letter-spacing: .12em; transition-duration: 160ms; }
+:is(.ui-btn, .anvil-role-btn > button, a.anvil-role-btn):hover:not(:disabled) { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-bg); opacity: 1; }
+:is(.ui-btn.primary, .anvil-role-btn.anvil-role-btn-primary > button, a.anvil-role-btn.anvil-role-btn-primary) { background: var(--c-brand); border-color: var(--c-brand); color: var(--c-brand-ink); }
+:is(.ui-btn.primary, .anvil-role-btn.anvil-role-btn-primary > button, a.anvil-role-btn.anvil-role-btn-primary):hover:not(:disabled) { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-bg); }
+:is(.ui-btn.ghost, .anvil-role-btn.anvil-role-btn-ghost > button, a.anvil-role-btn.anvil-role-btn-ghost) { border-color: transparent; background: transparent; color: var(--c-ink); }
+:is(.ui-btn.ghost, .anvil-role-btn.anvil-role-btn-ghost > button, a.anvil-role-btn.anvil-role-btn-ghost):hover:not(:disabled) { background: transparent; border-color: transparent; color: var(--c-brand);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+:is(.ui-btn.danger, .anvil-role-btn.anvil-role-btn-danger > button, a.anvil-role-btn.anvil-role-btn-danger) { color: var(--c-bad); border-color: var(--c-bad); }
+:is(.ui-btn.danger, .anvil-role-btn.anvil-role-btn-danger > button, a.anvil-role-btn.anvil-role-btn-danger):hover:not(:disabled) { background: var(--c-bad); border-color: var(--c-bad); color: var(--c-on-status); }
+:is(.ui-btn.lg, .anvil-role-btn.anvil-role-btn-lg > button, a.anvil-role-btn.anvil-role-btn-lg) { min-height: 56px; font-size: .88rem; }
+:is(.ui-btn.sm, .anvil-role-btn.anvil-role-btn-sm > button, a.anvil-role-btn.anvil-role-btn-sm) { min-height: 40px; font-size: .74rem; }
+:is(.ui-btn, .anvil-role-btn > button, a.anvil-role-btn):active:not(:disabled) { transform: none; background: var(--c-brand-deep); border-color: var(--c-brand-deep); color: var(--c-bg); }
+.anvil-role-star-on > button { color: var(--c-brand) !important; }
+.anvil-role-star-on > button:hover { color: var(--c-bg) !important; }
+.anvil-role-rate-good > button:hover { background: var(--c-good) !important; border-color: var(--c-good) !important; color: var(--c-on-status) !important; }
+.anvil-role-rate-mid > button:hover { background: var(--c-warn) !important; border-color: var(--c-warn) !important; color: var(--c-on-status) !important; }
+.anvil-role-rate-bad > button:hover { background: var(--c-bad) !important; border-color: var(--c-bad) !important; color: var(--c-on-status) !important; }
+.anvil-role-au-show > button, .anvil-role-au-show > button:hover { border: 0 !important; background: none !important; color: var(--c-muted) !important; letter-spacing: .1em; }
+
+/* inputs: square, a clear edge, cobalt focus */
+.ui input[type=text], .ui input[type=email], .ui input[type=password], .ui input[type=search], .ui input[type=number], .ui input[type=url],
+.ui input[type=tel], .ui input[type=date], .ui input[type=time], .ui input[type=datetime-local], .ui select, .ui textarea {
+  border-radius: 0; border: 1px solid var(--c-faint); background: var(--c-surface); }
+.ui input:not([type=checkbox]):not([type=radio]):focus, .ui select:focus, .ui textarea:focus { border-color: var(--c-brand); box-shadow: 0 0 0 1px var(--c-brand); }
+.ui-choice span { border-radius: 0; }
+.ui-choice input:checked + span { border-color: var(--c-brand); box-shadow: inset 0 0 0 1px var(--c-brand); }
+.ui-error, .ui-note, .anvil-role-msg-error, .anvil-role-msg-note { border-radius: 0; }
+
+/* cards: flat, ruled on top */
+.ui-card, .ui-item, .lp-faq details { border-radius: 0; box-shadow: none; border: 1px solid var(--c-line); border-top: 2px solid var(--c-rule); }
+.hm-due, .dr-buyer { border-top: 4px solid var(--c-brand); }
+.dr-locked { border-top: 4px solid var(--c-rule); }
+.ui a.oc { border-radius: 0; box-shadow: none; border: 1px solid var(--c-line); border-top: 2px solid var(--c-rule); transition: border-color 160ms ease, background-color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .ui a.oc:hover { transform: none; border-color: var(--c-brand); border-top-color: var(--c-brand); } .ui a.oc:hover .anvil-role-oc-line { color: var(--c-brand); } }
+.ui a.oc:active { transform: none; }
+.ui :where(.anvil-role-oc-line) { font-family: var(--font-display); font-weight: 400; letter-spacing: -.005em; line-height: 1.2; }
+.ui a.cb { border-radius: 0; border-top: 2px solid var(--c-rule); }
+.ui a.cb:hover { border-color: var(--c-brand); }
+.tq { border-radius: 0; border-left: 0; border-right: 0; border-top: 0; border-bottom: 1px solid var(--c-line); background: transparent; }
+.tq[open] { box-shadow: none; border-color: var(--c-line); background: var(--c-surface); }
+.tq[open] .anvil-role-tq-name { color: var(--c-brand); }
+.anvil-role-pb-techs > div { gap: 0; border-top: 2px solid var(--c-rule); }
+.ui :where(.anvil-role-tq-name), .ui :where(.anvil-role-md-name), .ui :where(.anvil-role-pr-title) { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0; }
+.ui :where(.anvil-role-pr-n) { font-family: var(--font-display); font-weight: 400; font-size: 2rem; }
+.tq-example, .ui :where(.anvil-role-dr-answer) { border-radius: 0; }
+.ui :where(.anvil-role-dr-quote) { font-family: var(--font-display); font-weight: 400; font-stretch: normal; line-height: 1.12; }
+.dr-num { border-radius: 0; font-family: var(--font-display); font-weight: 400; }
+
+/* small pieces: square */
+.ui-badge, .anvil-role-badge, .ui :where(.anvil-role-chip), .ui :where(.anvil-role-oc-lock), .ui :where(.anvil-role-oc-extra), .ui-tabs .count,
+.ui .pb-jump a, .ui a.tchip, .tk, .dr-meter, .cb-track, .cb-fill, .cb-master, .cr-bar, .cr-fill, .ui-skel, .ytf .ytf-frame, .ytf .ytf-len, .lp-art-row {
+  border-radius: 0; }
+.ui-badge, .anvil-role-badge, .ui :where(.anvil-role-chip) { font: 700 .75rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .1em; }
+.ui :where(.anvil-role-chip-red) { background: var(--c-brand-soft); color: var(--c-brand-deep); }
+.ui .pb-jump a { background: transparent; border: 1px solid var(--c-line); font: 700 .74rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .12em; min-height: 40px; display: inline-flex; align-items: center; }
+.ui .pb-jump a:hover { border-color: var(--c-brand); }
+.ui a.tchip:hover { background: var(--c-brand-soft); }
+.ui-seg, .anvil-role-seg > button { border-radius: 0; }
+.ui-seg { background: transparent; border: 2px solid var(--c-rule); padding: 0; gap: 0; }
+.ui-seg button { border-radius: 0; font: 700 .74rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .12em; padding: 10px 13px; min-height: 40px; color: var(--c-ink); }
+.ui-seg button.on, .anvil-role-seg.anvil-role-on > button { background: var(--c-ink); color: var(--c-bg); box-shadow: none; }
+.ui-tabs { border-bottom: 2px solid var(--c-rule); }
+.ui-tabs a, .ui-tabs button { font: 700 .76rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .14em; border-bottom-width: 4px; margin-bottom: -2px; }
+.ui-avatar, .anvil-role-pf-avatar, .ui-avatar-btn, .anvil-role-avatar > button { border-radius: 0; font-family: var(--font-display); font-weight: 400; }
+.ui-empty { border-radius: 0; border: 2px dashed var(--c-line); }
+.ui-stat b { font-weight: 400; }
+
+/* header */
+.ui-header { background: var(--c-bg); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 2px solid var(--c-rule); box-shadow: none; }
+.ui-brand { font: 400 1.02rem/1 var(--font-display); text-transform: uppercase; letter-spacing: -.005em; }
+.ui-brand img { border-radius: 0; }
+.ui-nav a { border-radius: 0; color: var(--c-ink); font: 700 .76rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .14em; min-height: 44px; }
+.ui-nav a:hover { background: transparent; color: var(--c-brand); }
+.ui-nav a.on { background: transparent; color: var(--c-ink); box-shadow: inset 0 -3px 0 var(--c-brand); }
+.ui-menu { border-radius: 0; border: 2px solid var(--c-rule); box-shadow: none; padding: 6px; }
+.ui-menu-head { border-bottom: 2px solid var(--c-rule); }
+.ui-menu > a, .ui-menu > button { border-radius: 0; min-height: 44px; }
+.ui-menu > a:hover, .ui-menu > button:hover { background: var(--c-brand-soft); color: var(--c-ink); }
+
+/* footer */
+.ui-footer { background: var(--c-bg); border-top: 2px solid var(--c-rule); }
+.ui-footer-links a, .ui-footer-links button { color: var(--c-ink); font: 700 .74rem/1.4 var(--font-body); text-transform: uppercase; letter-spacing: .12em; min-height: 32px; }
+.ui-footer-links a:hover, .ui-footer-links button:hover { color: var(--c-brand); }
+
+/* toasts, dialogs */
+.ui-toast, .anvil-notification, [data-notify="container"].anvil-alert { border-radius: 0; box-shadow: none; border: 2px solid var(--c-rule); }
+.ui-modal, .anvil-modal-content { border-radius: 0; box-shadow: none; border: 2px solid var(--c-rule); }
+.anvil-modal-header { border-bottom: 2px solid var(--c-rule); padding-bottom: 14px; }
+.ui-modal-wrap { background: rgba(21, 21, 21, .55); }
+
+/* the dark "poster" panels: always ink with paper text, in both themes */
+.pk-hero, .lb-upsell { background: #151515; color: #FFFDF8; border-bottom: 2px solid var(--c-rule); }
+.lb-upsell { border: 2px solid var(--c-rule); border-radius: 0; }
+.lb-upsell h2, .ui :where(.anvil-role-pk-title) { color: #FFFDF8; }
+.ui :where(.anvil-role-pk-title) { font-family: var(--font-display); font-weight: 400; font-stretch: normal; text-transform: uppercase; line-height: .95; }
+.lb-upsell .anvil-role-muted-text, html.ui-dark .lb-upsell .anvil-role-muted-text, .ui :where(.anvil-role-pk-lead) { color: #D9D4C9; }
+.lb-upsell :is(.ui-btn, .anvil-role-btn > button, a.anvil-role-btn):not(.primary) { border-color: #FFFDF8; color: #FFFDF8; }
+.lb-upsell .ui-btn.primary:hover { background: #FFFDF8 !important; border-color: #FFFDF8 !important; color: #151515 !important; }
+.pk-hero .pk-price { color: var(--c-ink); }
+.ui :where(.anvil-role-pk-amount) { font-family: var(--font-display); font-weight: 400; }
+
+/* phone tab bar */
+@media (max-width: 720px) {
+  .ui-shell.signed-in .ui-tabbar, .ui-shell.signed-out .ui-tabbar:not([style*="display: none"]) { background: var(--c-bg); border-top: 2px solid var(--c-rule); }
+  .ui-tabbar a { border-radius: 0; font: 700 .75rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .03em; color: var(--c-ink); }
+  .ui-tabbar a.on { color: var(--c-brand); box-shadow: inset 0 3px 0 var(--c-brand); }
+}
+/* phone header: the brand name gives way so Sign in and Get started fit at 390 px */
+@media (max-width: 560px) {
+  .ui-header .ui-brand { min-width: 0; flex: 0 1 auto; }
+  .ui-header .ui-brand span { font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 36vw; }
+  .ui-header-right { flex: none; }
+  .ui-header-right .ui-btn { letter-spacing: .02em; font-size: .75rem; padding-left: 9px; padding-right: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { :is(.ui-btn, .anvil-role-btn > button, a.anvil-role-btn, .ui a.oc) { transition: none; } }

@@ -1,33 +1,282 @@
 <anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
   <anvil-block slot="content">
-    <div class="page-landing">
-      <section class="lp-hero">
+    <div class="page-landing lpc-root">
+      <style>
+/* Landing restyle C: handbook style 04 Typographic / Type-first, palette B Ink & cobalt.
+   Colours, fonts and shape come from the app tokens in theme/assets/app.css (light + dark), so the landing follows the
+   theme switch like every other page. */
+/* page */
+.lpc-root { font: 400 17px/1.55 var(--font-body); color: var(--c-ink); background: var(--c-bg); }
+.lpc-root :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 400; font-stretch: normal; color: var(--c-ink); text-transform: uppercase; letter-spacing: -.015em; }
+.lpc-root .lp-section { padding: 0; }
+.lpc-root .lpc-sec { padding: 88px 0 0; }
+.lpc-root .lpc-label { display: flex; gap: 18px; align-items: baseline; justify-content: space-between; border-top: 2px solid var(--c-ink); padding-top: 12px; margin: 0 0 28px;
+  font: 700 .74rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .18em; color: var(--c-ink); }
+.lpc-root .lpc-label span:last-child { color: var(--c-muted); font-weight: 500; }
+.lpc-root .ic { color: inherit; }
+
+/* buttons: flat type boxes */
+.lpc-root .ui-btn { border-radius: 0; border: 2px solid var(--c-ink); background: transparent; color: var(--c-ink); box-shadow: none;
+  font: 700 .86rem/1.1 var(--font-body); text-transform: uppercase; letter-spacing: .12em; transition: background 160ms ease, color 160ms ease; }
+.lpc-root .ui-btn:hover { background: var(--c-ink); color: var(--c-bg); opacity: 1; }
+.lpc-root .ui-btn.primary { background: var(--c-brand); border-color: var(--c-brand); color: var(--c-brand-ink); }
+.lpc-root .ui-btn.primary:hover { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-bg); }
+.lpc-root .ui-btn.lg { min-height: 58px; padding: 16px 28px; font-size: .9rem; }
+.lpc-root .ui-btn:focus-visible, .lpc-root a:focus-visible, .lpc-root summary:focus-visible, .lpc-root button:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 3px; }
+
+/* hero: the poster */
+.lpc-root .lp-hero { padding: 40px 0 0; background: none; }
+.lpc-root .lp-hero::before, .lpc-root .lp-hero::after { display: none; }
+.lpc-root .lp-hero > .ui-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-areas: "head head" "body art" "stats stats"; gap: 0 56px; align-items: start; }
+.lpc-root .lp-copy { display: contents; }
+.lpc-root .lpc-head { grid-area: head; }
+/* design-ok: kicker-eyebrow (the approved type-first poster: tracked label line above the headline) */
+.lpc-root .lpc-kicker { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0 0 18px; font: 700 .74rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .2em; }
+/* design-ok: kicker-eyebrow */ .lpc-root .lpc-kicker span:first-child { color: var(--c-brand); }
+.lpc-root .lp-hero h1 { margin: 0 0 34px; font-size: inherit; line-height: .9; letter-spacing: -.025em; text-wrap: balance; }
+.lpc-root .lp-hero h1 .lpc-l1 { display: block; font-size: clamp(3rem, 9.4vw, 8.6rem); line-height: .88; }
+.lpc-root .lp-hero h1 .lpc-l2 { display: block; margin-top: .3em; font-size: clamp(1.9rem, 4.6vw, 4.2rem); line-height: .95; color: var(--c-brand); max-width: 15em; }
+.lpc-root .lp-hero h1 em { font-style: normal; color: var(--c-ink); background: linear-gradient(var(--c-ink), var(--c-ink)) 0 92% / 100% .09em no-repeat; padding-bottom: .04em; }
+.lpc-root .lpc-body { grid-area: body; border-top: 2px solid var(--c-ink); padding-top: 26px; }
+.lpc-root .lp-lead { font: 400 1.22rem/1.5 var(--font-body); color: var(--c-ink); max-width: 38ch; margin: 0 0 28px; }
+.lpc-root .lp-cta { gap: 0; }
+.lpc-root .lp-cta .ui-btn + .ui-btn { border-left-width: 0; }
+.lpc-root .lp-cta .ui-btn.primary + .ui-btn { border-left-width: 2px; } /* design-ok: side-tab (joined buttons keep a full 2 px box) */
+.lpc-root .lp-proof { display: grid; gap: 4px; margin-top: 28px; font: 700 .74rem/1.5 var(--font-body); text-transform: uppercase; letter-spacing: .18em; color: var(--c-ink); }
+.lpc-root .lp-proof span { gap: 10px; }
+.lpc-root .lp-proof .ic { width: 22px; height: 2px; background: var(--c-brand); -webkit-mask: none; mask: none; }
+.lpc-root .lp-art { grid-area: art; aspect-ratio: auto; border-top: 2px solid var(--c-ink); padding-top: 26px; }
+
+/* CallHero recast as type: flat boxes, rules, no shadow */
+.lpc-root .ch { max-width: none; margin: 0; gap: 0; }
+.lpc-root .ch-card { background: transparent; border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; box-shadow: none; padding: 0 0 18px; margin: 0 0 18px; }
+.lpc-root .ch-call { border-top: 0; }
+.lpc-root .ch-you, .lpc-root .ch-deal { margin-left: 0; margin-right: 0; }
+.lpc-root .ch-av { border-radius: 0; background: var(--c-ink); color: var(--c-bg); font-family: var(--font-display); font-weight: 400; }
+.lpc-root .ch-who b { font: 700 .8rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .14em; }
+.lpc-root .ch-who small { font-size: .8rem; color: var(--c-muted); }
+.lpc-root .ch-live { border-radius: 0; background: var(--c-brand); color: var(--c-brand-ink); font: 700 .75rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .14em; padding: 6px 8px; }
+.lpc-root .ch-quote { margin-top: 16px; font: 400 clamp(1.4rem, 2.3vw, 1.95rem)/1.08 var(--font-display); letter-spacing: -.01em; text-transform: uppercase; }
+.lpc-root .ch-you-top b, .lpc-root .ch-deal-top b { font: 700 .76rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .16em; }
+.lpc-root .ch-dot { border-radius: 0; background: var(--c-brand); }
+.lpc-root .ch-bars i { background: var(--c-ink); border-radius: 0; opacity: 1; }
+.lpc-root .ch-bars i:nth-child(4n) { background: var(--c-brand); }
+.lpc-root .ch-model { color: var(--c-ink); }
+.lpc-root .ch-model .ic, .lpc-root .ch-deal-top .ic { color: var(--c-brand); }
+.lpc-root .ch-line { border-top: 2px solid var(--c-ink); color: var(--c-muted); }
+.lpc-root .ch-stamp { border-radius: 0; border-color: var(--c-brand); color: var(--c-brand); font-family: var(--font-display); font-weight: 400; }
+.lpc-root .ch-play .anvil-role-btn > button { border-radius: 0; background: var(--c-ink); border: 2px solid var(--c-ink); color: var(--c-bg); font: 700 .8rem/1.1 var(--font-body); text-transform: uppercase; letter-spacing: .14em; min-height: 48px; padding: 12px 20px; box-shadow: none; }
+.lpc-root .ch-play .anvil-role-btn > button:hover { background: var(--c-brand); border-color: var(--c-brand); opacity: 1; }
+
+/* stats: numbers as type */
+.lpc-root .lpc-stats { grid-area: stats; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 40px 0 0; border-top: 2px solid var(--c-ink); border-bottom: 2px solid var(--c-ink); }
+.lpc-root .lpc-stats div { padding: 18px 18px 16px 0; border-right: 1px solid var(--c-line); }
+.lpc-root .lpc-stats div + div { padding-left: 18px; }
+.lpc-root .lpc-stats div:last-child { border-right: 0; }
+.lpc-root .lpc-stats dt { font: 400 clamp(2.2rem, 4.6vw, 3.9rem)/1 var(--font-display); letter-spacing: -.02em; }
+.lpc-root .lpc-stats div:first-child dt { color: var(--c-brand); }
+.lpc-root .lpc-stats dd { margin: 6px 0 0; font: 700 .72rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .18em; color: var(--c-muted); }
+
+/* objection wall */
+.lpc-root .lp-split-in { display: block; }
+.lpc-root .lpc-wall-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 0 56px; align-items: end; margin-bottom: 48px; }
+.lpc-root .lp-split h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); line-height: .9; margin: 0; }
+.lpc-root .lp-split h2 span { display: block; }
+.lpc-root .lp-split h2 span:last-child { color: var(--c-brand); }
+.lpc-root .lp-split-in p { color: var(--c-ink); max-width: 52ch; margin: 0 0 14px; font-size: 1rem; }
+.lpc-root .lp-split-in .ui-btn { margin-top: 10px; }
+.lpc-root .lp-cats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 26px 40px; border-top: 0; border-bottom: 2px solid var(--c-ink); padding: 0 0 40px; grid-template-columns: none; }
+.lpc-root .lp-cats li { display: flex; flex-direction: column-reverse; gap: 8px; padding: 0; border: 0; max-width: 100%; }
+.lpc-root .lp-cats span { font: 400 clamp(1.7rem, 3.9vw, 3.4rem)/1 var(--font-display); font-style: normal; letter-spacing: -.02em; color: var(--c-ink); text-transform: uppercase; }
+.lpc-root .lp-cats li:nth-child(even) span { color: var(--c-brand); }
+.lpc-root .lp-cats b { font: 700 .75rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .2em; color: var(--c-muted); padding-top: 8px; border-top: 1px solid var(--c-line); counter-increment: lpcq; }
+.lpc-root .lp-cats { counter-reset: lpcq; }
+.lpc-root .lp-cats b::before { content: counter(lpcq, decimal-leading-zero) " / "; color: var(--c-ink); }
+
+/* steps as numbered rows */
+.lpc-root #how .lp-head { text-align: left; max-width: none; margin: 0 0 8px; }
+.lpc-root #how .lp-head h2, .lpc-root .lpc-sec h2.lpc-h { font-size: clamp(2.2rem, 5.4vw, 4.6rem); line-height: .92; margin: 0 0 16px; max-width: 14em; }
+.lpc-root #how .lp-head p, .lpc-root .lpc-sec .lp-head p { color: var(--c-muted); max-width: 56ch; font-size: 1.05rem; margin: 0 0 36px; }
+.lpc-root .lp-flow { display: block; border-top: 2px solid var(--c-ink); counter-reset: fl; }
+.lpc-root .lp-flow li { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.3fr); gap: 0 32px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--c-line); }
+.lpc-root .lp-flow li::before { content: counter(fl, decimal-leading-zero); position: static; width: auto; height: auto; display: block; background: none; color: var(--c-brand); border-radius: 0;
+  font: 400 clamp(3rem, 6vw, 5.2rem)/.85 var(--font-display); letter-spacing: -.03em; box-shadow: none; }
+.lpc-root .lp-flow li > .ic { display: none; }
+.lpc-root .lp-flow li > div { display: contents; }
+.lpc-root .lp-flow h3 { font-size: clamp(1.5rem, 2.8vw, 2.4rem); line-height: .95; margin: 0; }
+.lpc-root .lp-flow p { color: var(--c-ink); font-size: 1rem; margin: 0; max-width: 52ch; }
+
+/* mediums as a listing */
+.lpc-root .lp-mediums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; border-top: 2px solid var(--c-ink); }
+.lpc-root.page-landing .lp-mediums a, .ui .lpc-root .lp-mediums a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 20px 0; border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; background: none; box-shadow: none; color: var(--c-ink); text-decoration: none; }
+.lpc-root .lp-mediums .ic { display: none; }
+.lpc-root .lp-mediums b { font: 400 clamp(1.5rem, 2.6vw, 2.2rem)/1 var(--font-display); text-transform: uppercase; letter-spacing: -.015em; grid-column: 1; }
+.lpc-root .lp-mediums span { grid-column: 1; color: var(--c-muted); font-size: .95rem; }
+.lpc-root .lp-mediums a::after { content: "\2192"; grid-column: 2; grid-row: 1 / span 2; font: 400 1.6rem/1 var(--font-body); color: var(--c-ink); transition: transform 160ms ease, color 160ms ease; }
+.lpc-root .lp-mediums a:hover b, .lpc-root .lp-mediums a:hover::after { color: var(--c-brand); }
+@media (hover: hover) and (pointer: fine) { .lpc-root .lp-mediums a:hover::after { transform: translateX(6px); } }
+
+/* video */
+.lpc-root .ytf .ytf-in { max-width: none; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
+.lpc-root .ytf .ytf-copy h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); line-height: .92; margin: 0 0 18px; }
+.lpc-root .ytf .ytf-copy p { color: var(--c-ink); }
+.lpc-root .ytf .ytf-link { color: var(--c-ink); font: 700 .8rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .14em; border-bottom: 2px solid var(--c-ink); min-height: 40px; }
+.lpc-root .ytf .ytf-frame { border-radius: 0; border: 2px solid var(--c-ink); box-shadow: none; }
+.lpc-root .ytf .ytf-len { border-radius: 0; }
+.lpc-root .ytf .ytf-note { color: var(--c-muted); }
+
+/* research */
+.lpc-root .lp-research { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; border-top: 2px solid var(--c-ink); padding-top: 28px; }
+.lpc-root .lp-research h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); line-height: .92; margin: 0 0 18px; }
+.lpc-root .lp-research p { color: var(--c-ink); }
+.lpc-root .lpc-num { display: block; font: 400 clamp(4rem, 10vw, 8.4rem)/.82 var(--font-display); letter-spacing: -.04em; color: var(--c-brand); }
+.lpc-root .lpc-num-cap { display: block; margin: 12px 0 22px; font: 700 .74rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .18em; }
+.ui .lpc-root .lp-research blockquote, html .lpc-root .lp-research blockquote { margin: 0; padding: 0 0 0 20px; border-left: 6px solid var(--c-ink); border-radius: 0; background: none; color: var(--c-ink); font: 500 1.2rem/1.45 var(--font-body); }
+.ui .lpc-root .lp-research cite, html .lpc-root .lp-research cite { color: var(--c-muted); font: 700 .72rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .16em; margin-top: 14px; }
+
+/* questions */
+.lpc-root .lpc-faq-wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; border-top: 2px solid var(--c-ink); padding-top: 28px; }
+.lpc-root .lpc-faq-wrap h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); line-height: .92; margin: 0; }
+.lpc-root .lp-faq { max-width: none; margin: 0; gap: 0; border-top: 2px solid var(--c-ink); }
+.lpc-root .lp-faq details { background: none; border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; padding: 0; }
+.lpc-root .lp-faq summary { font: 700 1.05rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .04em; padding: 20px 0; min-height: 44px; }
+.lpc-root .lp-faq summary::after { content: "+"; color: var(--c-brand); font: 400 1.6rem/1 var(--font-display); }
+.lpc-root .lp-faq details[open] summary::after { content: "\2212"; }
+.lpc-root .lp-faq details p { color: var(--c-ink); max-width: 60ch; margin: 0 0 22px; }
+
+/* closing band: cobalt poster */
+.lpc-root .lpc-band-sec { padding: 96px 0 0; }
+.ui .lpc-root .lp-band, html .lpc-root .lp-band { display: block; background: var(--c-brand); color: var(--c-brand-ink); border-radius: 0; padding: 56px 48px 48px; }
+.lpc-root .lp-band h2 { color: var(--c-brand-ink); font-size: clamp(2.4rem, 6.6vw, 6rem); line-height: .9; margin: 0 0 24px; max-width: 12em; }
+.lpc-root .lp-band p { color: var(--c-brand-ink); opacity: 1; font-size: 1.1rem; margin: 0 0 28px; }
+.lpc-root .lp-band .ui-btn { background: var(--c-bg); border-color: var(--c-bg); color: var(--c-ink); }
+.lpc-root .lp-band .ui-btn:hover { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-bg); }
+.lpc-root > .lp-section:last-child { padding-bottom: 88px; }
+
+@media (max-width: 900px) {
+  .lpc-root .lp-hero > .ui-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "body" "art" "stats"; }
+  .lpc-root .lp-art { margin-top: 36px; }
+  .lpc-root .lpc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lpc-root .lpc-stats div:nth-child(2) { border-right: 0; }
+  .lpc-root .lpc-stats div:nth-child(3) { padding-left: 0; }
+  .lpc-root .lpc-stats div:nth-child(n+3) { border-top: 1px solid var(--c-line); }
+  .lpc-root .lpc-wall-head, .lpc-root .ytf .ytf-in, .lpc-root .lp-research, .lpc-root .lpc-faq-wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .lpc-root .lp-flow li { grid-template-columns: 96px minmax(0, 1fr); gap: 10px 20px; }
+  .lpc-root .lp-flow li::before { grid-row: span 2; }
+  .lpc-root .lp-mediums { grid-template-columns: minmax(0, 1fr); }
+  .lpc-root .lpc-sec { padding-top: 64px; }
+}
+@media (max-width: 560px) {
+  .lpc-root .lp-hero { padding-top: 24px; }
+  .lpc-root .lp-hero h1 .lpc-l1 { font-size: clamp(2.6rem, 13vw, 3.6rem); }
+  .lpc-root .lp-hero h1 .lpc-l2 { font-size: clamp(1.6rem, 7.4vw, 2.2rem); }
+  .lpc-root .lp-cta { display: grid; }
+  .lpc-root .lp-cta .ui-btn + .ui-btn { border-left-width: 2px; border-top-width: 0; } /* design-ok: side-tab */
+  .lpc-root .lp-flow li { grid-template-columns: minmax(0, 1fr); }
+  .lpc-root .lp-flow li::before { grid-row: auto; font-size: 2.6rem; }
+  .lpc-root .lp-cats { gap: 22px; }
+  .lpc-root .lp-cats span { font-size: clamp(1.5rem, 7vw, 2rem); }
+  .ui .lpc-root .lp-band, html .lpc-root .lp-band { padding: 36px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .lpc-root .lp-mediums a::after, .lpc-root .ui-btn { transition: none; } }
+      </style>
+
+      <section class="lp-hero lpc-hero">
         <div class="ui-wrap">
           <div class="lp-copy">
-            <h1>The buyer says no. You know <em>exactly</em> what to say next.</h1>
-            <p class="lp-lead">1,000 real objections from software, SaaS, engineering-services and contract deals. Hear the buyer, answer out loud, then hear the answer that gets the contract signed.</p>
-            <div class="lp-cta" anvil:name="guest_cta">
-              <a class="ui-btn primary lg" href="#auth/signup">Practise the free ten <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#library">Browse all 1,000</a>
+            <div class="lpc-head">
+              <!-- design-ok: kicker-eyebrow -->
+              <p class="lpc-kicker"><span>Sales Objections Trainer</span><span>Software / SaaS / services deals</span><span>Hear it. Say it. Sign it.</span></p>
+              <h1><span class="lpc-l1">The buyer says no.</span> <span class="lpc-l2">You know <em>exactly</em> what to say next.</span></h1>
             </div>
-            <div class="lp-cta" anvil:name="member_cta">
-              <a class="ui-btn primary lg" href="#home">Open today's practice <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#library">Browse the library</a>
-            </div>
-            <div class="lp-proof">
-              <span><i class="ic ic-check"></i>10 objections free, no card</span>
-              <span><i class="ic ic-check"></i>Your recordings stay on your device</span>
-              <span><i class="ic ic-check"></i>Built on published sales research</span>
+            <div class="lpc-body">
+              <p class="lp-lead">1,000 real objections from software, SaaS, engineering-services and contract deals. Hear the buyer, answer out loud, then hear the answer that gets the contract signed.</p>
+              <div class="lp-cta" anvil:name="guest_cta">
+                <a class="ui-btn primary lg" href="#auth/signup">Practise the free ten <i class="ic ic-arrow"></i></a>
+                <a class="ui-btn lg" href="#library">Browse all 1,000</a>
+              </div>
+              <div class="lp-cta" anvil:name="member_cta">
+                <a class="ui-btn primary lg" href="#home">Open today's practice <i class="ic ic-arrow"></i></a>
+                <a class="ui-btn lg" href="#library">Browse the library</a>
+              </div>
+              <div class="lp-proof">
+                <span><i class="ic ic-check"></i>10 objections free, no card</span>
+                <span><i class="ic ic-check"></i>Your recordings stay on your device</span>
+                <span><i class="ic ic-check"></i>Built on published sales research</span>
+              </div>
             </div>
           </div>
           <div class="lp-art">
             <anvil-component type="Sales_Objections_Trainer.Components.CallHero" name="hero" prop:oid="VAL-001"></anvil-component>
           </div>
+          <dl class="lpc-stats">
+            <div><dt>1,000</dt><dd>Objections</dd></div>
+            <div><dt>10</dt><dd>Categories of 100</dd></div>
+            <div><dt>6</dt><dd>Mediums, phone to RFP</dd></div>
+            <div><dt>36</dt><dd>Techniques in the playbook</dd></div>
+          </dl>
         </div>
       </section>
 
-      <section class="lp-section ytf" id="watch">
+      <section class="lp-section lp-split lpc-sec">
         <div class="ui-wrap">
+          <p class="lpc-label"><span>The objection wall</span><span>10 categories</span></p>
+          <div class="lp-split-in">
+            <div class="lpc-wall-head">
+              <h2><span>Not cars.</span> <span>Not houses.</span> <span>Contracts.</span></h2>
+              <div>
+                <p>Every objection comes from the deals you actually work: new SaaS subscriptions, renewals and upsells, enterprise licences, development SOWs, managed services, fixed-price bids and time-and-materials contracts.</p>
+                <p>And from everyone who can stall them: the CFO with the spreadsheet, the CTO who could build it in a sprint, procurement with a reverse auction, legal with an uncapped indemnity, and the champion who just went quiet.</p>
+                <a class="ui-btn" href="#pack">See what's inside <i class="ic ic-arrow"></i></a>
+              </div>
+            </div>
+            <ul class="lp-cats">
+              <li><b>Price and budget</b><span>"Just give me your best price."</span></li>
+              <li><b>Value and ROI</b><span>"Where's the return?"</span></li>
+              <li><b>Timing and stalls</b><span>"Call me next quarter."</span></li>
+              <li><b>Authority</b><span>"I need to run it by my boss."</span></li>
+              <li><b>Need and build in-house</b><span>"My team could build this."</span></li>
+              <li><b>Competition</b><span>"They offered unlimited seats."</span></li>
+              <li><b>Risk and security</b><span>"Is our data training your AI?"</span></li>
+              <li><b>Procurement and legal</b><span>"We pay net ninety."</span></li>
+              <li><b>Renewals and extensions</b><span>"Half these seats sit idle."</span></li>
+              <li><b>Services delivery</b><span>"Fixed price or nothing."</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section lpc-sec" id="how">
+        <div class="ui-wrap">
+          <p class="lpc-label"><span>One objection</span><span>Two minutes</span></p>
+          <div class="lp-head"><h2>Four steps, two minutes, one objection</h2><p>Like sparring with a buyer who never runs out of reasons, and a coach who always has the answer.</p></div>
+          <ol class="lp-flow">
+            <li><i class="ic ic-headphones"></i><div><h3>Hear the buyer</h3><p>A natural voice says the objection the way a CFO, a procurement lead or your own champion would. Phone objections even sound like a phone line.</p></div></li>
+            <li><i class="ic ic-mic"></i><div><h3>Say your answer</h3><p>Record yourself answering out loud, or type the reply for email, RFP and chat objections. Play it back.</p></div></li>
+            <li><i class="ic ic-target"></i><div><h3>Hear what works</h3><p>The model answer plays, with why it works, the next step it asks for, the trap to avoid and a tip for that medium.</p></div></li>
+            <li><i class="ic ic-note"></i><div><h3>Note it, rate it</h3><p>Write the line you'll steal. Rate your take and the ones you miss come back in ten minutes; the ones you nail, in weeks.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="lp-section lpc-sec">
+        <div class="ui-wrap">
+          <p class="lpc-label"><span>Six mediums</span><span>One answer each</span></p>
+          <div class="lp-head"><h2 class="lpc-h">Same objection, six different answers</h2><p>"It's too expensive" on a cold call is not "it's too expensive" in a redline. Every model answer is written for its medium.</p></div>
+          <div class="lp-mediums">
+            <a href="#library/medium=phone"><i class="ic ic-phone"></i><b>Phone</b><span>Tone, pace and the pause that makes them talk.</span></a>
+            <a href="#library/medium=video"><i class="ic ic-video"></i><b>Video</b><span>Share the spreadsheet, read the faces.</span></a>
+            <a href="#library/medium=inperson"><i class="ic ic-users"></i><b>In person</b><span>The whiteboard and the room.</span></a>
+            <a href="#library/medium=email"><i class="ic ic-mail"></i><b>Email</b><span>One ask, fifty to a hundred words.</span></a>
+            <a href="#library/medium=rfp"><i class="ic ic-doc"></i><b>RFP and redlines</b><span>Cite the clause, trade term for term.</span></a>
+            <a href="#library/medium=chat"><i class="ic ic-chat"></i><b>LinkedIn and Slack</b><span>Short, human, and on to a call.</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section ytf lpc-sec" id="watch">
+        <div class="ui-wrap">
+          <p class="lpc-label"><span>The video</span><span>1:30</span></p>
           <div class="ytf-in">
             <div class="ytf-copy">
               <h2>See a full objection in ninety seconds</h2>
@@ -48,58 +297,7 @@
         </div>
       </section>
 
-      <section class="lp-section" id="how">
-        <div class="ui-wrap">
-          <div class="lp-head"><h2>Four steps, two minutes, one objection</h2><p>Like sparring with a buyer who never runs out of reasons, and a coach who always has the answer.</p></div>
-          <ol class="lp-flow">
-            <li><i class="ic ic-headphones"></i><div><h3>Hear the buyer</h3><p>A natural voice says the objection the way a CFO, a procurement lead or your own champion would. Phone objections even sound like a phone line.</p></div></li>
-            <li><i class="ic ic-mic"></i><div><h3>Say your answer</h3><p>Record yourself answering out loud, or type the reply for email, RFP and chat objections. Play it back.</p></div></li>
-            <li><i class="ic ic-target"></i><div><h3>Hear what works</h3><p>The model answer plays, with why it works, the next step it asks for, the trap to avoid and a tip for that medium.</p></div></li>
-            <li><i class="ic ic-note"></i><div><h3>Note it, rate it</h3><p>Write the line you'll steal. Rate your take and the ones you miss come back in ten minutes; the ones you nail, in weeks.</p></div></li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="lp-section lp-split">
-        <div class="ui-wrap">
-          <div class="lp-split-in">
-            <div>
-              <h2>Not cars. Not houses. Contracts.</h2>
-              <p>Every objection comes from the deals you actually work: new SaaS subscriptions, renewals and upsells, enterprise licences, development SOWs, managed services, fixed-price bids and time-and-materials contracts.</p>
-              <p>And from everyone who can stall them: the CFO with the spreadsheet, the CTO who could build it in a sprint, procurement with a reverse auction, legal with an uncapped indemnity, and the champion who just went quiet.</p>
-              <a class="ui-btn" href="#pack">See what's inside <i class="ic ic-arrow"></i></a>
-            </div>
-            <ul class="lp-cats">
-              <li><b>Price and budget</b><span>"Just give me your best price."</span></li>
-              <li><b>Value and ROI</b><span>"Where's the return?"</span></li>
-              <li><b>Timing and stalls</b><span>"Call me next quarter."</span></li>
-              <li><b>Authority</b><span>"I need to run it by my boss."</span></li>
-              <li><b>Need and build in-house</b><span>"My team could build this."</span></li>
-              <li><b>Competition</b><span>"They offered unlimited seats."</span></li>
-              <li><b>Risk and security</b><span>"Is our data training your AI?"</span></li>
-              <li><b>Procurement and legal</b><span>"We pay net ninety."</span></li>
-              <li><b>Renewals and extensions</b><span>"Half these seats sit idle."</span></li>
-              <li><b>Services delivery</b><span>"Fixed price or nothing."</span></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="lp-section">
-        <div class="ui-wrap">
-          <div class="lp-head"><h2>Same objection, six different answers</h2><p>"It's too expensive" on a cold call is not "it's too expensive" in a redline. Every model answer is written for its medium.</p></div>
-          <div class="lp-mediums">
-            <a href="#library/medium=phone"><i class="ic ic-phone"></i><b>Phone</b><span>Tone, pace and the pause that makes them talk.</span></a>
-            <a href="#library/medium=video"><i class="ic ic-video"></i><b>Video</b><span>Share the spreadsheet, read the faces.</span></a>
-            <a href="#library/medium=inperson"><i class="ic ic-users"></i><b>In person</b><span>The whiteboard and the room.</span></a>
-            <a href="#library/medium=email"><i class="ic ic-mail"></i><b>Email</b><span>One ask, fifty to a hundred words.</span></a>
-            <a href="#library/medium=rfp"><i class="ic ic-doc"></i><b>RFP and redlines</b><span>Cite the clause, trade term for term.</span></a>
-            <a href="#library/medium=chat"><i class="ic ic-chat"></i><b>LinkedIn and Slack</b><span>Short, human, and on to a call.</span></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="lp-section">
+      <section class="lp-section lpc-sec">
         <div class="ui-wrap">
           <div class="lp-research">
             <div>
@@ -107,25 +305,31 @@
               <p>The answers use what the evidence says works: pause and ask before you answer, label the concern, use the buyer's own numbers, trade instead of discounting, make deciding feel safe. The playbook explains 36 techniques, from Carew's LAER and Sandler to SPIN, Challenger and Chris Voss's tactical empathy, with every source.</p>
               <a class="ui-btn" href="#playbook">Read the playbook <i class="ic ic-book"></i></a>
             </div>
-            <blockquote>In Gong's analysis of 67,149 sales calls, top reps paused longer after an objection and asked a question before answering. Average reps launched straight into a monologue.<cite>Gong Labs, handling sales objections</cite></blockquote>
+            <div>
+              <span class="lpc-num" aria-hidden="true">67,149</span>
+              <span class="lpc-num-cap" aria-hidden="true">Sales calls in Gong's analysis</span>
+              <blockquote>In Gong's analysis of 67,149 sales calls, top reps paused longer after an objection and asked a question before answering. Average reps launched straight into a monologue.<cite>Gong Labs, handling sales objections</cite></blockquote>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="lp-section">
+      <section class="lp-section lpc-sec">
         <div class="ui-wrap">
-          <div class="lp-head"><h2>Questions</h2></div>
-          <div class="lp-faq">
-            <details><summary>Is it free?</summary><p>Ten objections are free for good, with model answers, voice and every practice feature. The full pack of 1,000 is one payment; see the pack page.</p></details>
-            <details><summary>Who hears my recordings?</summary><p>Nobody. Recordings stay in your browser on your device and never reach our server. Your notes and practice history are saved to your account so they follow you.</p></details>
-            <details><summary>Whose voice is it?</summary><p>An AI voice generated on our own machine with open-source models, chosen as the most natural-sounding male voice in a listening-quality test. No real person's voice is copied.</p></details>
-            <details><summary>Does it work on my phone?</summary><p>Yes, in any modern browser. Hands-free runs are made for headphones: the buyer talks, you answer, the next one starts.</p></details>
-            <details><summary>Can my team use it?</summary><p>Each person needs their own account. For a team licence, use Submit feedback at the bottom of the page.</p></details>
+          <div class="lpc-faq-wrap">
+            <div class="lp-head"><h2>Questions about price, voice and privacy</h2></div>
+            <div class="lp-faq">
+              <details><summary>Is it free?</summary><p>Ten objections are free for good, with model answers, voice and every practice feature. The full pack of 1,000 is one payment; see the pack page.</p></details>
+              <details><summary>Who hears my recordings?</summary><p>Nobody. Recordings stay in your browser on your device and never reach our server. Your notes and practice history are saved to your account so they follow you.</p></details>
+              <details><summary>Whose voice is it?</summary><p>An AI voice generated on our own machine with open-source models, chosen as the most natural-sounding male voice in a listening-quality test. No real person's voice is copied.</p></details>
+              <details><summary>Does it work on my phone?</summary><p>Yes, in any modern browser. Hands-free runs are made for headphones: the buyer talks, you answer, the next one starts.</p></details>
+              <details><summary>Can my team use it?</summary><p>Each person needs their own account. For a team licence, use Submit feedback at the bottom of the page.</p></details>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="lp-section">
+      <section class="lp-section lpc-band-sec">
         <div class="ui-wrap">
           <div class="lp-band">
             <div><h2>Your next "no" is coming. Be ready for it.</h2><p>Start with ten free objections. It takes two minutes.</p></div>
