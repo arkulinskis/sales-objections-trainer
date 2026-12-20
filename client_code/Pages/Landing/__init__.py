@@ -4,7 +4,9 @@ from anvil.js.window import document
 from ._anvil_designer import LandingTemplate
 from ... import state
 
-YT_VIDEO = "zq7mqg8AvTM"  # the pitch video on the Addanapp channel (APP_MAKER/youtube/manifest.json)
+YT_VIDEO = "BdfxH0x8Sas"  # the pitch video on the Addanapp channel (APP_MAKER/youtube/manifest.json)
+# The step-by-step how-to video (APP_MAKER/youtube/watch_both.py), the second frame in the Watch section.
+YT_HOWTO = "xpX3uM6xHlM"
 
 
 class Landing(LandingTemplate):
@@ -19,6 +21,7 @@ class Landing(LandingTemplate):
         if me:
             state.set_attr(self.band_link, "href", "#home")
         self.dom_nodes["yt_cover"].addEventListener("click", self._play)
+        self.dom_nodes["yt_cover_howto"].addEventListener("click", self._play_howto)
 
     def _play(self, event):
         """Swap the cover for YouTube's privacy-enhanced player; nothing loads from YouTube before this click."""
@@ -26,6 +29,18 @@ class Landing(LandingTemplate):
         f = document.createElement("iframe")
         f.setAttribute("src", "https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0&playsinline=1" % YT_VIDEO)
         f.setAttribute("title", "Sales Objections Trainer video")
+        f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen")
+        f.setAttribute("allowfullscreen", "")
+        f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin")
+        frame.replaceChildren(f)
+
+
+    def _play_howto(self, event):
+        """Swap the cover for YouTube's privacy-enhanced player; nothing loads from YouTube before this click."""
+        frame = self.dom_nodes["yt_frame_howto"]
+        f = document.createElement("iframe")
+        f.setAttribute("src", "https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0&playsinline=1" % YT_HOWTO)
+        f.setAttribute("title", "Sales Objections Trainer how-to video")
         f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen")
         f.setAttribute("allowfullscreen", "")
         f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin")
