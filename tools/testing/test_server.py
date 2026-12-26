@@ -405,6 +405,23 @@ assert len(T.take_votes.search()) == 0 and (T.team_takes.get_by_id(tk)["expires"
 as_user(ravi)
 bad(call("take_open", tk)); assert anvil.server.call("take_clip", tk) is None and call("get_team")["shelf"] == []
 
+# the manager's list: ten at most, only what every rep can open; the manager is not told who did it
+as_user(rita)
+assert denied("team_assign", [free[0]])
+as_user(boss)
+bad(call("team_assign", free + ["WK-001"]), "eleven")
+bad(call("team_assign", [paid]), "a free team can't open a paid one")
+bad(call("team_assign", ["T-nope"]))
+ok(call("team_assign", [free[0], tid, free[0]], "Before Thursday"))
+assert [i["id"] for i in call("get_team")["list"]["items"]] == [free[0], tid]
+as_user(ravi)
+assert call("get_today")["team"]["todo"] == 2
+ok(call("practice_rate", tid, "close", 5))
+assert [i["done"] for i in call("get_team")["list"]["items"]] == [False, True] and call("get_today")["team"]["todo"] == 1
+as_user(boss)
+assert not any(i["done"] for i in call("get_team")["list"]["items"]), "the manager's page never says who practised"
+as_user(ravi)
+
 # the ramp plan: counts stay with the rep until they ask; a person signs
 bad(call("ramp_ask", 1))
 ok(call("ramp_begin"))

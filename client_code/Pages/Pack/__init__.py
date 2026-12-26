@@ -25,6 +25,7 @@ class Pack(PackTemplate):
         self.team_seats.text = "Room for you and %d reps (a free team has room for %d)" % (o["seats"], o["free_reps"])
         self.rep_note.text = "One payment. Yours for good, with every update." if p.get("gate_on") else "It will be $%s once, no monthly bill." % p["price"]
         extra = p.get("french") or 0
+        self.french_item.visible = extra > 5   # the five free ones alone are no reason to buy
         self.french_line.text = "%s written in Québec business French, included" % state.plural(extra, "objection")
         r = catalog.query({}, 0, 1)
         f = r["facets"]

@@ -44,6 +44,17 @@ class Team(TeamTemplate):
             self.code_label.text = "Code %s · %d of %d reps" % (t["code"], t["reps"], t["limit"])
             state.set_control_attr(self.link_box, "readonly", "readonly")
             state.set_control_attr(self.link_box, "aria-label", "Invite link")
+        a = d["list"]
+        catalog.add([i for i in a["items"] if not catalog.item(i["id"])])
+        self.list_rows.items = [dict(i, _n=n + 1, _meta=("Practised since " + state.short_date(a["set"])) if i["done"] else "") for n, i in enumerate(a["items"])]
+        self.list_note.text = a["note"]
+        self.list_note.visible = bool(a["note"])
+        self.run_list.visible = bool(a["items"])
+        self.list_button.visible = boss
+        self.list_button.text = "Change it" if a["items"] else "Choose up to ten"
+        self.list_part.visible = boss or bool(a["items"])
+        self.no_list.text = ("Pick up to ten for the team. You won't be told who practised: ask them, or listen to what they send." if boss else "")
+        self.no_list.visible = boss
         self.inbox_title.text = "Sent to you" if boss else "What you sent"
         self.take_rows.items = d["takes"]
         self.no_takes.visible = not d["takes"]
@@ -112,6 +123,19 @@ class Team(TeamTemplate):
         from ...Dialogs.TeamItem import TeamItem
         if alert(TeamItem(oid=oid), buttons=[], role="app-dialog", large=True):
             self._reload()
+
+    @handle("list_button", "click")
+    def list_button_click(self, **event_args):
+        from ...Dialogs.TeamList import TeamList
+        a = self.d["list"]
+        if alert(TeamList(current=a["items"], own=self.d["items"], full=self.d["team"]["licensed"], note=a["note"]), buttons=[], role="app-dialog", large=True):
+            self._reload()
+
+    @handle("run_list", "click")
+    def run_list_click(self, **event_args):
+        ids = [i["id"] for i in self.d["list"]["items"]]
+        catalog.set_queue(ids, self.d["team"]["name"])
+        router.go("drill", ids[0])
 
     @handle("run_own", "click")
     def run_own_click(self, **event_args):

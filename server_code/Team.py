@@ -234,6 +234,45 @@ def team_rename(team_name, my_name):
     return C.ok()
 
 
+# ------------------------------------------------------------------------------------------------ the list the manager gives out
+MAX_LIST = 10
+
+
+def _list_of(team, user, boss):
+    """The team's current list. A rep also sees which ones they have practised since it was set; the manager isn't told."""
+    from . import Pack
+    a = team["assigned"] if isinstance(team["assigned"], dict) else {}
+    done = set()
+    if a and not boss:
+        done = {x["oid"] for x in app_tables.attempts.search(user=user) if x["when"] and C.iso(_aware(x["when"])) >= a["set"]}
+    items = []
+    for oid in a.get("ids") or []:
+        o = Pack.find(oid, user)
+        if o:
+            items.append(dict(o, done=oid in done))
+    return {"items": items, "note": a.get("note") or "", "set": a.get("set") or ""}
+
+
+@anvil.server.callable(require_user=True)
+def team_assign(ids, note=""):
+    """The manager gives the team up to ten objections. Only ones every rep can really open."""
+    from . import Pack
+    user, me = _mine(manager=True)
+    ids = [C.text(i, 12) for i in ids] if isinstance(ids, (list, tuple)) else []
+    ids = [i for n, i in enumerate(ids) if i not in ids[:n]]
+    if len(ids) > MAX_LIST:
+        return C.fail("Ten at most. A short list gets practised.")
+    full = licensed(me["team"])
+    for oid in ids:
+        o = Pack.find(oid, user)
+        if o is None:
+            return C.fail("One of those objections doesn't exist any more.")
+        if not (full or o.get("free") or o.get("team")):
+            return C.fail("Your reps can't open %s: it needs the team pack." % oid)
+    me["team"]["assigned"] = {"ids": ids, "note": C.text(note, 200), "set": C.iso(C.now())} if ids else {}
+    return C.ok()
+
+
 # ------------------------------------------------------------------------------------------------ the page
 def purge(team=None):
     """Delete recordings past their end date (called when a team page opens, and hourly for everyone's)."""
@@ -307,7 +346,7 @@ def get_team():
                          "joined": C.iso(x["joined"])} for x in members],
             "takes": [_take_dict(t, user) for t in inbox[:200]], "shelf": shelf,
             "items": [item_teaser(r) for r in sorted(app_tables.team_items.search(team=team), key=lambda r: r["created"])],
-            "asks": [_ramp_dict(r) for r in asks],
+            "asks": [_ramp_dict(r) for r in asks], "list": _list_of(team, user, boss),
             "rules": {"keep": KEEP_DAYS, "shelf": SHELF_DAYS, "max": MAX_TAKES, "seconds": 120}}
 
 
@@ -317,12 +356,14 @@ def badge(user):
     if m is None:
         return None
     out: dict = {"name": m["team"]["name"], "manager": m["role"] == "manager", "manager_name": "", "to_hear": 0, "comments": 0,
-                 "asks": 0, "wanted": 0}
+                 "asks": 0, "wanted": 0, "todo": 0}
     boss = app_tables.team_members.get(team=m["team"], role="manager")
     out["manager_name"] = boss["name"] if boss else ""
     if out["manager"]:
         out["to_hear"] = len([t for t in _live(app_tables.team_takes.search(team=m["team"])) if not t["heard_at"] and t["user"] != user])
         out["asks"] = len(app_tables.ramp_weeks.search(team=m["team"], status="asked"))
+    else:
+        out["todo"] = len([i for i in _list_of(m["team"], user, False)["items"] if not i["done"]])
     for t in _live(app_tables.team_takes.search(member=m)):
         seen = _aware(t["rep_seen"])
         out["wanted"] += 1 if t["shelf"] == "asked" else 0

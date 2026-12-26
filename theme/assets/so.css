@@ -7,7 +7,7 @@
 .so-head .anvil-role-page-title { max-width: 18em; }
 .so-lead, .ui :where(.anvil-role-so-lead) { font-size: 1.15rem; line-height: 1.55; max-width: 60ch; margin: 0; }
 .so-sec { border-top: 2px solid var(--c-rule); padding-top: 20px; margin-top: 44px; display: grid; gap: 14px; }
-.so-sec > .anvil-role-btn, .so-head > .anvil-role-btn, .so-offer > .anvil-role-btn { justify-self: start; }
+.so-sec .anvil-role-btn, .so-head .anvil-role-btn, .dr-model > * > .anvil-role-btn { justify-self: start; }
 .so-sec p { margin: 0; max-width: 66ch; }
 .so-narrow { max-width: 860px; }
 .so-fine, .so-small { color: var(--c-muted); font-size: .875rem; line-height: 1.5; margin: 0; max-width: 62ch; }
@@ -26,7 +26,8 @@ html.ui-dark .ui :where(.anvil-role-so-date) { color: var(--c-brand); }
 .so-deskline { margin: 0; line-height: 1.45; }
 .so-deskgo { display: flex; flex-wrap: wrap; gap: 10px; }
 .ui :where(.anvil-role-so-result) { font-weight: 700; font-variant-numeric: tabular-nums; }
-.so-drillstage { display: grid; gap: 14px; }
+.dr-steps, .so-drillstage { grid-template-columns: minmax(0, 1fr); }
+.so-drillstage { display: grid; gap: 14px; min-width: 0; }
 .so-drillstage .so-stage { aspect-ratio: 16 / 8; min-height: 250px; }
 .so-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .so-go .anvil-role-fine-print { flex: 1 1 220px; }
@@ -56,10 +57,10 @@ i.so-w { background: var(--c-brand); } i.so-t { background: var(--c-ink); } i.so
 
 /* open rows */
 .anvil-role-so-rows > div { display: grid; }
-.so-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 20px; align-items: start; padding: 16px 0; border-top: 1px solid var(--c-line); }
+.so-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 0; align-items: start; padding: 16px 0; border-top: 1px solid var(--c-line); }
 .so-row-main { grid-column: 2; display: grid; gap: 5px; min-width: 0; }
-.so-row-end { grid-column: 3; display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
-.ui :where(.anvil-role-so-row-n) { font: 400 1.7rem/1 var(--font-display); color: var(--c-brand); min-width: 1.2em; }
+.so-row-end { grid-column: 3; display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-left: 20px; }
+.ui :where(.anvil-role-so-row-n) { font: 400 1.7rem/1 var(--font-display); color: var(--c-brand); min-width: 1.2em; margin-right: 18px; }
 .ui :where(.anvil-role-so-line) { font-weight: 700; font-size: 1.1rem; line-height: 1.35; overflow-wrap: anywhere; }
 .ui :where(.anvil-role-so-sit) { line-height: 1.5; max-width: 70ch; }
 .ui :where(.anvil-role-so-meta) { color: var(--c-muted); font-size: .875rem; }
@@ -118,7 +119,7 @@ i.so-w { background: var(--c-brand); } i.so-t { background: var(--c-ink); } i.so
 /* the pack's team offer, dialogs, takes */
 .so-teamoffer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; border-top: 2px solid var(--c-rule); padding-top: 24px; }
 .so-teamoffer > div { display: grid; gap: 14px; justify-items: start; align-content: start; } .so-h { margin: 0; font-size: 1.2rem; }
-.ui :where(.anvil-role-so-price) { font: 400 2.8rem/1 var(--font-display); }
+.ui :where(.anvil-role-so-price) { font: 400 2.8rem/1 var(--font-display); text-transform: uppercase; }
 .so-dialog { display: grid; gap: 14px; } .so-dialog .ui-field { margin: 0; }
 .so-rec { display: grid; grid-template-columns: auto minmax(80px, 1fr) auto auto; gap: 10px; align-items: center; }
 .so-four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
@@ -133,7 +134,7 @@ i.so-w { background: var(--c-brand); } i.so-t { background: var(--c-ink); } i.so
 }
 @media (max-width: 560px) {
   .so-page { padding-block: 22px 48px; }
-  .so-row { grid-template-columns: auto minmax(0, 1fr); } .so-row-end { grid-column: 2; justify-content: flex-start; }
+  .so-row { grid-template-columns: auto minmax(0, 1fr); } .so-row-end { grid-column: 2; justify-content: flex-start; margin-left: 0; }
   .ui a.so-take { grid-template-columns: minmax(0, 1fr) auto; } .so-take-line, .so-take-meta { grid-column: 1 / -1; } .so-take .anvil-role-badge { grid-column: 2; }
   .so-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .so-callform, .so-four { grid-template-columns: minmax(0, 1fr); }
@@ -150,3 +151,4 @@ i.so-w { background: var(--c-brand); } i.so-t { background: var(--c-ink); } i.so
   .ui-header, .ui-footer, .ui-tabbar, .so-noprint, .so-row-end .ui-btn { display: none !important; }
   .so-row { break-inside: avoid; } .so-sec { margin-top: 0; border-top: 0; } .so-page { padding: 0; }
 }
+@media (min-width: 900px) { .ui-footer-in { grid-template-columns: minmax(250px, 1fr) minmax(0, 2fr); } }

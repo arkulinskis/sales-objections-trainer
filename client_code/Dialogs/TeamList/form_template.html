@@ -1,0 +1,8 @@
+<div class="ui so-dialog so-listdlg">
+  <h2 class="dlg-h">What should the team practise?</h2>
+  <anvil-component type="Label" name="count" prop:role='["strong"]'></anvil-component><anvil-component type="RepeatingPanel" name="on_rows" prop:item_template="Sales_Objections_Trainer.Items.PickRow" prop:role='["so-rows"]'></anvil-component>
+  <label class="ui-field"><span>A line for the team <em>(optional)</em></span><anvil-component type="TextBox" name="note_box" prop:placeholder="For example: before Thursday's renewals"></anvil-component></label>
+  <div class="so-four"><label class="ui-field"><span>Find one</span><anvil-component type="TextBox" name="search_box" prop:placeholder="budget, renewal, legal"></anvil-component></label><label class="ui-field"><span>Kind</span><anvil-component type="DropDown" name="cat_drop"></anvil-component></label></div>
+  <anvil-component type="Label" name="limit_note" prop:role='["fine-print"]'></anvil-component><anvil-component type="RepeatingPanel" name="found_rows" prop:item_template="Sales_Objections_Trainer.Items.PickRow" prop:role='["so-rows"]'></anvil-component><anvil-component type="Label" name="none" prop:role='["muted-text"]' prop:text="Nothing matches."></anvil-component><anvil-component type="Label" name="error" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+  <div class="ui-row end"><anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn", "btn-ghost"]'></anvil-component><anvil-component type="Button" name="save_button" prop:text="Give it to the team" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+</div>

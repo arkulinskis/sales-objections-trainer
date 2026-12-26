@@ -27,15 +27,15 @@
 /* hero: the poster */
 .lpc-root .lp-hero { padding: 40px 0 0; background: none; }
 .lpc-root .lp-hero::before, .lpc-root .lp-hero::after { display: none; }
-.lpc-root .lp-hero > .ui-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-areas: "head head" "body art" "stats stats"; gap: 0 56px; align-items: start; }
+.lpc-root .lp-hero > .ui-wrap { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); grid-template-rows: auto 1fr; grid-template-areas: "head art" "body art" "stats stats"; gap: 0 56px; align-items: start; }
 .lpc-root .lp-copy { display: contents; }
 .lpc-root .lpc-head { grid-area: head; }
 /* design-ok: kicker-eyebrow (the approved type-first poster: tracked label line above the headline) */
 .lpc-root .lpc-kicker { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0 0 18px; font: 700 .74rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .2em; }
 /* design-ok: kicker-eyebrow */ .lpc-root .lpc-kicker span:first-child { color: var(--c-brand); }
 .lpc-root .lp-hero h1 { margin: 0 0 34px; font-size: inherit; line-height: .9; letter-spacing: -.025em; text-wrap: balance; }
-.lpc-root .lp-hero h1 .lpc-l1 { display: block; font-size: clamp(3rem, 9.4vw, 8.6rem); line-height: .88; }
-.lpc-root .lp-hero h1 .lpc-l2 { display: block; margin-top: .3em; font-size: clamp(1.9rem, 4.6vw, 4.2rem); line-height: .95; color: var(--c-brand); max-width: 15em; }
+.lpc-root .lp-hero h1 .lpc-l1 { display: block; font-size: clamp(3rem, 7.2vw, 6.7rem); line-height: .9; }
+.lpc-root .lp-hero h1 .lpc-l2 { display: block; margin-top: .3em; font-size: clamp(1.8rem, 3.5vw, 3.3rem); line-height: .98; color: var(--c-brand); max-width: 15em; }
 .lpc-root .lp-hero h1 em { font-style: normal; color: var(--c-ink); background: linear-gradient(var(--c-ink), var(--c-ink)) 0 92% / 100% .09em no-repeat; padding-bottom: .04em; }
 .lpc-root .lpc-body { grid-area: body; border-top: 2px solid var(--c-ink); padding-top: 26px; }
 .lpc-root .lp-lead { font: 400 1.22rem/1.5 var(--font-body); color: var(--c-ink); max-width: 38ch; margin: 0 0 28px; }
@@ -45,7 +45,7 @@
 .lpc-root .lp-proof { display: grid; gap: 4px; margin-top: 28px; font: 700 .74rem/1.5 var(--font-body); text-transform: uppercase; letter-spacing: .18em; color: var(--c-ink); }
 .lpc-root .lp-proof span { gap: 10px; }
 .lpc-root .lp-proof .ic { width: 22px; height: 2px; background: var(--c-brand); -webkit-mask: none; mask: none; }
-.lpc-root .lp-art { grid-area: art; aspect-ratio: auto; border-top: 2px solid var(--c-ink); padding-top: 26px; }
+.lpc-root .lp-art { grid-area: art; aspect-ratio: auto; }
 
 
 /* stats: numbers as type */

@@ -42,7 +42,7 @@ class Chain(ChainTemplate):
         self.situation.text = o["situation"]
         self.own_note.text = ("" if r["own"] else "This one uses general follow-ups. The ten free objections have their own.") + ("" if r["english"] else " The follow-ups are in English.")
         self.own_note.visible = bool(self.own_note.text.strip())
-        self.buyer.start(o["persona"])
+        self.buyer.start(o["persona"])  # English follow-ups, so English words here
         self._reset()
 
     def leave(self):

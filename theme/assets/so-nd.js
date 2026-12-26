@@ -27,7 +27,16 @@
     if (s.talk <= 20) return start;
     return s.talk <= 45 ? mix(start, POSE.closed, (s.talk - 20) / 25) : mix(POSE.closed, POSE.done, clamp((s.talk - 45) / 20));
   }
-  function words(s) {
+  function mots(s) {
+    if (s.phase === 'idle') return 'L\u2019acheteur attend que vous appuyiez sur lecture.';
+    if (s.phase === 'speaking') return 'L\u2019acheteur parle. Le bon de commande est de son c\u00f4t\u00e9 du bureau.';
+    if (s.phase === 'wait') return s.wait < 0.5 ? 'Il vient de se taire.' : s.wait < 1.5 ? 'Vous laissez de la place. Il l\u00e8ve les yeux.' : s.wait <= 6 ? 'Il se penche vers vous. Le bon de commande s\u2019approche.' : 'Le silence est long. Il se redresse.';
+    if (s.talk > 45) return 'Plus de 45 secondes. Il a recul\u00e9 sa chaise.';
+    if (s.talk > 20) return 'Vous parlez depuis un moment. Il s\u2019\u00e9loigne.';
+    return s.wait < 0.5 ? 'Vous avez r\u00e9pondu tout de suite. Il a crois\u00e9 les bras.' : 'Vous avez attendu, puis parl\u00e9. Il est encore pench\u00e9 vers vous.';
+  }
+  function words(s, fr) {
+    if (fr) return mots(s);
     if (s.phase === 'idle') return 'The buyer is waiting for you to press play.';
     if (s.phase === 'speaking') return 'The buyer is speaking. The order form is on their side of the desk.';
     if (s.phase === 'wait') return s.wait < 0.5 ? 'They have just stopped.' : s.wait < 1.5 ? 'You are leaving room. They look up.' : s.wait <= 6 ? 'They lean in. The order form comes your way.' : 'That is a long silence. They sit up again.';
@@ -137,7 +146,7 @@
         api = { theme: theme, snap: function () { settle(1, null); } };
         return {
           frame: function (t, dt) { if (!ctx.still) settle(1 - Math.exp(-dt * 4.2), t); },
-          resize: function (w, h) { var r = w / h, z = 3.62 * Math.max(1, Math.min(1.75, 1.36 / r)); ctx.camera.position.set(0.1, 1.86 + (z - 3.6) * 0.25, z); ctx.camera.lookAt(0, 0.98 - (z - 3.6) * 0.06, -0.1); },
+          resize: function (w, h) { var r = w / h, z = 3.62 * Math.max(1, Math.min(1.75, 1.74 / r)); ctx.camera.position.set(0.1, 1.86 + (z - 3.6) * 0.25, z); ctx.camera.lookAt(0, 0.98 - (z - 3.6) * 0.06, -0.1); },
           pick: function () { if (opt.onPick) opt.onPick(); },
           dispose: function () { api = null; }
         };
@@ -159,12 +168,12 @@
   }
 
   /* the live microphone moves the buyer; cb(json) gets the same numbers for the words beside it, about ten times a second */
-  function follow(b, cb) {
+  function follow(b, cb, fr) {
     var timer = setInterval(function () {
       var l = window.SOT.live();
       if (!l.on) return;
       var s = { phase: l.spoke ? 'talk' : 'wait', wait: l.wait, talk: l.talk };
-      b.set(s); if (cb) cb(JSON.stringify({ phase: s.phase, wait: s.wait, talk: s.talk, words: words(s) }));
+      b.set(s); if (cb) cb(JSON.stringify({ phase: s.phase, wait: s.wait, talk: s.talk, words: words(s, fr) }));
     }, 100);
     return function () { clearInterval(timer); };
   }

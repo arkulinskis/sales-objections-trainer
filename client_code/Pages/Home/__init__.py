@@ -29,6 +29,7 @@ class Home(HomeTemplate):
         if t:
             bits = []
             for n, one, many in ((t["to_hear"], "recording to hear", "recordings to hear"), (t["asks"], "sign-off waiting for you", "sign-offs waiting for you"),
+                                 (t.get("todo"), "objection on your team's list", "objections on your team's list"),
                                  (t["comments"], "new comment for you", "new comments for you"), (t["wanted"], "answer your manager wants to share", "answers your manager wants to share")):
                 if n:
                     bits.append(state.plural(n, one, many))

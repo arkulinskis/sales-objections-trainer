@@ -117,7 +117,7 @@ class Drill(DrillTemplate):
             media = anvil.server.call_s("team_item_clip", self.oid)
             self._clip = str(window.SOT.urlOf(media.get_bytes(), media.content_type)) if media else ""
         self._language()
-        self.buyer.start(o["persona"])
+        self.buyer.start(o["persona"], french=self.fr)
         self.pause.show_measure(None)
         state.set_attr(self.chain_link, "href", router.href("chain", self.oid))
         self.chain_link.visible = o["medium"] not in WRITTEN and not o.get("team")
@@ -256,7 +256,7 @@ class Drill(DrillTemplate):
         m = sound.measure(self.oid, 0)
         if not self._alive:
             return
-        self.pause.show_measure(m)
+        self.pause.show_measure(m, french=self.fr)
         if m.get("heard"):
             self.buyer.set("done", m["wait"], m["talk"])
         else:
@@ -273,7 +273,7 @@ class Drill(DrillTemplate):
     def _tick(self):
         if not self._alive:
             return
-        self.rec_label.text = "Recording " + _clock((window.Date.now() - self._t0) / 1000)
+        self.rec_label.text = ("Enregistrement " if self.fr else "Recording ") + _clock((window.Date.now() - self._t0) / 1000)
 
     def _timer_on(self):
         self._t0 = window.Date.now()
@@ -293,7 +293,7 @@ class Drill(DrillTemplate):
         self.go_button.text = self._t("Hear it, then answer")
         self.go_button.role = ["btn", "btn-primary", "btn-lg", "ic-play"]
         self._last_seconds = seconds or 0
-        self.rec_label.text = ("Saved: %s. Play it back below, then hear the model answer." % _clock(seconds)
+        self.rec_label.text = (("Enregistré: %s." if self.fr else "Saved: %s. Play it back below, then hear the model answer.") % _clock(seconds)
                                if seconds else "")
 
     @handle("rec_button", "click")
@@ -414,6 +414,8 @@ class Drill(DrillTemplate):
                     "12 hours" if box == 1 else state.plural(BOX_DAYS[box] // 2 or 1, "day"))
             else:
                 self.rate_result.text = "No problem: that's what practice is for. It comes back in 10 minutes."
+            if self.fr:
+                self.rate_result.text = "C'est noté. Elle reviendra dans vos révisions."
         if self.auto:
             self.auto_label.text = "Next objection in a moment..."
             window.setTimeout(self._next_fn, 1400)

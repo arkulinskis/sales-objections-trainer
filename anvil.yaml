@@ -550,6 +550,9 @@ db_schema:
     - admin_ui: {order: 5, width: 200}
       name: created
       type: datetime
+    - admin_ui: {order: 6, width: 200}
+      name: assigned
+      type: simpleObject
     indexes: []
     server: full
     title: Teams
@@ -617,10 +620,10 @@ native_deps:
     <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=9f44059932">
     <link rel="stylesheet" href="_/theme/app.css?v=23a694051d">
-    <link rel="stylesheet" href="_/theme/so.css?v=75ddc7f1f1">
+    <link rel="stylesheet" href="_/theme/so.css?v=0d1a8b5180">
     <script src="_/theme/sot-audio.js?v=e8b7c4d4f5"></script>
-    <script src="_/theme/so-tools.js?v=bdd3c70fb1"></script>
-    <script defer src="_/theme/so-nd.js?v=2c94560618"></script>
+    <script src="_/theme/so-tools.js?v=c196038f81"></script>
+    <script defer src="_/theme/so-nd.js?v=680c52f742"></script>
     <script src="_/theme/app-kit.js?v=0444106694"></script>
 package_name: Sales_Objections_Trainer
 runtime_options:

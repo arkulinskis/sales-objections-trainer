@@ -15,6 +15,7 @@ class BuyerStage(BuyerStageTemplate):
         self._b = None
         self._stop = None
         self._who = "cfo"
+        self._fr = False
         self._state = {"phase": "idle", "wait": 0, "talk": 0}
         super().__init__(**properties)
         self._heard = anvil.js.report_exceptions(self._live)
@@ -32,14 +33,16 @@ class BuyerStage(BuyerStageTemplate):
             self._b.dispose()
             self._b = None
 
-    def start(self, who):
+    def start(self, who, french=False):
+        self._fr = bool(french)
+        self._words()
         self._who = who if who in FACES else "cfo"
         if self._b is not None:
             self._b.dispose()
             self._b = window.SOND.buyer(self.dom_nodes["stage"], {"who": self._who, "state": self._state})
 
     def _words(self):
-        self.words.text = str(window.SOND.words(self._state))
+        self.words.text = str(window.SOND.words(self._state, self._fr))
 
     def set(self, phase, wait=0, talk=0):
         self._state = {"phase": phase, "wait": wait, "talk": talk}
@@ -51,7 +54,7 @@ class BuyerStage(BuyerStageTemplate):
         """Follow the microphone until quiet() (or the page closes)."""
         self.quiet()
         if self._b is not None:
-            self._stop = window.SOND.follow(self._b, self._heard)
+            self._stop = window.SOND.follow(self._b, self._heard, self._fr)
 
     def _live(self, text):
         import json

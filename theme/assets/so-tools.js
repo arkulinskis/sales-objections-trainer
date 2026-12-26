@@ -143,12 +143,12 @@
 
   /* ---------------------------------------------------------------- tomorrow's call pack: plain rules over the pack's own tags */
   var IND = [
-    ['software', 'Software and tech', /\b(software|saas|startup|app|platform company|developer|devops|fintech|tech)\b/i], ['health', 'Healthcare', /\b(hospital|clinic|health|medical|pharma\w*|dental|patient|care)\b/i],
-    ['finance', 'Banking and insurance', /\b(bank|insur\w+|credit union|wealth|payments?|fintech|lender|accounting)\b/i], ['public', 'Government and education', /\b(city|council|municipal\w*|government|ministry|state|county|university|school|college|public)\b/i],
-    ['make', 'Manufacturing', /\b(manufactur\w+|factory|plant|industrial|parts|packaging|steel|automotive)\b/i], ['logistics', 'Logistics and transport', /\b(logistics|freight|shipping|warehouse\w*|dispatch|fleet|trucking|delivery|transport|airline|rail)\b/i],
-    ['retail', 'Retail and e-commerce', /\b(retail\w*|e-commerce|store|stores|shop|grocery|brand|fashion|marketplace)\b/i], ['services', 'Agencies and professional services', /\b(agency|consult\w+|law firm|legal|architect\w*|studio|recruit\w+|staffing)\b/i],
-    ['build', 'Construction and property', /\b(construction|property|real estate|builder|contractor|housing|facilities)\b/i], ['energy', 'Energy and utilities', /\b(energy|utility|utilities|solar|oil|gas|water|power|mining)\b/i],
-    ['travel', 'Hotels, travel and food', /\b(hotel\w*|travel|restaurant\w*|hospitality|resort|food|catering|tourism)\b/i], ['media', 'Media and nonprofits', /\b(media|publish\w+|nonprofit|charity|museum|news|foundation|game|gaming)\b/i]];
+    ['software', 'Software and tech', /\b(startup|fintech|(software|saas|tech|technology|cloud|gaming) (company|firm|vendor|maker|startup|scale-?up|group)|developer tools|game studio)\b/i], ['health', 'Healthcare', /\b(hospitals?|clinics?|health|healthcare|medical|pharma\w*|dental|patients?|care homes?)\b/i],
+    ['finance', 'Banking and insurance', /\b(banks?|banking|insur\w+|credit union|wealth|payments (company|provider|processor|firm)|fintech|lender|accounting firm)\b/i], ['public', 'Government and education', /\b(city|council|municipal\w*|government|ministry|state agency|county|university|schools?|college|public sector)\b/i],
+    ['make', 'Manufacturing', /\b(manufactur\w+|factory|factories|plants?|industrial|parts (maker|supplier)|packaging|steel|automotive)\b/i], ['logistics', 'Logistics and transport', /\b(logistics|freight|shipping|warehouse\w*|dispatch|fleet|trucking|carrier|courier|transport|airline|rail)\b/i],
+    ['retail', 'Retail and e-commerce', /\b(retail\w*|e-commerce|stores|store chain|shops|grocery|fashion|marketplace)\b/i], ['services', 'Agencies and professional services', /\b(agency|consultanc\w+|consulting firm|law firm|architecture (firm|practice)|design studio|recruit\w+ (firm|agency)|staffing (firm|agency))\b/i],
+    ['build', 'Construction and property', /\b(construction|property|real estate|builders?|housing|facilities (company|firm|group))\b/i], ['energy', 'Energy and utilities', /\b(energy|utility|utilities|solar|oil|gas|water (company|authority)|power (company|grid|plant)|mining)\b/i],
+    ['travel', 'Hotels, travel and food', /\b(hotel\w*|travel|restaurant\w*|hospitality|resort|food|catering|tourism)\b/i], ['media', 'Media and nonprofits', /\b(media (company|group)|publish(er|ers|ing)|broadcaster|nonprofit|charity|museum|newspaper|foundation)\b/i]];
   SOT.industries = function () { return JSON.stringify(IND.map(function (d) { return [d[0], d[1], SOT._cat().items.filter(function (o) { return d[2].test(o.situation); }).length]; })); };
   /* the biggest yearly money amount named in a situation, or 0 */
   SOT.amount = function (s) {
