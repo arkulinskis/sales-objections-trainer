@@ -28,7 +28,7 @@ SHELF_DAYS = 365
 MAX_ITEMS = 60
 MAX_COMMENTS = 40
 ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
-WEEKS = [
+WEEKS: list = [
     {"n": 1, "title": "Meet the objections", "goal": "Practise 10 different objections out loud.",
      "needs": [["distinct", 10, "different objections practised"]]},
     {"n": 2, "title": "Say it better the second time", "goal": "Go back to the ones you missed until four feel right.",
@@ -636,7 +636,7 @@ def _weeks(user, m):
                     continue
             needs.append({"have": min(n[key], want), "want": want, "label": label})
         out.append({"n": w["n"], "title": w["title"], "goal": w["goal"], "needs": needs,
-                    "done": all(x["have"] >= x["want"] for x in needs)})
+                    "done": all(int(x["have"]) >= int(x["want"]) for x in needs)})
     return out
 
 
@@ -680,12 +680,10 @@ def ramp_ask(week, note=""):
     row = app_tables.ramp_weeks.get(member=m, week=week)
     if row is not None and row["status"] == "signed":
         return C.fail("That week is already signed.")
-    values = dict(status="asked", snapshot=w["needs"], rep_note=C.text(note, 300), asked_at=C.now(), manager_note="",
-                  signed_by="", signed_at=None)
     if row is None:
-        app_tables.ramp_weeks.add_row(team=m["team"], member=m, week=week, **values)
-    else:
-        row.update(**values)
+        row = app_tables.ramp_weeks.add_row(team=m["team"], member=m, week=week)
+    row.update(status="asked", snapshot=w["needs"], rep_note=C.text(note, 300), asked_at=C.now(), manager_note="",
+               signed_by="", signed_at=None)
     return C.ok()
 
 

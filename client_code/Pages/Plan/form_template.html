@@ -1,0 +1,13 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap so-page so-plan">
+
+      <a class="dr-back" href="#team"><i class="ic ic-back"></i><span>Team</span></a>
+      <header class="so-head"><anvil-component type="Label" name="title" prop:role='["page-title"]' prop:text="From first objection to first live call"></anvil-component></header>
+      <div anvil:name="none_part"><p class="so-lead">The plan needs someone to sign it, so it starts with a team.</p><a class="ui-btn primary" href="#team">Start or join a team</a></div>
+      <div anvil:name="rep_part"><p class="so-lead">Four weeks, then a final check with your manager. Go faster or slower: a week is done when its practice is done and your manager has signed it.</p><anvil-component type="Button" name="begin_button" prop:text="Start my plan" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component><anvil-component type="Label" name="begin_note" prop:role='["fine-print"]' prop:text="Counting starts now. Earlier practice stays in your history but doesn't count here."></anvil-component><anvil-component type="Label" name="since" prop:role='["fine-print"]'></anvil-component><anvil-component type="RepeatingPanel" name="week_rows" prop:item_template="Sales_Objections_Trainer.Items.PlanWeek" prop:role='["so-rows"]'></anvil-component></div>
+      <div anvil:name="boss_part"><p class="so-lead">Your reps ask, you decide. You see a week's counts only when they ask for its signature.</p><anvil-component type="RepeatingPanel" name="ask_rows" prop:item_template="Sales_Objections_Trainer.Items.AskRow" prop:role='["so-rows"]'></anvil-component><anvil-component type="Label" name="no_asks" prop:role='["muted-text"]' prop:text="Nobody has asked yet."></anvil-component>
+        <section class="so-sec"><h2>What the plan asks for</h2><anvil-component type="Label" name="outline" prop:role='["so-needs"]'></anvil-component><p class="muted small">Why a plan: The Bridge Group's 2024 survey of 351 B2B software companies put the average ramp for new sales development reps at 3.0 months. This plan covers objections only, not your product.</p></section></div>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -31,7 +31,10 @@
     await call('star_toggle', [free[1]]);
     window.UI_READY = false; location.hash = '#library';  // so the shots' #home draws again with the practice
     await until(() => window.UI_READY && location.hash === '#library', 'away from home', 30000);
-    window.SEED = { home: '#home' };
+    // a team run by this person, its own objection, a rep's plan page and one saved take on the team page
+    const team = await call('team_create', ['Harbour sales', 'Sam R.']);
+    await call('team_item_save', ['', { objection: 'Your last release broke our export. Why would we add seats now?', situation: 'An operations manager who has been a customer for two years.', response: 'You are right, it did. Can I show you what changed in how we release, and then you tell me if it is enough?', why: 'It owns the fault before it asks for anything.', lang: 'en', medium: 'phone', persona: 'manager', deal: 'renewal', cat: 'REN' }, null, false]);
+    window.SEED = { home: '#home', team: '#team', plan: '#plan', invite: '#join/' + ((await call('get_team', [])).team || {}).code };
     return window.SEED;
   } catch (e) {
     return { error: String(e && e.message || e) };

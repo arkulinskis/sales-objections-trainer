@@ -585,7 +585,7 @@ native_deps:
     <p>You answer out loud and record yourself, then hear the model answer with why it works, the next step it asks for and the trap to avoid. Rating your take schedules it for review, so the objections you miss come back until you have them. The playbook explains the 36 techniques behind the answers, with sources. Ten objections are free; the full pack is one payment.</p>
     <p>Who it's for: Account executives, SDRs, account managers and founders who sell software, SaaS, engineering services and contracts</p>
     <h2>What it does</h2><ul><li>1,000 objections across price, ROI, timing, authority, need, competition, risk, procurement, renewals and services delivery</li><li>Every buyer line and model answer voiced in one natural male voice</li><li>Record your answer in the browser, or type it for written objections</li><li>Model answers per medium with why it works, the next step and the trap to avoid</li><li>Spaced repetition: missed objections come back in minutes, nailed ones in weeks</li><li>Hands-free runs for headphones: hear, answer, compare, next</li><li>Notes and stars, downloadable as Markdown</li><li>A research playbook of 36 techniques and 6 mediums with sources</li></ul>
-    <h2>Questions</h2><h3>What kind of sales is it for?</h3><p>Software, SaaS subscriptions and renewals, enterprise licences, engineering and development services, managed services, fixed-price bids and time-and-materials contracts. Not cars or houses.</p><h3>Is it free?</h3><p>Ten objections are free for good, with voice and every practice feature. The full pack of 1,000 is a one-time purchase.</p><h3>Who hears my recordings?</h3><p>Nobody. Recordings stay in your browser on your device and are never uploaded.</p><h3>Where do the model answers come from?</h3><p>Each one is written for its situation and medium using published research and methods such as Gong&#x27;s call analysis, LAER, Sandler, SPIN, Challenger and tactical empathy. The playbook lists every source.</p>
+    <h2>Questions</h2><h3>What kind of sales is it for?</h3><p>Software, SaaS subscriptions and renewals, enterprise licences, engineering and development services, managed services, fixed-price bids and time-and-materials contracts. Not cars or houses.</p><h3>Is it free?</h3><p>Ten objections are free for good, with voice and every practice feature. The full pack of 1,000 is a one-time purchase.</p><h3>Who hears my recordings?</h3><p>Nobody, unless you send one. Recordings stay in your browser on your device. If you join a team, you can press Send on a single take so your manager hears it, and either of you can delete it.</p><h3>Where do the model answers come from?</h3><p>Each one is written for its situation and medium using published research and methods such as Gong&#x27;s call analysis, LAER, Sandler, SPIN, Challenger and tactical empathy. The playbook lists every source.</p>
     <p><a href="https://salesobjections.yourupskill.com/about">About Sales Objections Trainer</a> &middot; <a href="https://salesobjections.yourupskill.com/llms.txt">Sales Objections Trainer for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. Sales Objections Trainer needs JavaScript in your browser.</p>
     </div></noscript>
     <!-- seo:end -->
@@ -617,7 +617,10 @@ native_deps:
     <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=9f44059932">
     <link rel="stylesheet" href="_/theme/app.css?v=23a694051d">
-    <script src="_/theme/sot-audio.js?v=688aa8bb19"></script>
+    <link rel="stylesheet" href="_/theme/so.css?v=75ddc7f1f1">
+    <script src="_/theme/sot-audio.js?v=e8b7c4d4f5"></script>
+    <script src="_/theme/so-tools.js?v=bdd3c70fb1"></script>
+    <script defer src="_/theme/so-nd.js?v=2c94560618"></script>
     <script src="_/theme/app-kit.js?v=0444106694"></script>
 package_name: Sales_Objections_Trainer
 runtime_options:

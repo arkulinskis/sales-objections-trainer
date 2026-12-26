@@ -7,6 +7,7 @@ is_demo=True, so remove() deletes exactly what load() added.
 """
 import datetime as dt
 
+import anvil.tables as tables
 from anvil.tables import app_tables
 
 from . import common as C
@@ -39,6 +40,13 @@ def state():
 
 def ensure_loaded():
     """Called from get_objection: loads the demo once, unless an admin removed it."""
+    if state() == "never":
+        _first_load()
+
+
+@tables.in_transaction
+def _first_load():
+    """Two first visitors at once must not load it twice: look again inside the transaction."""
     if state() == "never":
         load()
 

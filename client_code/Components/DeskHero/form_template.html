@@ -1,0 +1,13 @@
+---
+custom_component: true
+toolbox_item:
+  group: Sales Objections Trainer
+  title: Landing example (the buyer across the desk)
+---
+<div class="so-desk">
+  <anvil-component type="Sales_Objections_Trainer.Components.BuyerStage" name="buyer"></anvil-component>
+  <p class="so-deskline"><b>Example: Marcus Bell, CFO, on a proposal review.</b> “I see features and I see a price. What I don't see is the return. Where's the ROI?”</p>
+  <div class="so-deskgo"><anvil-component type="Button" name="main_button" prop:text="Play the objection" prop:role='["btn", "btn-primary", "ic-play"]'></anvil-component><anvil-component type="Button" name="answer_button" prop:text="Hear the model answer" prop:role='["btn", "ic-headphones"]'></anvil-component><anvil-component type="Button" name="mic_button" prop:text="Use my microphone" prop:role='["btn", "ic-mic"]'></anvil-component></div>
+  <anvil-component type="Label" name="result" prop:role='["so-result"]'></anvil-component>
+  <p class="so-small">The buyer reacts to your timing: how long you wait after the objection and how long you talk. It's our picture of a research finding, not a prediction of what a real person will do.</p>
+</div>

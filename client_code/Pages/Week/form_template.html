@@ -1,0 +1,16 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap so-page so-weekpage">
+
+      <div class="so-hero"><div class="so-hero-copy"><anvil-component type="Label" name="dates" prop:role='["so-date"]'></anvil-component><anvil-component type="Label" name="quote" prop:role='["so-big"]'></anvil-component><anvil-component type="Label" name="situation" prop:role='["so-lead"]'></anvil-component><anvil-component type="Label" name="facts" prop:role='["fine-print"]'></anvil-component>
+          <div class="ui-row"><anvil-component type="Button" name="hear_button" prop:text="Hear the buyer" prop:role='["btn", "btn-primary", "btn-lg", "ic-play"]'></anvil-component><a class="ui-btn lg" anvil:name="drill_link">Record my answer</a></div></div>
+        <anvil-component type="Sales_Objections_Trainer.Components.BuyerStage" name="buyer"></anvil-component></div>
+      <section class="so-sec"><h2>One answer that works</h2><anvil-component type="Button" name="answer_button" prop:text="Hear the model answer" prop:role='["btn", "ic-headphones"]'></anvil-component>
+        <div anvil:name="answer_part" class="so-answer"><anvil-component type="Label" name="answer_text" prop:role='["so-answer-text"]'></anvil-component><h3>Why it works</h3><anvil-component type="Label" name="why_text" prop:role='["muted-text"]'></anvil-component></div></section>
+      <section class="so-sec so-split"><div><h2>Ask your network</h2><p class="muted">Post it yourself, in your own words. The app has no access to your LinkedIn.</p>
+          <div class="ui-row"><anvil-component type="Button" name="image_button" prop:text="Download the picture" prop:role='["btn", "ic-image"]'></anvil-component><anvil-component type="Button" name="video_button" prop:text="Make the short video" prop:role='["btn", "ic-video"]'></anvil-component></div><anvil-component type="Label" name="share_note" prop:role='["fine-print"]'></anvil-component></div>
+        <div><label class="ui-field"><span>Words to start from</span><anvil-component type="TextArea" name="post_box" prop:placeholder="" prop:height="210"></anvil-component></label><anvil-component type="Button" name="copy_button" prop:text="Copy the words" prop:role='["btn", "btn-primary", "ic-copy"]'></anvil-component></div></section>
+      <anvil-component type="Label" name="stock" prop:role='["fine-print"]'></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

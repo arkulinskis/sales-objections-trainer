@@ -1,0 +1,14 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap so-page so-join">
+
+      <div class="so-narrow"><header class="so-head"><anvil-component type="Label" name="title" prop:role='["page-title"]' prop:text="Join a team"></anvil-component></header><anvil-component type="Label" name="error" prop:role='["msg-error"]'></anvil-component>
+      <div anvil:name="code_part"><label class="ui-field"><span>The code your manager gave you</span><anvil-component type="TextBox" name="code_box" prop:placeholder="8 letters and numbers"></anvil-component></label><anvil-component type="Button" name="code_button" prop:text="Continue" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+      <div anvil:name="team_part"><anvil-component type="Label" name="facts" prop:role='["so-lead"]'></anvil-component>
+        <div class="so-two"><div><h3>They will see</h3><ul class="so-list"><li>The name you type here</li><li>Recordings you choose to send</li><li>A week of the new rep plan, when you ask for its sign-off</li></ul></div>
+          <div><h3>They won't see</h3><ul class="so-list"><li>Recordings you don't send. They stay on your device</li><li>Your ratings, notes and practice history</li><li>Your email address</li></ul></div></div>
+        <div anvil:name="name_part" class="so-ask"><label class="ui-field"><span>The name your team knows you by</span><anvil-component type="TextBox" name="name_box" prop:placeholder="For example: Sam R."></anvil-component></label><anvil-component type="Button" name="join_button" prop:text="Join the team" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component><p class="fine so-fine">You can leave any time. Leaving deletes everything you sent.</p></div>
+        <div anvil:name="signup_part" class="ui-row"><anvil-component type="Button" name="signup_button" prop:text="Create a free account to join" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component><anvil-component type="Button" name="signin_button" prop:text="I have an account" prop:role='["btn", "btn-lg"]'></anvil-component></div></div></div>
+    </div>
+  </anvil-block>
+</anvil-form>

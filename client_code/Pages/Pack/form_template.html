@@ -9,12 +9,13 @@
           </div>
           <div class="ui-card pk-price">
             <anvil-component type="Label" name="price" prop:role='["pk-amount"]'></anvil-component>
-            <p class="muted small">One payment. Yours for good, with every update.</p>
+            <h2 class="so-h">For you</h2><anvil-component type="Label" name="rep_note" prop:role='["muted-text"]'></anvil-component>
             <ul class="pk-list">
               <li><i class="ic ic-check"></i>All 1,000 objections for software, SaaS and services deals</li>
               <li><i class="ic ic-check"></i>Every model answer, with why it works, the next step and the trap</li>
               <li><i class="ic ic-check"></i>2,000 voice clips: the buyer and the answer, one natural voice</li>
               <li><i class="ic ic-check"></i>Six mediums: phone, video, in person, email, RFP and chat</li>
+              <li><i class="ic ic-check"></i><anvil-component type="Label" name="french_line" prop:role='["t"]'></anvil-component></li>
             </ul>
             <anvil-component type="Button" name="buy_button" prop:text="Get the full pack" prop:role='["btn", "btn-primary", "btn-lg", "btn-block"]'></anvil-component>
             <a class="ui-btn primary lg pk-signup" href="#auth/signup" anvil:name="signup_link">Create a free account first</a>
@@ -24,6 +25,14 @@
       </section>
 
       <div class="ui-wrap">
+        <section class="pk-sec so-teamoffer">
+          <div><h2>For a team</h2><p class="so-lead">One manager buys it once, and every rep in the team can open everything.</p>
+            <a class="ui-btn primary lg" href="#team">Open the team page</a></div>
+          <div><anvil-component type="Label" name="team_price" prop:role='["so-price"]'></anvil-component>
+            <anvil-component type="Label" name="team_note" prop:role='["muted-text"]'></anvil-component>
+            <ul class="so-list"><li><anvil-component type="Label" name="team_seats" prop:role='["t"]'></anvil-component></li><li>All 1,000 objections and their voice clips, for everyone in it</li><li>Recordings reps choose to send, with comments at the exact second</li><li>Your company's own objections, the new rep plan and the best answers shelf (free teams have these too)</li></ul></div>
+        </section>
+
         <section class="pk-sec">
           <h2>What's inside</h2>
           <div class="pk-cols">
@@ -54,8 +63,8 @@
           <div class="lp-faq">
             <details><summary>Who is it for?</summary><p>Account executives, SDRs, account managers and customer success people who handle renewals, agency and engineering-services founders, and anyone who sells contracts: SaaS subscriptions, enterprise licences, development work, managed services, fixed bids and time and materials. Not cars, not houses.</p></details>
             <details><summary>Where do the answers come from?</summary><p>Each model answer is written for its exact situation, buyer and medium, using techniques from published research: Gong's analysis of tens of thousands of sales calls, Carew's LAER, Sandler, SPIN, the Challenger research, Chris Voss's tactical empathy and Harvard's negotiation program. The playbook lists every source.</p></details>
-            <details><summary>Can I buy it for my team?</summary><p>Today the pack is sold per person. For a team licence, use Submit feedback at the bottom of the page and tell us how many seats you need.</p></details>
-            <details><summary>What happens to my notes and progress?</summary><p>They stay. Everything you practised on the free ten carries over, and your recordings never leave your browser.</p></details>
+            <details><summary>Can I buy it for my team?</summary><p>Yes. The manager starts a team, invites reps with a link and buys the team pack once from the team page. It covers the manager and up to 15 reps. When a rep leaves, their place is free for someone else, and that rep goes back to the free ten.</p></details>
+            <details><summary>What happens to my notes and progress?</summary><p>They stay. Everything you practised on the free ten carries over, and your recordings stay in your browser unless you press Send on one.</p></details>
             <details><summary>How does payment work?</summary><p>A single card payment through Stripe. We hold the payment for a short review before it is taken, and the pack opens right away while we check.</p></details>
           </div>
         </section>

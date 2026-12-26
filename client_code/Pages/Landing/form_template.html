@@ -47,26 +47,6 @@
 .lpc-root .lp-proof .ic { width: 22px; height: 2px; background: var(--c-brand); -webkit-mask: none; mask: none; }
 .lpc-root .lp-art { grid-area: art; aspect-ratio: auto; border-top: 2px solid var(--c-ink); padding-top: 26px; }
 
-/* CallHero recast as type: flat boxes, rules, no shadow */
-.lpc-root .ch { max-width: none; margin: 0; gap: 0; }
-.lpc-root .ch-card { background: transparent; border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; box-shadow: none; padding: 0 0 18px; margin: 0 0 18px; }
-.lpc-root .ch-call { border-top: 0; }
-.lpc-root .ch-you, .lpc-root .ch-deal { margin-left: 0; margin-right: 0; }
-.lpc-root .ch-av { border-radius: 0; background: var(--c-ink); color: var(--c-bg); font-family: var(--font-display); font-weight: 400; }
-.lpc-root .ch-who b { font: 700 .8rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .14em; }
-.lpc-root .ch-who small { font-size: .8rem; color: var(--c-muted); }
-.lpc-root .ch-live { border-radius: 0; background: var(--c-brand); color: var(--c-brand-ink); font: 700 .75rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .14em; padding: 6px 8px; }
-.lpc-root .ch-quote { margin-top: 16px; font: 400 clamp(1.4rem, 2.3vw, 1.95rem)/1.08 var(--font-display); letter-spacing: -.01em; text-transform: uppercase; }
-.lpc-root .ch-you-top b, .lpc-root .ch-deal-top b { font: 700 .76rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .16em; }
-.lpc-root .ch-dot { border-radius: 0; background: var(--c-brand); }
-.lpc-root .ch-bars i { background: var(--c-ink); border-radius: 0; opacity: 1; }
-.lpc-root .ch-bars i:nth-child(4n) { background: var(--c-brand); }
-.lpc-root .ch-model { color: var(--c-ink); }
-.lpc-root .ch-model .ic, .lpc-root .ch-deal-top .ic { color: var(--c-brand); }
-.lpc-root .ch-line { border-top: 2px solid var(--c-ink); color: var(--c-muted); }
-.lpc-root .ch-stamp { border-radius: 0; border-color: var(--c-brand); color: var(--c-brand); font-family: var(--font-display); font-weight: 400; }
-.lpc-root .ch-play .anvil-role-btn > button { border-radius: 0; background: var(--c-ink); border: 2px solid var(--c-ink); color: var(--c-bg); font: 700 .8rem/1.1 var(--font-body); text-transform: uppercase; letter-spacing: .14em; min-height: 48px; padding: 12px 20px; box-shadow: none; }
-.lpc-root .ch-play .anvil-role-btn > button:hover { background: var(--c-brand); border-color: var(--c-brand); opacity: 1; }
 
 /* stats: numbers as type */
 .lpc-root .lpc-stats { grid-area: stats; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 40px 0 0; border-top: 2px solid var(--c-ink); border-bottom: 2px solid var(--c-ink); }
@@ -201,13 +181,13 @@
               </div>
               <div class="lp-proof">
                 <span><i class="ic ic-check"></i>10 objections free, no card</span>
-                <span><i class="ic ic-check"></i>Your recordings stay on your device</span>
+                <span><i class="ic ic-check"></i>Recordings stay on your device unless you press Send</span>
                 <span><i class="ic ic-check"></i>Built on published sales research</span>
               </div>
             </div>
           </div>
           <div class="lp-art">
-            <anvil-component type="Sales_Objections_Trainer.Components.CallHero" name="hero" prop:oid="VAL-001"></anvil-component>
+            <anvil-component type="Sales_Objections_Trainer.Components.DeskHero" name="hero"></anvil-component>
           </div>
           <dl class="lpc-stats">
             <div><dt>1,000</dt><dd>Objections</dd></div>
@@ -259,6 +239,20 @@
         </div>
       </section>
 
+      <section class="lp-section lpc-sec" id="before">
+        <div class="ui-wrap">
+          <div class="lp-head"><h2 class="lpc-h">For the call you have tomorrow</h2></div>
+          <div class="lp-mediums">
+            <a href="#tomorrow"><b>Tomorrow's call</b><span>Say who you meet, get eight objections to rehearse tonight.</span></a>
+            <a href="#warmup"><b>Two-minute warm-up</b><span>Three out loud before you dial, with a reminder in your calendar.</span></a>
+            <a href="#chain"><b>Three in a row</b><span>Answer well and they still push back. Twice.</span></a>
+            <a href="#week"><b>Objection of the week</b><span>One free voice clip every Monday, ready to share.</span></a>
+            <a href="#team"><b>Practise as a team</b><span>Comments at the exact second, and your company's own objections.</span></a>
+            <a href="#francais" lang="fr-CA"><b>En français</b><span>Des objections écrites au Québec, pas traduites.</span></a>
+          </div>
+        </div>
+      </section>
+
       <section class="lp-section lpc-sec">
         <div class="ui-wrap">
           <p class="lpc-label"><span>Six mediums</span><span>One answer each</span></p>
@@ -297,10 +291,10 @@
             <div class="lp-head"><h2>Questions about price, voice and privacy</h2></div>
             <div class="lp-faq">
               <details><summary>Is it free?</summary><p>Ten objections are free for good, with model answers, voice and every practice feature. The full pack of 1,000 is one payment; see the pack page.</p></details>
-              <details><summary>Who hears my recordings?</summary><p>Nobody. Recordings stay in your browser on your device and never reach our server. Your notes and practice history are saved to your account so they follow you.</p></details>
+              <details><summary>Who hears my recordings?</summary><p>Nobody, unless you send one. Recordings stay in your browser on your device. If you join a team, you can press Send on a single take: then your manager hears it, and either of you can delete it. Your notes and practice history are saved to your account so they follow you.</p></details>
               <details><summary>Whose voice is it?</summary><p>An AI voice generated on our own machine with open-source models, chosen as the most natural-sounding male voice in a listening-quality test. No real person's voice is copied.</p></details>
               <details><summary>Does it work on my phone?</summary><p>Yes, in any modern browser. Hands-free runs are made for headphones: the buyer talks, you answer, the next one starts.</p></details>
-              <details><summary>Can my team use it?</summary><p>Each person needs their own account. For a team licence, use Submit feedback at the bottom of the page.</p></details>
+              <details><summary>Can my team use it?</summary><p>Yes. A manager starts a team and invites reps with a link; a manager and two reps are free. Reps send the takes they want heard, and the manager comments at the exact second. The team pack makes room for 15 reps and opens every objection for all of them, for one payment; the pack page has the price and says if it is on sale yet.</p></details>
             </div>
           </div>
         </div>

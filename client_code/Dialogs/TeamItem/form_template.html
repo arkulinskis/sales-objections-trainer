@@ -1,0 +1,13 @@
+<div class="ui so-dialog so-own">
+  <h2 class="dlg-h"><anvil-component type="Label" name="title" prop:role='["t"]'></anvil-component></h2>
+  <label class="ui-field"><span>What the buyer says</span><anvil-component type="TextArea" name="objection_box" prop:placeholder="Word for word, the way they say it" prop:height="80"></anvil-component></label>
+  <div class="so-rec"><anvil-component type="Button" name="rec_button" prop:text="Say it yourself" prop:role='["btn", "ic-mic"]'></anvil-component><canvas class="dr-meter" anvil:dom-node="meter" aria-hidden="true"></canvas><anvil-component type="Button" name="play_button" prop:text="Play" prop:role='["btn", "btn-sm", "ic-play"]'></anvil-component><anvil-component type="Button" name="drop_button" prop:text="Remove recording" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component></div>
+  <anvil-component type="Label" name="clip_text" prop:role='["fine-print"]'></anvil-component>
+  <label class="ui-field"><span>The situation <em>(optional)</em></span><anvil-component type="TextBox" name="situation_box" prop:placeholder="Who is speaking, and when does it come up?"></anvil-component></label>
+  <label class="ui-field"><span>The answer that works for you <em>(optional)</em></span><anvil-component type="TextArea" name="response_box" prop:placeholder="What your best people say back" prop:height="110"></anvil-component></label>
+  <label class="ui-field"><span>Why it works <em>(optional)</em></span><anvil-component type="TextBox" name="why_box" prop:placeholder=""></anvil-component></label>
+  <div class="so-four"><label class="ui-field"><span>Where</span><anvil-component type="DropDown" name="medium_drop"></anvil-component></label><label class="ui-field"><span>Who</span><anvil-component type="DropDown" name="persona_drop"></anvil-component></label><label class="ui-field"><span>Kind</span><anvil-component type="DropDown" name="cat_drop"></anvil-component></label><label class="ui-field"><span>Language</span><anvil-component type="DropDown" name="lang_drop"></anvil-component></label></div>
+  <p class="muted small">Only people in your team can hear or read this. Leave customers' names out.</p>
+  <anvil-component type="Label" name="error" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+  <div class="ui-row end"><anvil-component type="Button" name="delete_button" prop:text="Delete" prop:role='["btn", "btn-danger"]'></anvil-component><anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn", "btn-ghost"]'></anvil-component><anvil-component type="Button" name="save_button" prop:text="Save for the team" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+</div>

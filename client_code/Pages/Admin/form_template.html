@@ -18,7 +18,7 @@
           <a class="ui-card ui-stat ad-stat" href="#admin/pack"><anvil-component type="Label" name="s_items" prop:role='["stat-num"]'></anvil-component><span>practice attempts</span></a>
         </div>
         <anvil-component type="Label" name="demo_line" prop:role='["fine-print", "ad-demo-line"]'></anvil-component>
-        <anvil-component type="Button" name="lifetime_button" prop:text="Lifetime sales ($34)" prop:role='["btn"]'></anvil-component>
+        <anvil-component type="Button" name="lifetime_button" prop:text="Lifetime sales" prop:role='["btn"]'></anvil-component>
       </div>
 
       <div anvil:name="feedback_part">
@@ -54,8 +54,8 @@
             <h3>The pack</h3>
             <anvil-component type="Label" name="pack_line" prop:role='["muted-text"]'></anvil-component>
             <anvil-component type="Label" name="pack_audio" prop:role='["muted-text"]'></anvil-component>
-            <p class="muted small">The paid answers are not in the public repo. Import <b>pack.json</b> from the private sales-objections-pack folder; importing again replaces them.</p>
-            <anvil-component type="FileLoader" name="pack_file" prop:text="Import pack.json" prop:role='["btn", "btn-primary"]'></anvil-component>
+            <p class="muted small">The paid answers are not in the public repo. Import <b>pack.json</b> from the private sales-objections-pack folder; importing again replaces them. The Québec French ones work the same way: <b>french/french-pack.json</b>. Neither file touches the other.</p>
+            <anvil-component type="FileLoader" name="pack_file" prop:text="Import a pack file" prop:role='["btn", "btn-primary"]'></anvil-component>
           </div>
           <div class="ui-card">
             <h3>Access and audio</h3>
@@ -64,6 +64,18 @@
               <anvil-component type="TextBox" name="audio_box" prop:placeholder="http://localhost:8799/"></anvil-component>
             </label>
             <anvil-component type="Button" name="audio_save" prop:text="Save" prop:role='["btn"]'></anvil-component>
+          </div>
+          <div class="ui-card">
+            <h3>Objection of the week</h3>
+            <anvil-component type="Label" name="week_line" prop:role='["muted-text"]'></anvil-component>
+            <label class="ui-field"><span>Show this one this week</span><anvil-component type="DropDown" name="week_drop"></anvil-component></label>
+            <anvil-component type="Button" name="week_button" prop:text="Save" prop:role='["btn"]'></anvil-component>
+          </div>
+          <div class="ui-card">
+            <h3>Teams</h3>
+            <anvil-component type="Label" name="team_line" prop:role='["muted-text"]'></anvil-component>
+            <label class="ui-field"><span>Give a manager's team the team pack for free</span><anvil-component type="TextBox" name="team_box" prop:placeholder="The manager's email"></anvil-component></label>
+            <div class="ui-row"><anvil-component type="Button" name="grant_button" prop:text="Give it" prop:role='["btn"]'></anvil-component><anvil-component type="Button" name="ungrant_button" prop:text="Take the gift back" prop:role='["btn", "btn-ghost"]'></anvil-component></div>
           </div>
           <div class="ui-card">
             <h3>Waitlist</h3>

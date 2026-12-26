@@ -1,0 +1,13 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap so-page so-warm">
+
+      <header class="so-head"><anvil-component type="Label" name="title" prop:role='["page-title"]' prop:text="Two minutes before your call"></anvil-component><p class="so-lead">Three objections, out loud, hands-free. The buyer speaks, you answer, the model answer plays, you rate it.</p>
+        <anvil-component type="Button" name="go_button" prop:text="Start the warm-up" prop:role='["btn", "btn-primary", "btn-lg", "ic-headphones"]'></anvil-component></header>
+      <section class="so-sec"><h2>Today's three</h2><anvil-component type="RepeatingPanel" name="rows" prop:item_template="Sales_Objections_Trainer.Items.LineRow" prop:role='["so-rows"]'></anvil-component></section>
+      <section class="so-sec so-ics"><div><h2>Put it in your calendar</h2><p class="muted">Choose your days and a time. You get a calendar file with a reminder that repeats every week. Nothing is emailed and nobody else is told.</p></div>
+        <div class="so-ics-form"><fieldset class="so-days"><legend>Days</legend><anvil-component type="CheckBox" name="mo_check" prop:text="Mon"></anvil-component><anvil-component type="CheckBox" name="tu_check" prop:text="Tue"></anvil-component><anvil-component type="CheckBox" name="we_check" prop:text="Wed"></anvil-component><anvil-component type="CheckBox" name="th_check" prop:text="Thu"></anvil-component><anvil-component type="CheckBox" name="fr_check" prop:text="Fri"></anvil-component></fieldset>
+        <label class="ui-field"><span>Time</span><anvil-component type="DropDown" name="time_drop"></anvil-component></label><anvil-component type="Button" name="ics_button" prop:text="Download the calendar file" prop:role='["btn", "btn-primary", "ic-calendar"]'></anvil-component><anvil-component type="Label" name="ics_note" prop:role='["fine-print"]'></anvil-component></div></section>
+    </div>
+  </anvil-block>
+</anvil-form>

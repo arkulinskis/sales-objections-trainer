@@ -11,7 +11,7 @@
       <div class="pf-grid">
         <div class="ui-card ui-stack">
           <h3>Your name</h3>
-          <label class="ui-field"><span>Shown to other people</span>
+          <label class="ui-field"><span>For your account. A team sees only the name you type when you join it</span>
             <anvil-component type="TextBox" name="name_box"></anvil-component>
           </label>
           <anvil-component type="Button" name="save_button" prop:text="Save" prop:role='["btn", "btn-primary"]'></anvil-component>
@@ -32,6 +32,8 @@
       <div class="ui-card pf-more">
         <div class="pf-links">
           <a href="#admin" anvil:name="admin_link"><i class="ic ic-shield"></i>Admin</a>
+          <a href="#team"><i class="ic ic-users"></i>Your team</a>
+          <button type="button" anvil:name="lifetime_link" anvil:on-dom:click="self.lifetime_click"><i class="ic ic-star"></i>Lifetime access</button>
           <button type="button" anvil:on-dom:click="self.feedback_click"><i class="ic ic-chat"></i>Submit feedback</button>
           <button type="button" data-lk-open="overview"><i class="ic ic-lock"></i>Privacy &amp; Terms, and your data</button>
           <button type="button" anvil:on-dom:click="self.sign_out_click"><i class="ic ic-logout"></i>Sign out</button>

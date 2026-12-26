@@ -1,0 +1,23 @@
+---
+custom_component: true
+toolbox_item:
+  group: Sales Objections Trainer
+  title: Pause meter
+---
+<div class="so-meter">
+  <div anvil:name="numbers">
+    <dl class="so-nums">
+      <div><dt>You waited</dt><dd><anvil-component type="Label" name="wait" prop:role='["so-num"]'></anvil-component><anvil-component type="Label" name="wait_cap" prop:role='["so-cap"]'></anvil-component></dd></div>
+      <div><dt>You talked</dt><dd><anvil-component type="Label" name="talk" prop:role='["so-num"]'></anvil-component><span class="so-cap">in all</span></dd></div>
+      <div><dt>Longest stretch</dt><dd><anvil-component type="Label" name="longest" prop:role='["so-num"]'></anvil-component><span class="so-cap">without a pause</span></dd></div>
+      <div><dt>Pauses</dt><dd><anvil-component type="Label" name="pauses" prop:role='["so-num"]'></anvil-component><span class="so-cap">of half a second or more</span></dd></div>
+    </dl>
+    <div class="so-strip" anvil:dom-node="strip" aria-hidden="true"></div>
+    <p class="so-key" aria-hidden="true"><span><i class="so-w"></i>wait</span><span><i class="so-t"></i>talking</span><span><i class="so-g"></i>pause</span></p>
+  </div>
+  <anvil-component type="Label" name="nothing" prop:role='["muted-text"]'></anvil-component>
+  <details class="so-limits" anvil:name="limits"><summary>What this can and can't tell you</summary>
+    <p>It measures sound and silence in your recording, here in your browser, to about a tenth of a second. It can't tell what you said, whether it was right, or how you felt, and a noisy room can hide a pause.</p>
+    <p>Why it matters: when Gong compared sales calls, the best sellers paused longer after an objection than in the rest of the call, while average sellers went into a monologue of 21.45 seconds. <a href="https://www.gong.io/blog/handling-sales-objections" target="_blank" rel="noopener">Gong, published in 2018, updated in March 2026</a>. The study gives no ideal number of seconds, so neither do we.</p>
+  </details>
+</div>

@@ -20,8 +20,12 @@ class Landing(LandingTemplate):
         self.member_cta.visible = bool(me)
         if me:
             state.set_attr(self.band_link, "href", "#home")
+        self.hero.buyer.start("cfo")
         self.dom_nodes["yt_cover"].addEventListener("click", self._play)
         self.dom_nodes["yt_cover_howto"].addEventListener("click", self._play_howto)
+
+    def leave(self):
+        self.hero.close()
 
     def _play(self, event):
         """Swap the cover for YouTube's privacy-enhanced player; nothing loads from YouTube before this click."""

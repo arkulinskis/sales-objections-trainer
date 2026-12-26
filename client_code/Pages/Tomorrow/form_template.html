@@ -1,0 +1,15 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap so-page so-call">
+
+      <header class="so-head so-noprint"><anvil-component type="Label" name="title" prop:role='["page-title"]' prop:text="Who are you meeting tomorrow?"></anvil-component><p class="so-lead">Say what kind of buyer it is and get eight objections to rehearse tonight.</p></header>
+      <section class="so-callform so-noprint"><label class="ui-field so-wide"><span>A name for this call <em>(optional, stays on this device)</em></span><anvil-component type="TextBox" name="who_box" prop:placeholder="For example: the 10 o'clock renewal"></anvil-component></label>
+        <label class="ui-field"><span>Their industry</span><anvil-component type="DropDown" name="industry_drop"></anvil-component></label><label class="ui-field"><span>Who you will talk to</span><anvil-component type="DropDown" name="persona_drop"></anvil-component></label><label class="ui-field"><span>Size of the deal</span><anvil-component type="DropDown" name="band_drop"></anvil-component></label><label class="ui-field"><span>Kind of deal</span><anvil-component type="DropDown" name="deal_drop"></anvil-component></label>
+        <div class="so-wide ui-row"><anvil-component type="Button" name="build_button" prop:text="Pick my eight" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component><anvil-component type="CheckBox" name="open_check" prop:text="Only ones I can practise now"></anvil-component></div>
+        <p class="fine so-fine so-wide">Picked by rules, not a prediction: it compares your answers with the role, deal, amounts and words written in each objection, and mixes the kinds so you don't get eight about price.</p></section>
+      <div anvil:dom-node="result"></div>
+      <section class="so-sec" anvil:name="result_part"><div class="ui-row between"><h2><anvil-component type="Label" name="result_title" prop:role='["t"]'></anvil-component></h2><div class="ui-row so-noprint"><anvil-component type="Button" name="again_button" prop:text="Pick others" prop:role='["btn", "btn-sm", "ic-refresh"]'></anvil-component><anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "btn-sm", "ic-print"]'></anvil-component></div></div>
+        <anvil-component type="RepeatingPanel" name="rows" prop:item_template="Sales_Objections_Trainer.Items.LineRow" prop:role='["so-rows", "so-printrows"]'></anvil-component><anvil-component type="Label" name="lock_note" prop:role='["fine-print"]'></anvil-component><div class="so-noprint"><anvil-component type="Button" name="run_button" prop:text="Practise" prop:role='["btn", "btn-primary", "btn-lg", "ic-mic"]'></anvil-component></div></section>
+    </div>
+  </anvil-block>
+</anvil-form>

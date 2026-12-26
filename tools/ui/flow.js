@@ -77,7 +77,7 @@
     await page('#drill/VAL-001', () => $('.dr-buyer'), 'drill');
     ok(/ROI/.test($('.anvil-role-dr-quote').textContent), 'drill: the buyer line is shown');
     await click('.dr-buyer .anvil-role-btn button', 'Hear the objection');
-    await until(() => /Hear it again/.test($('.dr-buyer .anvil-role-btn-primary button').textContent), 'objection played', 45000);
+    await until(() => /Hear it again/.test($('.dr-buyer .anvil-role-btn button').textContent), 'objection played', 45000);
     ok(true, 'drill: the objection plays to the end');
     await click('.dr-you .anvil-role-btn button', 'Record my answer');
     await until(() => /Recording/.test($('.anvil-role-dr-timer').textContent), 'recording started');

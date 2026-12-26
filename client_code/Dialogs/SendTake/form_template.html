@@ -1,0 +1,8 @@
+<div class="ui so-dialog so-send">
+  <h2 class="dlg-h">Send this recording?</h2>
+  <anvil-component type="Label" name="who"></anvil-component>
+  <anvil-component type="Label" name="keep" prop:role='["muted-text"]'></anvil-component>
+  <label class="ui-field"><span>A line to go with it <em>(optional)</em></span><anvil-component type="TextBox" name="message_box" prop:placeholder="For example: was the question too early?"></anvil-component></label>
+  <anvil-component type="Label" name="error" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+  <div class="ui-row end"><anvil-component type="Button" name="cancel_button" prop:text="Keep it on this device" prop:role='["btn", "btn-ghost"]'></anvil-component><anvil-component type="Button" name="send_button" prop:text="Send" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+</div>

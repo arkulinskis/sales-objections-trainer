@@ -8,6 +8,19 @@ from ... import catalog, router, sound, state
 
 WRITTEN = ("email", "rfp", "chat")
 BOX_DAYS = {1: 1, 2: 3, 3: 7, 4: 16, 5: 35}
+HINT = "Answer out loud, as if the buyer were in front of you. Your recordings stay in this browser."
+HINT_TEAM = "Answer out loud, as if the buyer were in front of you. Your recordings stay in this browser unless you press Send."
+# The French objections: the page around them speaks French too.
+FR = {"Hear the objection": "Écouter l'objection", "Hear the message read out": "Écouter le message", "Hear it again": "Réécouter", "Stop": "Arrêter",
+      "Hide the words": "Cacher le texte", "Show the words": "Afficher le texte", "Hear it, then answer": "Écouter, puis répondre",
+      "I'm done": "J'ai fini", "Record my answer": "Enregistrer ma réponse", "Record again": "Réenregistrer", "Hear the model answer": "Écouter la réponse modèle",
+      "Read the model answer": "Lire la réponse modèle", "Play it again": "Réécouter", "Nailed it": "Réussi", "Close": "Presque", "Missed it": "Raté",
+      "Next objection": "Objection suivante", "Phone-line sound": "Son de ligne téléphonique", "What if they push back?": "Et s'ils insistent?",
+      "The buyer says": "L'acheteur dit", "Your answer": "Votre réponse", "What works": "Ce qui fonctionne", "How close was your answer?": "Étiez-vous proche?",
+      "Why it works": "Pourquoi ça marche", "The next step it asks for": "La prochaine étape demandée", "Avoid": "À éviter",
+      HINT: "Répondez à voix haute, comme si l'acheteur était devant vous. Vos enregistrements restent dans ce navigateur.",
+      HINT_TEAM: "Répondez à voix haute, comme si l'acheteur était devant vous. Vos enregistrements restent dans ce navigateur, sauf si vous appuyez sur Envoyer.",
+      "The microphone opens first; recording starts when the buyer stops.": "Le micro s'ouvre d'abord; l'enregistrement commence quand l'acheteur se tait."}
 
 
 def _clock(secs):
@@ -32,6 +45,9 @@ class Drill(DrillTemplate):
         self._t0 = 0
         self._last_seconds = 0
         self._playing = False
+        self.fr = False
+        self.lang = ""
+        self._clip = ""
         self._auto_rec = False
         self._data: dict = {}
         self._show_words = bool(state.store_get("sot.words", True))
@@ -40,7 +56,12 @@ class Drill(DrillTemplate):
         self._cycle_fn = anvil.js.report_exceptions(self._auto_cycle)
         self._next_fn = anvil.js.report_exceptions(self._go_next)
         self.takes_panel.add_event_handler("x-play", self._play_take)
+        self.takes_panel.add_event_handler("x-send", self._send_take)
+        self.takes_panel.add_event_handler("x-delete", self._delete_take)
         self._load()
+
+    def _t(self, text):
+        return FR.get(text, text) if self.fr else text
 
     # ------------------------------------------------------------------ loading
     def _load(self):
@@ -65,6 +86,13 @@ class Drill(DrillTemplate):
         self.level_chip.text = ch["level"]
         self.title_label.text = "%s · %s" % (o["id"], ch["stage"])
         self.situation.text = o["situation"]
+        self.fr = o.get("lang") == "fr-CA"
+        self.lang = "fr-CA" if self.fr else ""
+        if o["id"].startswith("T-"):
+            self.level_chip.visible = self.deal_chip.visible = False
+            self.title_label.text = (r.get("team") or {}).get("name") or ""
+        elif o["id"].startswith("WK-"):
+            self.title_label.text = ch["stage"]
         q = catalog.queue()
         if self.oid in q and len(q) > 1:
             self.queue_label.text = "%d of %d%s" % (q.index(self.oid) + 1, len(q),
@@ -73,7 +101,7 @@ class Drill(DrillTemplate):
             self.queue_label.text = ""
         if r["locked"]:
             self.locked_part.visible = True
-            self.locked_quote.text = "“%s”" % o["objection"]
+            self.locked_quote.text = ("« %s »" if self.fr else "“%s”") % o["objection"]
             state.heading(self.locked_quote, 1)
             p = catalog.pack()
             self.locked_text.text = ("The model answer, the coaching notes and both voice clips for this objection come "
@@ -82,15 +110,24 @@ class Drill(DrillTemplate):
             return
         self.open_part.visible = True
         self.side_part.visible = True
-        self.objection_text.text = "“%s”" % o["objection"]
+        self.objection_text.text = ("« %s »" if self.fr else "“%s”") % o["objection"]
         state.heading(self.objection_text, 1)
+        self.team = r.get("team")
+        if o.get("clip"):   # your company's own recording: it comes through the server, so only the team gets it
+            media = anvil.server.call_s("team_item_clip", self.oid)
+            self._clip = str(window.SOT.urlOf(media.get_bytes(), media.content_type)) if media else ""
+        self._language()
+        self.buyer.start(o["persona"])
+        self.pause.show_measure(None)
+        state.set_attr(self.chain_link, "href", router.href("chain", self.oid))
+        self.chain_link.visible = o["medium"] not in WRITTEN and not o.get("team")
         self._words()
         self.phone_check.visible = o["medium"] == "phone"
         self.phone_check.checked = bool(state.store_get("sot.phone", True))
         self.written_part.visible = o["medium"] in WRITTEN
         if o["medium"] in WRITTEN:
             self.typed_box.text = sound.typed(self.oid)
-            self.hear_button.text = "Hear the message read out"
+            self.hear_button.text = self._t("Hear the message read out")
         self.model_part.visible = False
         self.rate_part.visible = False
         self.next_button.visible = False
@@ -108,9 +145,30 @@ class Drill(DrillTemplate):
         if self.auto:
             window.setTimeout(self._cycle_fn, 500)
 
+    def _language(self):
+        """The words around a French objection, and an honest line when nothing on this device can read it out."""
+        self.hint.text = self._t(HINT_TEAM if self.team else HINT)
+        self.go_note.text = self._t("The microphone opens first; recording starts when the buyer stops.")
+        silent = self.fr and not (self._data.get("audio") or {}).get("q") and not sound.has_voice("fr")
+        if silent:
+            self.go_note.text = "Pas encore d'extrait audio, et cet appareil n'a pas de voix française: lisez l'objection à l'écran, puis répondez."
+        self.hear_button.visible = not silent
+        if not self.fr:
+            return
+        for part in (self.open_part,):
+            state.set_attr(part, "lang", "fr-CA")
+        for b in (self.hear_button, self.go_button, self.rec_button, self.reveal_button, self.nailed_button, self.close_button, self.missed_button,
+                  self.next_button, self.phone_check, self.chain_text):
+            b.text = self._t(b.text)
+        if silent:
+            self.reveal_button.text = "Lire la réponse modèle"
+        for n in ("h1", "h2", "h3", "h4", "t_why", "t_next", "t_avoid"):
+            self.dom_nodes[n].textContent = self._t(str(self.dom_nodes[n].textContent))
+
     def leave(self):
         """router.show() calls this when another page opens: stop sounds, recordings, timers; keep the note."""
         self._alive = False
+        self.buyer.quiet()
         self.auto = False
         if self._save_t:
             window.clearTimeout(self._save_t)
@@ -125,7 +183,7 @@ class Drill(DrillTemplate):
     # ------------------------------------------------------------------ 1. the buyer
     def _words(self):
         self.objection_text.visible = self._show_words
-        self.words_button.text = "Hide the words" if self._show_words else "Show the words"
+        self.words_button.text = self._t("Hide the words" if self._show_words else "Show the words")
         state.set_control_attr(self.words_button, "aria-pressed", "true" if self._show_words else "false")
 
     @handle("words_button", "click")
@@ -140,14 +198,69 @@ class Drill(DrillTemplate):
 
     def _hear(self):
         o = self._data["item"]
-        audio = self._data.get("audio") or {}
         self._playing = True
-        self.hear_button.text = "Stop"
-        why = sound.say(audio.get("q"), o["objection"], phone=bool(self.phone_check.checked) and o["medium"] == "phone")
+        self.hear_button.text = self._t("Stop")
+        self.buyer.set("speaking")
+        why = sound.say(self._url(), o["objection"], phone=self._phone(), lang=self.lang)
         self._playing = False
         if self._alive:
-            self.hear_button.text = "Hear it again"
+            self.hear_button.text = self._t("Hear it again")
+            self.buyer.set("idle")
         return why
+
+    def _url(self):
+        return self._clip or (self._data.get("audio") or {}).get("q")
+
+    def _phone(self):
+        return bool(self.phone_check.checked) and self._data["item"]["medium"] == "phone"
+
+    @handle("go_button", "click")
+    def go_button_click(self, **event_args):
+        """The whole exchange in one press: the buyer speaks, the recording starts the moment they stop."""
+        if self._auto_rec or self._playing:
+            sound.stop()
+            return
+        if sound.recording():
+            self._finish_take()
+            return
+        o = self._data["item"]
+        self._playing = True
+        self.go_button.text = self._t("Stop")
+        self.buyer.set("speaking")
+        r = sound.hear_then_record(self.oid, self.dom_nodes["meter"], self._url(), o["objection"], self._phone(), self.lang)
+        self._playing = False
+        if not self._alive:
+            if r.get("ok"):
+                sound.rec_stop()
+            return
+        if not r.get("ok"):
+            self.go_button.text = self._t("Hear it, then answer")
+            self.buyer.set("idle")
+            if r.get("error"):
+                state.toast(r["error"], "error")
+            return
+        self._timer_on()
+        self.buyer.set("wait", 0)
+        self.buyer.listen()
+
+    def _finish_take(self):
+        r = sound.rec_stop()
+        self._timer_off(r.get("seconds") if r.get("ok") else 0)
+        self._load_takes()
+        if r.get("ok"):
+            self._measure()
+
+    def _measure(self):
+        """The pause meter for the newest take, and the buyer in the pose it earned."""
+        self.buyer.quiet()
+        m = sound.measure(self.oid, 0)
+        if not self._alive:
+            return
+        self.pause.show_measure(m)
+        if m.get("heard"):
+            self.buyer.set("done", m["wait"], m["talk"])
+        else:
+            self.buyer.set("idle")
 
     @handle("hear_button", "click")
     def hear_button_click(self, **event_args):
@@ -165,7 +278,9 @@ class Drill(DrillTemplate):
     def _timer_on(self):
         self._t0 = window.Date.now()
         self.rec_label.text = "Recording 0:00"
-        self.rec_button.text = "Stop"
+        self.rec_button.text = self._t("Stop")
+        self.go_button.text = self._t("I'm done")
+        self.go_button.role = ["btn", "btn-danger", "btn-solid", "btn-lg", "ic-stop"]
         self.rec_button.role = ["btn", "btn-danger", "btn-solid", "ic-stop"]
         self._timer = window.setInterval(self._tick_fn, 250)
 
@@ -173,8 +288,10 @@ class Drill(DrillTemplate):
         if self._timer:
             window.clearInterval(self._timer)
             self._timer = 0
-        self.rec_button.text = "Record again"
-        self.rec_button.role = ["btn", "btn-primary", "ic-mic"]
+        self.rec_button.text = self._t("Record again")
+        self.rec_button.role = ["btn", "ic-mic"]
+        self.go_button.text = self._t("Hear it, then answer")
+        self.go_button.role = ["btn", "btn-primary", "btn-lg", "ic-play"]
         self._last_seconds = seconds or 0
         self.rec_label.text = ("Saved: %s. Play it back below, then hear the model answer." % _clock(seconds)
                                if seconds else "")
@@ -185,9 +302,7 @@ class Drill(DrillTemplate):
             sound.stop()  # ends the hands-free recording early (it saves the take)
             return
         if sound.recording():
-            r = sound.rec_stop()
-            self._timer_off(r.get("seconds") if r.get("ok") else 0)
-            self._load_takes()
+            self._finish_take()
             return
         sound.stop()
         r = sound.rec_start(self.oid, self.dom_nodes["meter"])
@@ -195,16 +310,30 @@ class Drill(DrillTemplate):
             state.toast(r.get("error") or "Recording failed.", "error")
             return
         self._timer_on()
+        self.buyer.set("wait", 0)
+        self.buyer.listen()
 
     def _load_takes(self):
         rows = sound.takes(self.oid)
         n = len(rows)
-        self.takes_panel.items = [{"oid": self.oid, "i": t["i"], "seconds": t["seconds"], "when": t["when"],
-                                   "label": "Take %d · %s · %s" % (n - k, _clock(t["seconds"]), state.ago(t["when"]))}
+        self.takes_panel.items = [{"oid": self.oid, "i": t["i"], "seconds": t["seconds"], "when": t["when"], "team": bool(self.team), "fr": self.fr,
+                                   "label": ("Prise %d · %s" % (n - k, _clock(t["seconds"]))) if self.fr else "Take %d · %s · %s" % (n - k, _clock(t["seconds"]), state.ago(t["when"]))}
                                   for k, t in enumerate(rows)]
 
     def _play_take(self, i=0, **event_args):
         sound.play_take(self.oid, i)
+
+    def _delete_take(self, i=0, **event_args):
+        sound.delete_take(self.oid, i)
+        self.pause.show_measure(None)
+        self._load_takes()
+
+    def _send_take(self, i=0, **event_args):
+        from ...Dialogs.SendTake import SendTake
+        sound.stop()
+        sent = alert(SendTake(oid=self.oid, index=i, team=self.team), buttons=[], role="app-dialog")
+        if sent:
+            state.toast("Sent. Comments appear on your team page.", "ok")
 
     @handle("typed_box", "lost_focus")
     def typed_box_lost_focus(self, **event_args):
@@ -222,13 +351,20 @@ class Drill(DrillTemplate):
         self.missing_text.visible = not d
         for c in (self.response_text, self.replay_button, self.why_text, self.next_text, self.avoid_text, self.tip_text):
             c.visible = bool(d)
+        for part, key in ((self.f_why, "why"), (self.f_next, "next_step"), (self.f_avoid, "avoid"), (self.f_tip, "tip")):
+            part.visible = bool(d and d.get(key))
+        if d and not d.get("response"):   # a company objection nobody has written an answer for
+            self.response_text.visible = self.replay_button.visible = False
+            self.missing_text.visible = True
+            self.missing_text.text = "No answer written yet. Your manager can add the one that works for your company."
+            play = False
         if not d:
             return
         self.response_text.text = d.get("response") or ""
         self.why_text.text = d.get("why") or ""
         self.next_text.text = d.get("next_step") or ""
         self.avoid_text.text = d.get("avoid") or ""
-        self.tip_title.text = catalog.label("medium", o["medium"]) + " tip"
+        self.tip_title.text = ("Conseil: " + catalog.FR["medium"][o["medium"]]) if self.fr else catalog.label("medium", o["medium"]) + " tip"
         self.tip_text.text = d.get("tip") or ""
         self.tech_panel.items = [{"id": t, "name": catalog.label("tech", t)} for t in (d.get("techniques") or [])]
         if play:
@@ -237,23 +373,24 @@ class Drill(DrillTemplate):
     def _play_answer(self):
         d = self._data.get("details") or {}
         audio = self._data.get("audio") or {}
-        self.replay_button.text = "Stop"
-        why = sound.say(audio.get("a"), d.get("response") or "")
+        if self.fr and not audio.get("a") and not sound.has_voice("fr"):
+            self.replay_button.visible = False
+            return "ended"
+        self.replay_button.text = self._t("Stop")
+        why = sound.say(audio.get("a"), d.get("response") or "", lang=self.lang)
         if self._alive:
-            self.replay_button.text = "Play it again"
+            self.replay_button.text = self._t("Play it again")
         return why
 
     @handle("reveal_button", "click")
     def reveal_button_click(self, **event_args):
         if sound.recording():
-            r = sound.rec_stop()
-            self._timer_off(r.get("seconds") if r.get("ok") else 0)
-            self._load_takes()
+            self._finish_take()
         self._reveal(True)
 
     @handle("replay_button", "click")
     def replay_button_click(self, **event_args):
-        if self.replay_button.text == "Stop":
+        if self.replay_button.text == self._t("Stop"):
             sound.stop()
             return
         self._play_answer()
@@ -397,6 +534,8 @@ class Drill(DrillTemplate):
         sound.beep()
         self.auto_label.text = "Your turn. Answer out loud; stop talking when you're done."
         self._timer_on()
+        self.buyer.set("wait", 0)
+        self.buyer.listen()
         self._auto_rec = True
         r = sound.rec_until_silence(self.oid, self.dom_nodes["meter"], 90, 2.2)
         self._auto_rec = False
@@ -404,6 +543,8 @@ class Drill(DrillTemplate):
             return
         self._timer_off(r.get("seconds") if r.get("ok") else 0)
         self._load_takes()
+        if r.get("ok"):
+            self._measure()
         if not r.get("ok"):
             state.toast(r.get("error") or "Recording failed.", "error")
             self.auto = False

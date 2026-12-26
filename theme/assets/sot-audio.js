@@ -7,8 +7,11 @@
      SOT.stop()                        stops playback, speech and any recording wait
      SOT.beep()                        a short tone ("your turn")
      SOT.playing()                     true while something plays
-   Recording (takes never leave the browser: IndexedDB "sot-takes", last 3 per objection)
-     SOT.recStart(oid, canvas)         -> Promise(JSON {ok, error}); draws a live level meter on canvas
+   Recording (takes stay in the browser: IndexedDB "sot-takes", last 3 per objection. The one way out is the send
+   button in Dialogs/SendTake, for people in a team)
+     SOT.recStart(oid, canvas, {hold}) -> Promise(JSON {ok, error}); draws a live level meter on canvas. hold: the
+                                       microphone is open but nothing is kept until SOT.recGo()
+     SOT.recGo() / SOT.recCancel()     start keeping sound now / close the microphone and keep nothing
      SOT.recStop()                     -> Promise(JSON {ok, seconds}); saves the take
      SOT.recUntilSilence(oid, canvas, maxSec, quietSec) -> Promise(JSON {ok, seconds, why}) for hands-free runs
      SOT.recording()                   true while recording
@@ -21,6 +24,7 @@
      SOT.cached(version)               -> the cached text for this version, or ''
      SOT.query(filtersJson, offset, limit) -> JSON {count, items, ids, facets}
      SOT.item(id)                      -> JSON teaser or ''
+     SOT.addItems(json)                teasers that aren't part of the 1,000 (see so-tools.js for the other additions)
      SOT.ids(filtersJson)              -> JSON [ids]
 */
 (function () {
@@ -52,15 +56,18 @@
 
   SOT.playing = function () { return !!cur || (window.speechSynthesis && window.speechSynthesis.speaking); };
 
-  SOT.stop = function () {
+  var speakEnd = null;
+  SOT.stop = function (keep) {
     finish('stopped');
     if (window.speechSynthesis) window.speechSynthesis.cancel();
-    if (rec && rec.waiting) rec.waiting('stopped');
+    if (speakEnd) speakEnd('stopped');
+    if (SOT.clip) SOT.clip.stop();
+    if (keep !== true && rec && rec.waiting) rec.waiting('stopped');
   };
 
   SOT.play = function (url, opts) {
     opts = opts || {};
-    SOT.stop();
+    SOT.stop(opts.keep);
     return new Promise(function (resolve) {
       var el = new Audio();
       el.preload = 'auto';
@@ -88,24 +95,28 @@
     });
   };
 
-  function maleVoice() {
+  function maleVoice(lang) {
     var vs = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+    if (/^fr/i.test(lang || '')) return vs.find(function (v) { return /^fr[-_]CA/i.test(v.lang); }) || vs.find(function (v) { return /^fr/i.test(v.lang); }) || null;
     var en = vs.filter(function (v) { return /^en/i.test(v.lang); });
     var pick = en.find(function (v) { return /guy|david|mark|daniel|george|male|james|ryan|christopher/i.test(v.name); });
     return pick || en[0] || null;
   }
 
+  SOT.hasVoice = function (lang) { return !!maleVoice(lang); };
+
   SOT.speak = function (text, opts) {
     opts = opts || {};
-    SOT.stop();
+    SOT.stop(opts.keep);
     return new Promise(function (resolve) {
       if (!window.speechSynthesis) { resolve('error'); return; }
       var u = new SpeechSynthesisUtterance(text), done = false;
-      function end(why) { if (!done) { done = true; clearTimeout(guard); resolve(why); } }
+      function end(why) { if (!done) { done = true; clearTimeout(guard); speakEnd = null; resolve(why); } }
+      speakEnd = end;
       /* some browsers (and headless Chrome) never fire onend: give up after the time the text needs */
       var guard = setTimeout(function () { end('ended'); }, 2500 + text.split(/\s+/).length * 450 / (opts.rate || 1));
-      var v = maleVoice();
-      if (v) u.voice = v;
+      var v = maleVoice(opts.lang);
+      if (v) { u.voice = v; u.lang = v.lang; } else if (opts.lang) u.lang = opts.lang;
       u.rate = opts.rate || 1;
       u.onend = function () { end('ended'); };
       u.onerror = function () { end('error'); };
@@ -172,6 +183,9 @@
       return SOT.play(url).then(function (why) { URL.revokeObjectURL(url); return why; });
     });
   };
+  SOT.deleteTake = function (oid, i) {
+    return SOT._list(oid).then(function (list) { list.splice(i, 1); memTakes[oid] = list; return putList(oid, list); });
+  };
   SOT.deleteTakes = function (oid) { delete memTakes[oid]; return putList(oid, []); };
 
   /* ---------------------------------------------------------------- recording */
@@ -186,6 +200,20 @@
     return (v && v.trim()) || fallback;
   }
 
+  /* the live estimate that moves the buyer scene; the numbers people read come from SOT.analyse on the finished take */
+  function follow(state, rms) {
+    var now = performance.now(), dt = Math.min(0.1, (now - (state.t || now)) / 1000);
+    state.t = now;
+    if (!state.keep) { state.floor = Math.min(0.02, (state.floor || rms) * 0.95 + rms * 0.05); return; }
+    if (rms > Math.max(0.022, (state.floor || 0.006) * 3.2)) { state.hot = (state.hot || 0) + dt; if (state.hot > 0.06) { state.spoke = true; state.quiet = 0; } }
+    else { state.hot = 0; state.quiet = (state.quiet || 0) + dt; }
+    if (!state.spoke) state.wait = (state.wait || 0) + dt; else state.talk = (state.talk || 0) + dt;
+  }
+  SOT.live = function () {
+    var s = rec && rec.state;
+    return { on: !!(s && s.keep), spoke: !!(s && s.spoke), wait: (s && s.wait) || 0, talk: (s && s.talk) || 0, quiet: (s && s.quiet) || 0 };
+  };
+
   function meter(canvas, analyser, state) {
     var buf = new Uint8Array(analyser.fftSize), bars = [], g = canvas && canvas.getContext('2d');
     function frame() {
@@ -195,6 +223,7 @@
       for (var i = 0; i < buf.length; i++) { var x = (buf[i] - 128) / 128; sum += x * x; }
       var rms = Math.sqrt(sum / buf.length);
       state.level = rms;
+      follow(state, rms);
       if (g) {
         var w = canvas.clientWidth || 300, h = canvas.clientHeight || 56, dpr = window.devicePixelRatio || 1;
         if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
@@ -216,8 +245,9 @@
 
   SOT.recording = function () { return !!(rec && rec.mr && rec.mr.state === 'recording'); };
 
-  SOT.recStart = function (oid, canvas) {
-    if (SOT.recording()) return Promise.resolve(JSON.stringify({ ok: false, error: 'Already recording.' }));
+  SOT.recStart = function (oid, canvas, opts) {
+    var hold = !!(opts && opts.hold);
+    if (rec) return Promise.resolve(JSON.stringify({ ok: false, error: 'Already recording.' }));
     SOT.stop();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder)
       return Promise.resolve(JSON.stringify({ ok: false, error: 'This browser cannot record audio.' }));
@@ -230,8 +260,9 @@
       var src = c.createMediaStreamSource(stream);
       src.connect(analyser);
       mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-      rec = { oid: oid, mr: mr, stream: stream, chunks: chunks, t0: performance.now(), state: state, src: src, mime: mr.mimeType || mime };
-      mr.start(500);
+      rec = { oid: oid, mr: mr, stream: stream, chunks: chunks, t0: performance.now(), state: state, src: src, mime: mr.mimeType || mime, live: hold || (opts && opts.live) || false };
+      state.keep = !hold;
+      if (!hold) mr.start(500);
       meter(canvas, analyser, state);
       return JSON.stringify({ ok: true });
     }).catch(function (e) {
@@ -241,7 +272,28 @@
     });
   };
 
+  SOT.recGo = function () {
+    if (!rec || rec.mr.state !== 'inactive') return false;
+    rec.mr.start(500);
+    rec.t0 = performance.now();
+    rec.state.keep = true;
+    return true;
+  };
+
+  SOT.recCancel = function () {
+    var r = rec;
+    rec = null;
+    if (!r) return;
+    r.state.on = false;
+    cancelAnimationFrame(r.state.raf);
+    try { r.src.disconnect(); } catch (e) {}
+    r.mr.ondataavailable = r.mr.onstop = null;
+    if (r.mr.state !== 'inactive') r.mr.stop();
+    r.stream.getTracks().forEach(function (t) { t.stop(); });
+  };
+
   SOT.recStop = function () {
+    if (rec && rec.mr.state === 'inactive') { SOT.recCancel(); return Promise.resolve(JSON.stringify({ ok: false, error: 'Nothing recorded yet.' })); }
     if (!rec || !rec.mr) return Promise.resolve(JSON.stringify({ ok: false, error: 'Not recording.' }));
     var r = rec;
     rec = null;
@@ -253,7 +305,7 @@
         r.stream.getTracks().forEach(function (t) { t.stop(); });
         var seconds = Math.round((performance.now() - r.t0) / 100) / 10;
         var blob = new Blob(r.chunks, { type: r.mime || 'audio/webm' });
-        var take = { when: new Date().toISOString(), seconds: seconds, blob: blob };
+        var take = { when: new Date().toISOString(), seconds: seconds, blob: blob, live: r.live };
         getList(r.oid).then(function (list) {
           list = [take].concat(list).slice(0, 3);
           memTakes[r.oid] = list;
@@ -264,9 +316,10 @@
     });
   };
 
-  SOT.recUntilSilence = function (oid, canvas, maxSec, quietSec) {
+  /* opened: true when hearThenRecord() already started the recording */
+  SOT.recUntilSilence = function (oid, canvas, maxSec, quietSec, opened) {
     maxSec = maxSec || 90; quietSec = quietSec || 2.2;
-    return SOT.recStart(oid, canvas).then(function (txt) {
+    return (opened ? Promise.resolve('{"ok": true}') : SOT.recStart(oid, canvas, { live: 'beep' })).then(function (txt) {
       var res = JSON.parse(txt);
       if (!res.ok) return txt;
       return new Promise(function (resolve) {
@@ -366,6 +419,16 @@
     return JSON.stringify({ count: hits.length, items: hits.slice(offset, offset + limit).map(strip),
                             facets: facets, free: hits.filter(function (o) { return o.free; }).length });
   };
+
+  SOT.addItems = function (text) {
+    JSON.parse(text).forEach(function (o) { if (!cat.byId[o.id] || !/^[A-Z]{3}-\d{3}$/.test(o.id)) cat.byId[o.id] = o; });
+  };
+  /* for so-tools.js */
+  SOT._cat = function () { return cat; };
+  SOT._strip = strip;
+  SOT._ac = ac;
+  SOT._list = function (oid) { return getList(oid).then(function (l) { return !l.length && memTakes[oid] ? memTakes[oid] : l; }); };
+  SOT._put = putList;
 
   SOT.item = function (id) { var o = cat.byId[id]; return o ? JSON.stringify(strip(o)) : ''; };
 })();

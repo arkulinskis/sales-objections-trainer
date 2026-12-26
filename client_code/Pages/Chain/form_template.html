@@ -1,0 +1,21 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap so-page so-chain">
+
+      <header class="so-head"><anvil-component type="Label" name="title" prop:role='["page-title"]' prop:text="Three objections in a row"></anvil-component></header>
+      <div anvil:name="pick_part"><p class="so-lead">Real buyers don't stop after your first good answer. Answer, say what kind of answer it was, and they come back with a second one, then a third.</p>
+        <section class="so-sec"><h2>Pick a call</h2><anvil-component type="RepeatingPanel" name="rows" prop:item_template="Sales_Objections_Trainer.Items.LineRow" prop:role='["so-rows"]'></anvil-component></section></div>
+      <div anvil:name="play_part"><anvil-component type="Label" name="situation" prop:role='["so-lead"]'></anvil-component><anvil-component type="Label" name="own_note" prop:role='["fine-print"]'></anvil-component>
+        <div class="so-hero" anvil:name="turn_part"><div class="so-hero-copy"><anvil-component type="Label" name="step" prop:role='["so-date"]'></anvil-component><anvil-component type="Label" name="quote" prop:role='["so-big"]'></anvil-component>
+            <div class="ui-row"><anvil-component type="Button" name="talk_button" prop:text="Hear it, then answer" prop:role='["btn", "btn-primary", "btn-lg", "ic-play"]'></anvil-component><anvil-component type="Button" name="type_button" prop:text="No microphone" prop:role='["btn", "btn-ghost"]'></anvil-component></div>
+            <canvas class="dr-meter" anvil:dom-node="wave" aria-hidden="true"></canvas><anvil-component type="Label" name="status" prop:role='["muted-text"]'></anvil-component>
+            <anvil-component type="Sales_Objections_Trainer.Components.PauseMeter" name="meter"></anvil-component>
+            <div anvil:name="move_part" class="so-moves"><h2>What did you just do?</h2><anvil-component type="Button" name="ask_button" prop:text="I asked a question" prop:role='["btn", "btn-block"]'></anvil-component><anvil-component type="Button" name="defend_button" prop:text="I explained or defended" prop:role='["btn", "btn-block"]'></anvil-component><anvil-component type="Button" name="give_button" prop:text="I gave something away" prop:role='["btn", "btn-block"]'></anvil-component><anvil-component type="Button" name="step_button" prop:text="I offered a next step" prop:role='["btn", "btn-block"]'></anvil-component><p class="fine so-fine">Be honest: nothing listens to your words, so the buyer reacts to what you pick here and to your timing.</p></div></div>
+          <anvil-component type="Sales_Objections_Trainer.Components.BuyerStage" name="buyer"></anvil-component></div>
+        <section class="so-sec" anvil:name="end_part"><h2>That was the whole call</h2><anvil-component type="Label" name="sum" prop:role='["so-lead"]'></anvil-component><anvil-component type="RepeatingPanel" name="log" prop:item_template="Sales_Objections_Trainer.Items.LineRow" prop:role='["so-rows"]'></anvil-component><p class="so-aim"><b>Aim for this next time.</b> <anvil-component type="Label" name="aim" prop:role='["t"]'></anvil-component></p>
+          <div anvil:name="rate_part"><h3>How did it go?</h3><div class="dr-rates"><anvil-component type="Button" name="nailed_button" prop:text="Nailed it" prop:role='["btn", "rate-good", "ic-check"]'></anvil-component><anvil-component type="Button" name="close_button" prop:text="Close" prop:role='["btn", "rate-mid", "ic-target"]'></anvil-component><anvil-component type="Button" name="missed_button" prop:text="Missed it" prop:role='["btn", "rate-bad", "ic-refresh"]'></anvil-component></div></div>
+          <div class="ui-row"><anvil-component type="Button" name="again_button" prop:text="Run it again" prop:role='["btn", "btn-primary", "ic-refresh"]'></anvil-component><a class="ui-btn" href="#chain">Pick another call</a></div></section></div>
+      <div class="ui-empty" anvil:name="missing"><anvil-component type="Label" name="missing_text" prop:role='["empty-title"]'></anvil-component><a class="ui-btn primary" href="#chain">See the free chains</a></div>
+    </div>
+  </anvil-block>
+</anvil-form>

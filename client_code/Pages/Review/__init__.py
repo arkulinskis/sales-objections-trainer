@@ -18,6 +18,7 @@ class Review(ReviewTemplate):
         state.heading(self.title, 1)
         self.d = state.call("get_review")
         d = self.d
+        catalog.need([r["oid"] for r in d["due"]] + d["starred"] + [n["oid"] for n in d["notes"]])
         self.due_tab_text.text = "Due (%d)" % len(d["due"])
         self.star_tab_text.text = "Starred (%d)" % len(d["starred"])
         self.notes_tab_text.text = "Notes (%d)" % len(d["notes"])

@@ -60,7 +60,7 @@ SEO = {
   ],
   [
    "Who hears my recordings?",
-   "Nobody. Recordings stay in your browser on your device and are never uploaded."
+   "Nobody, unless you send one. Recordings stay in your browser on your device. If you join a team, you can press Send on a single take so your manager hears it, and either of you can delete it."
   ],
   [
    "Where do the model answers come from?",

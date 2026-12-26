@@ -19,6 +19,13 @@ class Pack(PackTemplate):
                           "answer that moves the buyer toward a signature, written for its situation and its medium. "
                           "Hear the buyer, record yourself, hear what works." % catalog.num(p["total"]))
         self.price.text = "$%s" % p["price"] if p.get("gate_on") else "Opening soon"
+        o = p["team"]
+        self.team_price.text = "$%s" % o["price"] if o["on"] else "Opening soon"
+        self.team_note.text = ("One payment for the team, no monthly bill." if o["on"] else "The team pack will be $%s once. It isn't on sale yet; free teams work today." % o["price"])
+        self.team_seats.text = "Room for you and %d reps (a free team has room for %d)" % (o["seats"], o["free_reps"])
+        self.rep_note.text = "One payment. Yours for good, with every update." if p.get("gate_on") else "It will be $%s once, no monthly bill." % p["price"]
+        extra = p.get("french") or 0
+        self.french_line.text = "%s written in Québec business French, included" % state.plural(extra, "objection")
         r = catalog.query({}, 0, 1)
         f = r["facets"]
         t = catalog.tax()
@@ -43,6 +50,7 @@ class Pack(PackTemplate):
         if p.get("has_pack"):
             self.buy_button.text = "You own the full pack: practise"
             self.price.text = "Yours"
+            self.rep_note.text = "Every objection is open for you."
         elif p.get("gate_on"):
             self.buy_button.text = "Get the full pack for $%s" % p["price"]
         elif not me:

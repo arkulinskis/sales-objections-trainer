@@ -1,28 +1,32 @@
 <anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
   <anvil-block slot="content">
     <div class="ui-wrap hm">
-      <div class="ui-page-head">
-        <div>
+      <div class="so-hero so-today">
+        <div class="so-hero-copy hm-due">
           <anvil-component type="Label" name="hello" prop:role='["page-title"]' prop:text="Today"></anvil-component>
           <anvil-component type="Label" name="stats" prop:role='["hm-stats"]'></anvil-component>
+          <h2><anvil-component type="Label" name="due_title" prop:role='["t"]'></anvil-component></h2>
+          <anvil-component type="Label" name="due_text" prop:role='["muted-text"]'></anvil-component>
+          <div class="ui-row">
+            <anvil-component type="Button" name="due_button" prop:text="Start the review run" prop:role='["btn", "btn-primary", "btn-lg", "ic-headphones"]'></anvil-component>
+            <anvil-component type="Button" name="first_button" prop:text="Start" prop:role='["btn", "btn-primary", "btn-lg", "ic-mic"]'></anvil-component>
+            <a class="ui-btn primary lg" href="#library" anvil:name="browse_link">Browse the library</a>
+            <a class="ui-btn ghost" href="#review">Review list</a>
+          </div>
+          <a class="so-teamline" href="#team" anvil:name="team_line"><i class="ic ic-users"></i><anvil-component type="Label" name="team_text" prop:role='["t"]'></anvil-component></a>
         </div>
-        <a class="ui-btn" href="#library"><i class="ic ic-grid"></i>Browse the library</a>
+        <div><anvil-component type="Sales_Objections_Trainer.Components.BuyerStage" name="buyer"></anvil-component><anvil-component type="Label" name="last_text" prop:role='["fine-print"]'></anvil-component></div>
       </div>
+      <nav class="so-tools" aria-label="Ways to practise">
+        <a href="#warmup"><b>Before a call</b><span>Two minutes, three objections</span></a>
+        <a href="#tomorrow"><b>Tomorrow's call</b><span>Eight picked for who you meet</span></a>
+        <a href="#chain"><b>Three in a row</b><span>The buyer keeps pushing back</span></a>
+        <a href="#week"><b>Objection of the week</b><span>Free, and ready to share</span></a>
+        <a href="#francais" lang="fr-CA"><b>En français</b><span>Écrites au Québec</span></a>
+      </nav>
 
       <div class="hm-grid">
         <div class="hm-main">
-          <section class="ui-card hm-due">
-            <div class="ui-row between">
-              <h2>Due for review</h2>
-              <anvil-component type="Label" name="due_count" prop:role='["hm-big"]'></anvil-component>
-            </div>
-            <anvil-component type="Label" name="due_text" prop:role='["muted-text"]'></anvil-component>
-            <div class="ui-row">
-              <anvil-component type="Button" name="due_button" prop:text="Start the review run" prop:role='["btn", "btn-primary", "ic-headphones"]'></anvil-component>
-              <a class="ui-btn ghost" href="#review">See the list</a>
-            </div>
-          </section>
-
           <section class="hm-next">
             <div class="ui-row between">
               <h2>Next up</h2>
@@ -34,7 +38,7 @@
 
           <section class="hm-cats-wrap">
             <h2>Progress by category</h2>
-            <p class="muted small">Practised in light blue, mastered (box 4 or 5 in your review boxes) in blue. Pick a category to drill it.</p>
+            <p class="muted small">The light part of a bar is practised, the solid part is mastered (box 4 or 5 in your review boxes). Pick a category to drill it.</p>
             <anvil-component type="RepeatingPanel" name="cats_panel" prop:item_template="Sales_Objections_Trainer.Items.CatBar" prop:role='["hm-cats"]'></anvil-component>
           </section>
         </div>

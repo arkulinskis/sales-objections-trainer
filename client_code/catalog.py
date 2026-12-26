@@ -8,6 +8,7 @@
     catalog.ids(filters)             every matching id, in order
     catalog.label(kind, code)        a label for a code ("medium", "phone" -> "Phone call")
     catalog.pack(refresh=False)      the server's pack_status() (cached): has_pack, gate_on, price, free_ids ...
+    catalog.add(items) / need(ids)   teasers outside the 1,000 (French, the week's, your team's), so lists can show them
     catalog.queue / set_queue(ids, title)   the run being practised (Drill shows "3 of 10" and Next)
 """
 import json
@@ -65,6 +66,18 @@ def item(oid):
     return json.loads(text) if text else None
 
 
+def add(items):
+    ensure()
+    window.SOT.addItems(json.dumps(items))
+
+
+def need(id_list):
+    """Fetch the teasers of extra ids in one call (WK-, FR-, T-); the pack's own are already here."""
+    missing = [i for i in id_list if str(i).startswith(("WK-", "FR-", "T-")) and not item(i)]
+    if missing:
+        add(anvil.server.call_s("get_teasers", missing)["items"])
+
+
 def query(filters, offset=0, limit=24):
     ensure()
     return json.loads(window.SOT.query(json.dumps(filters), offset, limit))
@@ -83,7 +96,7 @@ def pack(refresh=False):
 
 def can_hear(teaser_item):
     p = pack()
-    return bool(teaser_item and (teaser_item.get("free") or p.get("has_pack")))
+    return bool(teaser_item and (teaser_item.get("free") or teaser_item.get("team") or p.get("has_pack")))
 
 
 def set_queue(id_list, title=""):
@@ -99,8 +112,26 @@ def queue_title():
     return _c["queue_title"]
 
 
+FR = {"cat": {"PRC": "Prix et budget", "VAL": "Valeur et rendement", "TIM": "Délais et « rappelez-moi »", "AUT": "Autorité et décision",
+              "NEE": "Besoin et statu quo", "CMP": "Concurrence", "RSK": "Risque, confiance et conformité",
+              "PRO": "Achats, juridique et contrat", "REN": "Renouvellement", "SVC": "Services et mandats"},
+      "deal": {"saas": "Abonnement SaaS", "renewal": "Renouvellement SaaS", "license": "Licence logicielle",
+               "services": "Mandat de développement", "managed": "Infogérance", "fixedbid": "Forfait ou appel d'offres",
+               "tm": "Taux horaire"},
+      "medium": {"phone": "Appel", "video": "Visioconférence", "inperson": "En personne", "email": "Courriel",
+                 "rfp": "Appel d'offres ou annotations", "chat": "LinkedIn, Slack ou Teams"},
+      "persona": {"cfo": "Finances", "ceo": "Direction générale", "cto": "TI et technologie", "security": "Sécurité",
+                  "procurement": "Approvisionnement", "legal": "Juridique", "champion": "Votre allié à l'interne",
+                  "manager": "Chef de service", "user": "Utilisateur"},
+      "stage": {"prospecting": "Prospection", "discovery": "Découverte", "demo": "Démonstration", "proposal": "Proposition",
+                "negotiation": "Négociation", "closing": "Signature", "renewal": "Renouvellement"},
+      "level": {1: "Courante", 2: "Délicate", 3: "Difficile"}}
+
+
 def chips(o):
-    """The short facts shown on a card: medium, deal, persona, level."""
+    """The short facts shown on a card: medium, deal, persona, level (in French for the French library)."""
+    if o.get("lang") == "fr-CA":
+        return {k: FR[k].get(o[k], "") for k in ("medium", "deal", "persona", "level", "cat", "stage")}
     return {"medium": label("medium", o["medium"]), "deal": label("deal", o["deal"]),
             "persona": label("persona", o["persona"]), "level": LEVELS.get(o["level"], ""),
             "cat": label("cat", o["cat"]), "stage": label("stage", o["stage"])}

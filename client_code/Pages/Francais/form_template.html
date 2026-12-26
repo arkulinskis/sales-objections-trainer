@@ -1,0 +1,12 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap so-page so-fr">
+
+      <div lang="fr-CA"><header class="so-head"><anvil-component type="Label" name="title" prop:role='["page-title"]' prop:text="« C'est trop cher. » Et vous, vous répondez quoi?"></anvil-component><p class="so-lead">Des objections écrites en français d'affaires du Québec, pas traduites de l'anglais: courriels, soumissions, comités, Loi 25, « rappelez-moi après les fêtes ».</p>
+        <anvil-component type="Button" name="run_button" prop:text="Pratiquer celles qui sont ouvertes" prop:role='["btn", "btn-primary", "btn-lg", "ic-mic"]'></anvil-component><anvil-component type="Label" name="count" prop:role='["fine-print"]'></anvil-component></header>
+      <section class="so-sec"><div class="so-filter" anvil:name="filter_part"><label class="ui-field"><span>Catégorie</span><anvil-component type="DropDown" name="cat_drop"></anvil-component></label></div><anvil-component type="RepeatingPanel" name="rows" prop:item_template="Sales_Objections_Trainer.Items.LineRow" prop:role='["so-rows"]'></anvil-component></section>
+      <section class="so-sec" anvil:name="pack_part"><h2>Toute la banque</h2><p class="muted">Les autres objections, avec leurs réponses, font partie de la banque complète. Un seul paiement, en anglais et en français.</p><a class="ui-btn primary" href="#pack">Voir la banque complète</a></section>
+      <section class="so-sec"><h2>À propos des voix</h2><p class="muted">Les extraits sont lus par une voix de synthèse créée sur notre ordinateur. C'est une voix de femme avec un accent de France: les voix québécoises libres et locales manquent encore. Le texte, lui, est d'ici. Quand un extrait manque, votre appareil lit le texte s'il a une voix française, sinon vous le lisez à l'écran.</p></section></div>
+    </div>
+  </anvil-block>
+</anvil-form>

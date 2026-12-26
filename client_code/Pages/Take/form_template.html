@@ -1,0 +1,16 @@
+<anvil-form layout="Sales_Objections_Trainer.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap so-page so-takepage">
+
+      <a class="dr-back" href="#team"><i class="ic ic-back"></i><span>Team</span></a>
+      <div class="ui-empty" anvil:name="missing"><h2>That recording isn't here</h2><p>It was deleted, its end date passed, or it was never shared with you.</p><a class="ui-btn primary" href="#team">Back to the team</a></div>
+      <div anvil:name="main"><header class="so-head"><anvil-component type="Label" name="who" prop:role='["so-date"]'></anvil-component><anvil-component type="Label" name="quote" prop:role='["so-big"]'></anvil-component><anvil-component type="Label" name="message" prop:role='["so-lead"]'></anvil-component></header>
+        <section class="so-player"><canvas class="so-wave" anvil:dom-node="wave" role="img" aria-label="The recording's waveform. Press it to move."></canvas><div class="ui-row"><anvil-component type="Button" name="play_button" prop:text="Play" prop:role='["btn", "btn-primary", "ic-play"]'></anvil-component><anvil-component type="Label" name="time_label" prop:role='["so-time"]'></anvil-component></div><anvil-component type="Label" name="sound_note" prop:role='["msg-error"]'></anvil-component></section>
+        <div class="so-two so-coach"><section anvil:name="comment_part"><h2>Comments</h2><anvil-component type="RepeatingPanel" name="comment_rows" prop:item_template="Sales_Objections_Trainer.Items.CommentRow" prop:role='["so-rows"]'></anvil-component><anvil-component type="Label" name="no_comments" prop:role='["muted-text"]' prop:text="No comments yet. Stop the recording where something happens and write it down."></anvil-component>
+            <label class="ui-field"><span>What happens here?</span><anvil-component type="TextArea" name="text_box" prop:placeholder="For example: stop here and ask" prop:height="80"></anvil-component></label><anvil-component type="Button" name="comment_button" prop:text="Comment at 0:00.0" prop:role='["btn", "btn-primary"]'></anvil-component></section>
+          <section><h2>The shelf</h2><anvil-component type="Label" name="shelf_text" prop:role='["muted-text"]'></anvil-component><div class="ui-row"><anvil-component type="Button" name="shelf_button" prop:text="Offer it" prop:role='["btn"]'></anvil-component><anvil-component type="Button" name="no_button" prop:text="No, keep it between us" prop:role='["btn", "btn-ghost"]'></anvil-component><anvil-component type="Button" name="vote_button" prop:text="Vote" prop:role='["btn", "btn-primary", "ic-heart"]'></anvil-component></div></section></div>
+        <anvil-component type="Sales_Objections_Trainer.Components.PauseMeter" name="meter"></anvil-component>
+        <div class="ui-row between so-foot"><anvil-component type="Label" name="keep" prop:role='["fine-print"]'></anvil-component><anvil-component type="Button" name="delete_button" prop:text="Delete it now" prop:role='["btn", "btn-sm", "btn-danger", "ic-trash"]'></anvil-component></div></div>
+    </div>
+  </anvil-block>
+</anvil-form>

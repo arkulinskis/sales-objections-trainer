@@ -1,0 +1,152 @@
+/* so.css: the buyer across the desk, the pause meter, teams and the call tools. Prefix so-. Tokens come from app.css.
+   Open layout: ink rules between things, no boxes. */
+.so-page { padding-block: 34px 72px; }
+.so-page h2 { margin: 0 0 10px; font-size: 1.5rem; }
+.so-page h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.so-head { display: grid; gap: 14px; justify-items: start; margin-bottom: 30px; }
+.so-head .anvil-role-page-title { max-width: 18em; }
+.so-lead, .ui :where(.anvil-role-so-lead) { font-size: 1.15rem; line-height: 1.55; max-width: 60ch; margin: 0; }
+.so-sec { border-top: 2px solid var(--c-rule); padding-top: 20px; margin-top: 44px; display: grid; gap: 14px; }
+.so-sec > .anvil-role-btn, .so-head > .anvil-role-btn, .so-offer > .anvil-role-btn { justify-self: start; }
+.so-sec p { margin: 0; max-width: 66ch; }
+.so-narrow { max-width: 860px; }
+.so-fine, .so-small { color: var(--c-muted); font-size: .875rem; line-height: 1.5; margin: 0; max-width: 62ch; }
+.ui :where(.anvil-role-so-date) { font-weight: 700; color: var(--c-brand-deep); }
+html.ui-dark .ui :where(.anvil-role-so-date) { color: var(--c-brand); }
+.ui :where(.anvil-role-so-big) { font: 400 clamp(1.7rem, 3.6vw, 2.9rem)/1.06 var(--font-display); letter-spacing: -.015em; overflow-wrap: anywhere; text-wrap: balance; }
+
+/* the buyer across the desk */
+.so-stage { position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 230px; max-height: 460px; overflow: hidden; }
+.so-buyer-say { border-top: 2px solid var(--c-rule); padding-top: 10px; min-height: 58px; }
+.ui :where(.anvil-role-so-words) { font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+.so-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px 48px; align-items: start; }
+.so-hero-copy { display: grid; gap: 16px; justify-items: start; align-content: start; min-width: 0; }
+.so-hero-copy > .dr-meter, .so-hero-copy > .so-meter { justify-self: stretch; }
+.so-desk { display: grid; gap: 14px; }
+.so-deskline { margin: 0; line-height: 1.45; }
+.so-deskgo { display: flex; flex-wrap: wrap; gap: 10px; }
+.ui :where(.anvil-role-so-result) { font-weight: 700; font-variant-numeric: tabular-nums; }
+.so-drillstage { display: grid; gap: 14px; }
+.so-drillstage .so-stage { aspect-ratio: 16 / 8; min-height: 250px; }
+.so-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.so-go .anvil-role-fine-print { flex: 1 1 220px; }
+.so-hint { margin: -6px 0 0; }
+
+/* the drill's steps: rules instead of boxes */
+.dr-steps .ui-card.dr-step, .dr-side .ui-card { background: none; border: 0; border-top: 2px solid var(--c-rule); padding: 18px 0 14px; }
+.dr-steps .ui-card.dr-buyer { border-top: 2px solid var(--c-rule); }
+
+/* pause meter */
+.so-meter { border-top: 1px solid var(--c-line); padding-top: 14px; }
+.so-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; margin: 0 0 12px; }
+.so-nums dt { font-weight: 700; font-size: .9rem; }
+.so-nums dd { margin: 0; }
+.ui :where(.anvil-role-so-num) { font: 400 1.9rem/1.15 var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+.so-cap, .ui :where(.anvil-role-so-cap) { display: block; color: var(--c-muted); font-size: .85rem; line-height: 1.35; }
+.so-strip { display: flex; height: 22px; background: var(--c-surface-2); }
+.so-strip i { display: block; min-width: 2px; }
+i.so-w { background: var(--c-brand); } i.so-t { background: var(--c-ink); } i.so-g { background: var(--c-surface-2); }
+.so-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; font-size: .85rem; color: var(--c-muted); }
+.so-key span { display: inline-flex; align-items: center; gap: 6px; }
+.so-key i { width: 12px; height: 12px; } .so-key i.so-g { border: 1px solid var(--c-faint); }
+.so-limits { margin-top: 12px; } .so-limits summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; }
+.so-limits summary::before { content: "+"; font: 400 1.2rem/1 var(--font-display); color: var(--c-brand); width: 1em; }
+.so-limits[open] summary::before { content: "\2212"; }
+.so-limits p { max-width: 66ch; margin: 0 0 10px; }
+
+/* open rows */
+.anvil-role-so-rows > div { display: grid; }
+.so-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 20px; align-items: start; padding: 16px 0; border-top: 1px solid var(--c-line); }
+.so-row-main { grid-column: 2; display: grid; gap: 5px; min-width: 0; }
+.so-row-end { grid-column: 3; display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.ui :where(.anvil-role-so-row-n) { font: 400 1.7rem/1 var(--font-display); color: var(--c-brand); min-width: 1.2em; }
+.ui :where(.anvil-role-so-line) { font-weight: 700; font-size: 1.1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.ui :where(.anvil-role-so-sit) { line-height: 1.5; max-width: 70ch; }
+.ui :where(.anvil-role-so-meta) { color: var(--c-muted); font-size: .875rem; }
+.ui a.so-take { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--c-line); color: var(--c-ink); text-decoration: none; }
+.ui a.so-take:hover .so-take-line { color: var(--c-brand); }
+.so-take-who { font-weight: 700; } .so-take-line { overflow-wrap: anywhere; }
+.so-take-meta { grid-column: 2 / -1; color: var(--c-muted); font-size: .875rem; }
+.so-take .anvil-role-badge { grid-column: 3; grid-row: 1; }
+.so-member { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid var(--c-line); }
+.so-member .anvil-role-strong { font-weight: 700; }
+.so-two, .so-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; align-items: start; }
+.so-startteam { margin-top: 36px; border-top: 2px solid var(--c-rule); padding-top: 22px; }
+.so-startteam section, .so-ics-form, .so-split > div, .so-coach > section, .so-ask { display: grid; gap: 14px; justify-items: start; align-content: start; }
+.so-startteam .ui-field, .so-ics-form .ui-field, .so-split .ui-field, .so-coach .ui-field, .so-ask .ui-field, .so-coach .anvil-role-so-rows { justify-self: stretch; margin: 0; }
+.so-list { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; line-height: 1.45; }
+.so-invite { display: grid; gap: 12px; margin-top: 24px; max-width: 720px; } .so-invite .ui-field { margin: 0; }
+.ui a.so-teamline { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700; color: var(--c-ink); }
+
+/* one sent recording */
+.so-player { display: grid; gap: 12px; }
+.so-wave { width: 100%; height: 120px; display: block; cursor: pointer; border-bottom: 2px solid var(--c-rule); }
+.ui :where(.anvil-role-so-time) { font-variant-numeric: tabular-nums; font-weight: 700; }
+.so-coach { margin: 32px 0; border-top: 2px solid var(--c-rule); padding-top: 20px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.so-comment { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--c-line); }
+.ui :where(.anvil-role-so-pin) { display: grid; place-items: center; width: 24px; height: 24px; margin-top: 8px; background: var(--c-ink); color: var(--c-bg); font-weight: 700; font-size: .8rem; }
+.ui :where(.anvil-role-so-comment-text) { overflow-wrap: anywhere; line-height: 1.5; }
+.so-foot { margin-top: 28px; border-top: 1px solid var(--c-line); padding-top: 14px; }
+
+/* the new rep plan */
+.so-week { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 18px; padding: 22px 0; border-top: 1px solid var(--c-line); }
+.ui :where(.anvil-role-so-week-n) { font: 400 2.8rem/.9 var(--font-display); color: var(--c-brand); }
+.so-week-main, .so-asked { display: grid; gap: 10px; }
+.so-asked { padding: 22px 0; border-top: 1px solid var(--c-line); }
+.so-week-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; } .so-week-top h3 { margin: 0; font-size: 1.2rem; }
+.ui :where(.anvil-role-so-needs) { white-space: pre-line; line-height: 1.7; font-variant-numeric: tabular-nums; }
+
+/* tomorrow's call, warm-up */
+.so-callform { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 20px; align-items: end; } .so-callform .ui-field { margin: 0; }
+.so-wide { grid-column: 1 / -1; } .so-callform label.so-wide { max-width: 480px; }
+.so-ics { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 56px; }
+.so-days { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; } .so-days legend { font-weight: 700; font-size: .9rem; margin-bottom: 4px; border: 0; }
+.so-filter { max-width: 320px; } .so-filter .ui-field { margin: 0; }
+.so-answer { display: grid; gap: 12px; } .ui :where(.anvil-role-so-answer-text) { font-size: 1.15rem; line-height: 1.6; max-width: 66ch; }
+.so-moves { display: grid; gap: 8px; justify-self: stretch; max-width: 460px; }
+.so-moves .anvil-role-btn > button { width: 100%; text-align: left; justify-content: flex-start; }
+.so-aim { border-top: 1px solid var(--c-line); padding-top: 12px; line-height: 1.5; } .so-aim .anvil-role-t { display: inline; }
+
+/* today */
+.so-today { margin-bottom: 26px; } .so-today .hm-due { border-top: 0; } .so-today h2 { margin: 6px 0 0; }
+.so-tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 2px solid var(--c-rule); margin-bottom: 40px; }
+.ui .so-tools a { display: grid; gap: 4px; align-content: start; padding: 16px 16px 18px 0; color: var(--c-ink); text-decoration: none; }
+.ui .so-tools a + a { padding-left: 16px; border-left: 1px solid var(--c-line); }
+.ui .so-tools a:hover b { color: var(--c-brand); } .so-tools span { color: var(--c-muted); font-size: .9rem; line-height: 1.35; }
+.hm-side .ui-card { background: none; border: 0; border-top: 2px solid var(--c-rule); padding: 16px 0; }
+
+/* the pack's team offer, dialogs, takes */
+.so-teamoffer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; border-top: 2px solid var(--c-rule); padding-top: 24px; }
+.so-teamoffer > div { display: grid; gap: 14px; justify-items: start; align-content: start; } .so-h { margin: 0; font-size: 1.2rem; }
+.ui :where(.anvil-role-so-price) { font: 400 2.8rem/1 var(--font-display); }
+.so-dialog { display: grid; gap: 14px; } .so-dialog .ui-field { margin: 0; }
+.so-rec { display: grid; grid-template-columns: auto minmax(80px, 1fr) auto auto; gap: 10px; align-items: center; }
+.so-four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.so-tk { flex-wrap: wrap; } .so-tk-end { margin-left: auto; display: flex; gap: 6px; }
+
+@media (max-width: 900px) {
+  .so-hero, .so-two, .so-split, .so-coach, .so-ics, .so-teamoffer { grid-template-columns: minmax(0, 1fr); }
+  .so-callform { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .so-tools { grid-template-columns: minmax(0, 1fr); border-bottom-width: 1px; }
+  .ui .so-tools a, .ui .so-tools a + a { padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--c-line); }
+  .so-stage { max-height: 340px; }
+}
+@media (max-width: 560px) {
+  .so-page { padding-block: 22px 48px; }
+  .so-row { grid-template-columns: auto minmax(0, 1fr); } .so-row-end { grid-column: 2; justify-content: flex-start; }
+  .ui a.so-take { grid-template-columns: minmax(0, 1fr) auto; } .so-take-line, .so-take-meta { grid-column: 1 / -1; } .so-take .anvil-role-badge { grid-column: 2; }
+  .so-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .so-callform, .so-four { grid-template-columns: minmax(0, 1fr); }
+  .so-comment { grid-template-columns: auto minmax(0, 1fr) auto; } .so-comment-main { grid-column: 1 / -1; grid-row: 2; }
+  .so-week { grid-template-columns: 40px minmax(0, 1fr); } .ui :where(.anvil-role-so-week-n) { font-size: 2rem; }
+  .so-deskgo .anvil-role-btn, .so-deskgo .anvil-role-btn > button, .so-go > .anvil-role-btn, .so-go > .anvil-role-btn > button { width: 100%; }
+  .so-stage { aspect-ratio: 4 / 3; }
+}
+
+/* the call pack on paper: always ink on white */
+@media print {
+  html, html.ui-dark { --c-bg: #fff; --c-surface: #fff; --c-surface-2: #fff; --c-ink: #000; --c-muted: #333; --c-faint: #555; --c-line: #999; --c-rule: #000; --c-brand: #000; --c-brand-deep: #000; background: #fff !important; }
+  body, .ui { background: #fff !important; color: #000 !important; }
+  .ui-header, .ui-footer, .ui-tabbar, .so-noprint, .so-row-end .ui-btn { display: none !important; }
+  .so-row { break-inside: avoid; } .so-sec { margin-top: 0; border-top: 0; } .so-page { padding: 0; }
+}

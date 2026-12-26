@@ -3,7 +3,7 @@
 Links in templates are plain <a href="#home">; code calls router.go("item", id).
 
     PAGES[name] = (who may open it, browser-tab title)   who: None = anyone, "guest" = signed out only, "user", "admin"
-    NAV = the main menu (header + phone tab bar, signed-in people): (page, label, icon). At most 4.
+    NAV = the main menu (header + phone tab bar, signed-in people): (page, label, icon). The phone bar shows the first 4.
 New page: add it to PAGES, to _form() and (if it belongs in the menu) to NAV.
 """
 import anvil
@@ -21,11 +21,20 @@ PAGES = {
     "review": ("user", "Review"),
     "playbook": (None, "Playbook"),
     "pack": (None, "The full pack"),
+    "week": (None, "Objection of the week"),
+    "warmup": (None, "Two-minute warm-up"),
+    "tomorrow": (None, "Tomorrow's call pack"),
+    "chain": (None, "Chain mode"),
+    "francais": (None, "Objections en français du Québec"),
+    "join": (None, "Join a team"),
+    "team": ("user", "Your team"),
+    "take": ("user", "A sent recording"),
+    "plan": ("user", "New rep plan"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
 NAV = [("home", "Today", "flame"), ("library", "Library", "grid"), ("review", "Review", "note"),
-       ("playbook", "Playbook", "book")]
+       ("team", "Team", "users"), ("playbook", "Playbook", "book")]
 GUEST_NAV = [("library", "Library", "grid"), ("playbook", "Playbook", "book"), ("pack", "Full pack", "lock")]
 APP_NAME = "Sales Objections Trainer"
 _r: dict = {"after": "", "listening": False, "page": None}
@@ -57,6 +66,33 @@ def _form(name):
     if name == "pack":
         from .Pages.Pack import Pack
         return Pack
+    if name == "week":
+        from .Pages.Week import Week
+        return Week
+    if name == "warmup":
+        from .Pages.Warmup import Warmup
+        return Warmup
+    if name == "tomorrow":
+        from .Pages.Tomorrow import Tomorrow
+        return Tomorrow
+    if name == "chain":
+        from .Pages.Chain import Chain
+        return Chain
+    if name == "francais":
+        from .Pages.Francais import Francais
+        return Francais
+    if name == "join":
+        from .Pages.Join import Join
+        return Join
+    if name == "team":
+        from .Pages.Team import Team
+        return Team
+    if name == "take":
+        from .Pages.Take import Take
+        return Take
+    if name == "plan":
+        from .Pages.Plan import Plan
+        return Plan
     if name == "profile":
         from .Pages.Profile import Profile
         return Profile

@@ -49,6 +49,39 @@ class Admin(AdminTemplate):
         state.set_control_attr(self.audio_box, "aria-label", "Public audio address")
         self.wait_line.text = "%s waiting for the full pack." % state.plural(d["waitlist"], "person", "people")
         self.wait_panel.items = d["waitlist_recent"]
+        self.pack_line.text += " %d French ones imported." % d["french"]
+        self._week(d["week"])
+        self._teams(d["teams"])
+
+    def _week(self, w):
+        names = {o["id"]: o["text"] for o in w["stock"]}
+        self.week_line.text = "\n".join("%s: %s" % (state.short_date(n["from"]), names[n["id"]]) for n in w["next"])
+        self.week_drop.items = [("Follow the calendar", "")] + [("%s  %s" % (o["id"], o["text"][:60]), o["id"]) for o in w["stock"]]
+
+    def _teams(self, t):
+        self.team_line.text = ("%s, %s, %d with the team pack." % (state.plural(t["teams"], "team"), state.plural(t["reps"], "rep"), t["licensed"])
+                               if t["ready"] else "Accept the new tables in the Anvil editor first (Schema Mismatch).")
+
+    @handle("week_button", "click")
+    def week_button_click(self, **event_args):
+        r = state.call("admin_week_pick", self.week_drop.selected_value or "")
+        if r:
+            self._week(r["week"])
+            state.toast("Saved", "ok")
+
+    def _grant(self, on):
+        r = state.call("admin_team_grant", self.team_box.text or "", on)
+        if r:
+            self._teams(r["teams"])
+            state.toast("The team has the team pack." if on else "The gift is taken back.", "ok")
+
+    @handle("grant_button", "click")
+    def grant_button_click(self, **event_args):
+        self._grant(True)
+
+    @handle("ungrant_button", "click")
+    def ungrant_button_click(self, **event_args):
+        self._grant(False)
 
     @handle("pack_file", "change")
     def pack_file_change(self, file, **event_args):
