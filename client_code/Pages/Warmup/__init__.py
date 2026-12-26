@@ -1,3 +1,5 @@
+import datetime as dt
+
 import anvil.server
 from anvil import *
 from anvil.js import window
@@ -45,17 +47,14 @@ class Warmup(WarmupTemplate):
         state.store_set("sot.warm.time", t)
         state.store_set("sot.warm.days", " ".join(days))
         codes = [code for k, code in DAYS if k in days]
-        d = window.eval("new Date()")
-        names = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"]
-        first = 1
-        while names[int(window.Date.new(d.getFullYear(), d.getMonth(), d.getDate() + first).getDay())] not in codes:
-            first += 1
-        s = window.Date.new(d.getFullYear(), d.getMonth(), d.getDate() + first)
-        day = "%04d%02d%02d" % (int(s.getFullYear()), int(s.getMonth()) + 1, int(s.getDate()))
+        first = dt.date.today() + dt.timedelta(days=1)
+        while DAYS[first.weekday()][1] not in codes if first.weekday() < 5 else True:
+            first += dt.timedelta(days=1)
+        day = "%04d%02d%02d" % (first.year, first.month, first.day)
         start = int(t[:2]) * 60 + int(t[3:])
         end = start + 5
         link = str(window.location.origin) + "/#warmup"
-        now = str(d.toISOString()).split(".")[0].replace("-", "").replace(":", "") + "Z"
+        now = str(window.SOT.stamp())
         lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sales Objections Trainer//Warm-up//EN", "CALSCALE:GREGORIAN",
                  "BEGIN:VEVENT", "UID:warmup-%s@salesobjections" % now, "DTSTAMP:" + now,
                  "DTSTART:%sT%s00" % (day, t.replace(":", "")), "DTEND:%sT%02d%02d00" % (day, end // 60, end % 60),

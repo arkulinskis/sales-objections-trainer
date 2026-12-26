@@ -16,8 +16,8 @@ rate yourself and keep notes. 10 objections are free; the other 990 are the paid
 **Practise (Drill, `#drill/<id>`)** in four steps:
 1. **The buyer says**: a natural male AI voice plays the objection (phone objections can sound like a phone line);
    the words can be hidden for realism.
-2. **Your answer**: record yourself (MediaRecorder, live level meter; the last 3 takes stay in the browser, never on the
-   server), or type the reply for email, RFP and chat objections.
+2. **Your answer**: record yourself (MediaRecorder, live level meter; the last 3 takes stay in the browser, and one
+   reaches the server only when a team member presses Send on it), or type the reply for email, RFP and chat objections.
 3. **What works**: the model answer plays and shows, with why it works, the next step it asks for, the trap to avoid,
    a tip for that medium, and the techniques used (linking to the playbook).
 4. **Rate it**: Nailed it / Close / Missed it feeds spaced repetition (Leitner boxes 1-5: missed comes back in 10
@@ -43,8 +43,22 @@ sources, and the objections that use each), 6 mediums (do / don't), 43 sources r
 **Full pack (`#pack`)**: what's inside (counts by category, medium, deal), the free ten, FAQ, and the button: buy (when
 Stripe is on), "tell me when it opens" (waitlist) before that, or "you own it".
 
-**Landing (`#landing`)**: the promise, a hero that shows an objection arriving on a video call, your answer and the
-signed order form, and plays a real objection with its model answer.
+**The buyer across the desk** (`theme/assets/so-nd.js`, `Components/BuyerStage`): a 3D buyer whose pose follows your real wait
+and talk time, on the front page, the Drill, Chain, Week and Today, with one sentence that says the same. "Hear it, then
+answer" starts recording when the buyer stops; the **pause meter** (`Components/PauseMeter`, `SOT.analyse`) shows the wait,
+talk, longest stretch and pauses of 0.5 s or more.
+
+**Before a call**: `#warmup` (three hands-free + a weekly calendar file), `#tomorrow` (eight picked by industry, role, size and
+deal; stays on the device, printable), `#chain[/<id>]` (three turns; `server_code/chain_data.py`), `#week` (a free objection every
+Monday, with picture, short video and words to share), `#francais` (Québec French: 5 free in the code, the rest imported).
+
+**Team (`#team`, `#join/<code>`, `#take/<id>`, `#plan`)**: a manager and 2 reps free, 15 with the team pack. A list of up to ten to
+practise, recordings a rep sends (3 MB, 2 minutes, 30 at a time, 60 days), comments that play from their second, the best answers
+shelf (both must agree, one vote each), the company's own objections, the four-week plan only the manager can sign. The manager
+never sees practice that wasn't sent. Server: `Team.py`, `TeamSales.py`; rules are tested with a manager, two reps, a stranger and
+another team in `tools/testing/test_server.py`.
+
+**Landing (`#landing`)**: the promise and the buyer across the desk to try, by button or with the microphone.
 
 **Admin**: overview, feedback inbox (old), users, demo data, **Pack** (import the paid answers, audio test address,
 open the whole pack to everyone, waitlist), Lifetime sales.
@@ -58,11 +72,12 @@ open the whole pack to everyone, waitlist), Lifetime sales.
   The free ten are in `free.json` (one per category).
 - Voices: `python voices/render.py` (Chatterbox imitating Kokoro am_puck, the A/B winner: UTMOS 4.52, see
   `voices/ab.py`; every chunk checked with Whisper). Clips: `audio/mp3/q/<id>.mp3` (buyer) and `a/<id>.mp3` (answer).
-- **Paid answers** reach the app by Admin → Pack → Import `pack.json` (table `pack_items`). They are never in the repo.
+- **Paid answers** reach the app by Admin → Pack → Import `pack.json` (table `pack_items`). They are never in the repo. The Québec French ones: import
+  `french/french-pack.json` the same way (table `pack_extra`); clips go to `core/q/FR-xxx.mp3` and `core/a/FR-xxx.mp3`.
 - **Paid clips** live in a private Cloudflare R2 bucket under `core/q/` and `core/a/`
   (`python tools/upload_r2.py` in the pack folder); the app signs short-lived links when the App Secret
   `r2_url = r2://<access key id>:<secret>@<account id>/<bucket>` is set (Audio.py, same code as Spoken Miles).
-- **Selling**: the shared lifetime gate (Lifetime.py, $34 by default, price editable in Admin → Lifetime sales) is
+- **Selling**: the shared lifetime gate (Lifetime.py, $49, `server_code/lifetime_config.py`) is
   "the full pack" here. Unlike other apps, the pack stays LOCKED while Stripe isn't set up (visitors join the waitlist).
   Add the App Secret `stripe_secret_key` to sell (`APP_MAKER/money/lifetime/STRIPE_SETUP.md`).
 

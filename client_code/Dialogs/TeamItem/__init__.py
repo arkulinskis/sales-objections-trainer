@@ -54,6 +54,7 @@ class TeamItem(TeamItemTemplate):
         r = sound.rec_start(SPOT, self.dom_nodes["meter"])
         if r.get("ok"):
             self.rec_button.text = "Stop"
+            self.clip_text.text = "Recording. Say it the way the buyer does, then press Stop."
         else:
             state.toast(r.get("error") or "Recording failed.", "error")
 

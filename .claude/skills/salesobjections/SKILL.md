@@ -15,7 +15,7 @@ description: Context, workflow and recipes for Sales Objections Trainer (folder 
   (github.com/anvil-works/anvil-agent-references; see APP_MAKER/ANVIL_NOTES.md, "Native Anvil Forms").
 - **README.md** lists every feature. Keep it up to date.
 
-**What the user wants:** red and white "for sales" (their words): white paper, deal red #d0142c owns actions, ink #1b1416 as the second colour; dark mode = deep red-black #140d0f with #ff5a6b. Archivo (display, wide 108-112%, weight 800) + Hanken Grotesk (body); 10 px button corners (contract-like, not pills); loader "beat". Landing hero = Components/CallHero (call -> your answer -> signed order form, one entrance, plays a real clip). B2B only (software, SaaS, services, contracts; never cars or houses). Most natural male voice, made locally. 10 free / 990 paid, to be sold later. Claude assumes
+**What the user wants:** red and white "for sales" (their words): white paper, deal red #d0142c owns actions, ink #1b1416 as the second colour; dark mode = deep red-black #140d0f with #ff5a6b. Archivo (display, wide 108-112%, weight 800) + Hanken Grotesk (body); 10 px button corners (contract-like, not pills); loader "beat". Since 2026-12-26 (New Dawn) the look is Ink & cobalt and the landing hero = Components/DeskHero (the 3D buyer across the desk). B2B only (software, SaaS, services, contracts; never cars or houses). Most natural male voice, made locally. 10 free / 990 paid, to be sold later. Claude assumes
 details and builds; Claude deploys. Mobile-first: every page must fit 390 px. Light and dark.
 
 ## Workflow for any change
@@ -145,8 +145,12 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 - **Hands-free:** `Drill._auto_cycle` (hear -> beep -> `rec_until_silence` -> reveal -> wait for rating); the `auto`
   address part (`#drill/<id>/auto`) keeps it on across objections. `leave()` stops audio/recording on page change
   (router.show calls it).
-- **Selling:** the shared lifetime gate is the "full pack" (lifetime_config.py wording, $34 default, price in Admin ->
-  Lifetime sales). Pack page: has_pack -> practise; gate on -> `lifetime.offer`; else waitlist (`join_waitlist`).
+- **New Dawn engines:** `so-tools.js` (more of window.SOT: pause meter, hearThenRecord, call pack, waveform player, picture and
+  video of the week) and `so-nd.js` (window.SOND, the 3D buyer; `words()` is the plain sentence, French too). CSS in `so.css`,
+  prefix `so-`.
+- **Teams:** every rule lives in `Team.py` (who may hear, limits, purge). A recording reaches the server only through
+  `take_send`, called by Dialogs/SendTake. Never show the manager practice that wasn't sent.
+- **Selling:** the shared lifetime gate is the "full pack" (lifetime_config.py wording and price, $49; the team pack is $299 for 15 reps, TeamSales.py). Pack page: has_pack -> practise; gate on -> `lifetime.offer`; else waitlist (`join_waitlist`).
 - **Tests:** server `tools/testing/test_server.py` (pack locks, import, R2 signing, practice maths, demo); UI flow covers
   library filters, hearing, recording with Chrome's fake mic (drive.mjs flags), model answer, note, rate, star, next,
   locked page, review, today, playbook, waitlist; admin.js checks the Pack tab.

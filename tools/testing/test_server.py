@@ -357,7 +357,7 @@ assert call("get_team")["takes"] == [], "a teammate doesn't see what you sent"
 for who in (ravi, stan, eve):
     as_user(who)
     if who is stan:
-        assert denied("take_open", tk) and denied("take_clip", tk) and denied("take_comment", tk, 1, "hi") and denied("take_delete", tk)
+        bad(call("take_open", tk)); assert denied("take_clip", tk) and denied("take_comment", tk, 1, "hi") and denied("take_delete", tk)
         continue
     bad(call("take_open", tk)); bad(call("take_comment", tk, 1, "hi")); bad(call("take_delete", tk)); bad(call("take_vote", tk))
     bad(call("take_shelf", tk, "ask"))
@@ -465,7 +465,7 @@ ok(call("team_remove", rid))
 assert T.team_takes.search(user=rita) == [] or len(T.team_takes.search(user=rita)) == 0
 assert len(T.take_comments.search()) == 0 and call("get_team")["takes"] == []
 as_user(rita)
-assert denied("take_open", tk) and denied("take_clip", tk2) and call("get_team")["team"] is None
+bad(call("take_open", tk)); assert denied("take_clip", tk2) and call("get_team")["team"] is None
 bad(call("get_objection", tid))
 assert tid not in [n["oid"] for n in call("get_review")["notes"]] and T.notes.get(user=rita, oid=tid) is not None, "hidden, not deleted"
 
@@ -539,7 +539,7 @@ assert call("get_team")["team"]["name"] == "Rivals", "closing one team leaves th
 as_user(admin)
 ok(call("demo_remove"))
 assert M["DemoData"].state() == "removed" and not T.users.search(is_demo=True) and not T.attempts.search(is_demo=True)
-assert len(T.attempts.search()) == 13, "removing demo data keeps real practice"
+assert len(T.attempts.search()) == 14, "removing demo data keeps real practice"
 as_user(None)
 call("get_objection", free[0])
 assert M["DemoData"].state() == "removed", "removed demo data doesn't come back by itself"

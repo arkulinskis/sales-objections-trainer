@@ -16,7 +16,7 @@ class Pack(PackTemplate):
         self.p = catalog.pack(refresh=True)
         p = self.p
         self.lead.text = ("%s objections from real software, SaaS, engineering-services and contract deals, each with the "
-                          "answer that moves the buyer toward a signature, written for its situation and its medium. "
+                          "answer written to move the deal forward, for its situation and its medium. "
                           "Hear the buyer, record yourself, hear what works." % catalog.num(p["total"]))
         self.price.text = "$%s" % p["price"] if p.get("gate_on") else "Opening soon"
         o = p["team"]
@@ -25,7 +25,7 @@ class Pack(PackTemplate):
         self.team_seats.text = "Room for you and %d reps (a free team has room for %d)" % (o["seats"], o["free_reps"])
         self.rep_note.text = "One payment. Yours for good, with every update." if p.get("gate_on") else "It will be $%s once, no monthly bill." % p["price"]
         extra = p.get("french") or 0
-        self.french_item.visible = extra > 5   # the five free ones alone are no reason to buy
+        self.dom_nodes["french_item"].style.display = "" if extra > 5 else "none"   # the five free ones alone are no reason to buy
         self.french_line.text = "%s written in Québec business French, included" % state.plural(extra, "objection")
         r = catalog.query({}, 0, 1)
         f = r["facets"]

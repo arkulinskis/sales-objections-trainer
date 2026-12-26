@@ -186,6 +186,7 @@
   /* ---------------------------------------------------------------- files */
   function saveBlob(name, blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 8000); }
   SOT.save = function (name, text, type) { saveBlob(name, new Blob([text], { type: type || 'text/plain;charset=utf-8' })); return true; };
+  SOT.stamp = function () { return new Date().toISOString().replace(/[-:]|\.\d+/g, ''); };   // UTC, the way calendar files write it
   SOT.copy = function (text) {
     function old() { var t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); return ok; }
     return navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text).then(function () { return true; }, old) : Promise.resolve(old());

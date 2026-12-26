@@ -31,8 +31,6 @@
 .lpc-root .lp-copy { display: contents; }
 .lpc-root .lpc-head { grid-area: head; }
 /* design-ok: kicker-eyebrow (the approved type-first poster: tracked label line above the headline) */
-.lpc-root .lpc-kicker { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0 0 18px; font: 700 .74rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .2em; }
-/* design-ok: kicker-eyebrow */ .lpc-root .lpc-kicker span:first-child { color: var(--c-brand); }
 .lpc-root .lp-hero h1 { margin: 0 0 34px; font-size: inherit; line-height: .9; letter-spacing: -.025em; text-wrap: balance; }
 .lpc-root .lp-hero h1 .lpc-l1 { display: block; font-size: clamp(3rem, 7.2vw, 6.7rem); line-height: .9; }
 .lpc-root .lp-hero h1 .lpc-l2 { display: block; margin-top: .3em; font-size: clamp(1.8rem, 3.5vw, 3.3rem); line-height: .98; color: var(--c-brand); max-width: 15em; }
@@ -134,8 +132,9 @@
 .lpc-root > .lp-section:last-child { padding-bottom: 88px; }
 
 @media (max-width: 900px) {
-  .lpc-root .lp-hero > .ui-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "body" "art" "stats"; }
-  .lpc-root .lp-art { margin-top: 36px; }
+  .lpc-root .lp-hero > .ui-wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "art" "body" "stats"; }
+  .lpc-root .lp-art { margin: 0 0 36px; }
+  .lpc-root .lp-hero h1 { margin-bottom: 14px; }
   .lpc-root .lpc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lpc-root .lpc-stats div:nth-child(2) { border-right: 0; }
   .lpc-root .lpc-stats div:nth-child(3) { padding-left: 0; }
@@ -165,12 +164,10 @@
         <div class="ui-wrap">
           <div class="lp-copy">
             <div class="lpc-head">
-              <!-- design-ok: kicker-eyebrow -->
-              <p class="lpc-kicker"><span>Sales Objections Trainer</span><span>Software / SaaS / services deals</span><span>Hear it. Say it. Sign it.</span></p>
               <h1><span class="lpc-l1">The buyer says no.</span> <span class="lpc-l2">You know <em>exactly</em> what to say next.</span></h1>
             </div>
             <div class="lpc-body">
-              <p class="lp-lead">1,000 real objections from software, SaaS, engineering-services and contract deals. Hear the buyer, answer out loud, then hear the answer that gets the contract signed.</p>
+              <p class="lp-lead">1,000 real objections from software, SaaS, engineering-services and contract deals. Hear the buyer, answer out loud, then hear an answer written to move the deal forward.</p>
               <div class="lp-cta" anvil:name="guest_cta">
                 <a class="ui-btn primary lg" href="#auth/signup">Practise the free ten <i class="ic ic-arrow"></i></a>
                 <a class="ui-btn lg" href="#library">Browse all 1,000</a>

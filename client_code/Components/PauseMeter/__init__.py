@@ -22,7 +22,9 @@ class PauseMeter(PauseMeterTemplate):
         super().__init__(**properties)
         self.visible = False
 
-    def show_measure(self, m, limits=True, french=False):
+    def show_measure(self, m, limits=True, french=False, mine=True):
+        if not mine:   # a manager reads somebody else's numbers
+            self.dom_nodes["d1"].textContent, self.dom_nodes["d2"].textContent = "Waited", "Talked"
         if french:
             for k in ("d1", "d2", "c2", "d3", "c3", "c4", "k1", "k2", "k3", "s1", "p1"):
                 self.dom_nodes[k].textContent = FR[k]

@@ -28,10 +28,10 @@ class Take(TakeTemplate):
         self.comment_rows.add_event_handler("x-seek", lambda at, **e: self._seek(at, True))
         self.comment_rows.add_event_handler("x-take", lambda take, **e: self._draw(take))
         r = anvil.server.call("take_open", self.id)
-        self.missing.visible = not r.get("ok")
-        self.main.visible = bool(r.get("ok"))
+        self.missing.visible = not r["ok"]
+        self.main.visible = bool(r["ok"])
         self.t: dict = {}
-        if not r.get("ok"):
+        if not r["ok"]:
             return
         self.private = r["take"]["may_comment"]
         self.boss = r["take"]["manager"]
@@ -42,7 +42,7 @@ class Take(TakeTemplate):
         self.play_button.enabled = bool(ok.get("ok"))
         self.sound_note.visible = not ok.get("ok")
         self.sound_note.text = "This browser can't play the format it was recorded in. Try Chrome, Edge or a newer Safari."
-        self._pins()
+        self.add_event_handler("show", lambda **e: self._pins())   # the canvas has a size only once it is on the page
         self._timer = window.setInterval(self._tick_fn, 100)
 
     def leave(self):
@@ -59,7 +59,7 @@ class Take(TakeTemplate):
         self.message.text = "\u201c%s\u201d" % t["message"] if t["message"] else ""
         self.message.visible = bool(t["message"])
         self.comment_part.visible = self.private
-        self.meter.show_measure(dict(t["measures"], heard=True) if self.private and t["measures"].get("talk") else None)
+        self.meter.show_measure(dict(t["measures"], heard=True) if self.private and t["measures"].get("talk") else None, mine=t["mine"])
         cs = [dict(c, n=i + 1) for i, c in enumerate(t.get("comments") or [])]
         self.comment_rows.items = cs
         self.no_comments.visible = not cs

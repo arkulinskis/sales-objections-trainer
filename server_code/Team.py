@@ -438,6 +438,8 @@ GONE = "That recording is no longer here."
 @anvil.server.callable(require_user=True)
 def take_open(take_id):
     """One recording with its comments. Opening your own marks its comments as read."""
+    if membership(C.require_user()) is None:   # not in a team (any more): the same words as for a deleted one
+        return C.fail(GONE)
     user, m, t = _take(take_id, listen=True)
     if t is None:
         return C.fail(GONE)

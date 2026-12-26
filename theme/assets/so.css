@@ -48,6 +48,7 @@ html.ui-dark .ui :where(.anvil-role-so-date) { color: var(--c-brand); }
 .so-strip i { display: block; min-width: 2px; }
 i.so-w { background: var(--c-brand); } i.so-t { background: var(--c-ink); } i.so-g { background: var(--c-surface-2); }
 .so-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; font-size: .85rem; color: var(--c-muted); }
+.so-strip[style*="none"] + .so-key { display: none; }
 .so-key span { display: inline-flex; align-items: center; gap: 6px; }
 .so-key i { width: 12px; height: 12px; } .so-key i.so-g { border: 1px solid var(--c-faint); }
 .so-limits { margin-top: 12px; } .so-limits summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; }
@@ -75,6 +76,7 @@ i.so-w { background: var(--c-brand); } i.so-t { background: var(--c-ink); } i.so
 .so-startteam { margin-top: 36px; border-top: 2px solid var(--c-rule); padding-top: 22px; }
 .so-startteam section, .so-ics-form, .so-split > div, .so-coach > section, .so-ask { display: grid; gap: 14px; justify-items: start; align-content: start; }
 .so-startteam .ui-field, .so-ics-form .ui-field, .so-split .ui-field, .so-coach .ui-field, .so-ask .ui-field, .so-coach .anvil-role-so-rows { justify-self: stretch; margin: 0; }
+.so-join .so-two { margin: 26px 0 30px; }
 .so-list { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; line-height: 1.45; }
 .so-invite { display: grid; gap: 12px; margin-top: 24px; max-width: 720px; } .so-invite .ui-field { margin: 0; }
 .ui a.so-teamline { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700; color: var(--c-ink); }
