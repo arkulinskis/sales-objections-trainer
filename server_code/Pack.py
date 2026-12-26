@@ -6,8 +6,10 @@ Where the content lives (the repo is public, so paid answers are never in it):
 - pack_items table: the paid answers, imported by an admin from the private pack.json (Admin -> Pack -> Import).
 - Audio.py: links to the voice clips (free ones are theme assets, paid ones are signed R2 links).
 
-Who may hear a paid objection: has_pack(user) = an admin, anyone with a lifetime purchase that counts (Lifetime.py,
-the shared $34 gate; here it is the "Full pack"), or everyone while an admin has opened the pack (setting pack_open).
+Who may hear a paid objection: has_pack(user) = an admin, anyone with a lifetime purchase that counts (Lifetime.py;
+here it is the "Full pack"), anyone with a seat in a team whose manager bought the team pack (TeamSales.py), or
+everyone while an admin has opened the pack (setting pack_open).
+Ids outside the English 1,000 (the week's, French, a team's own) are answered by Extras.py.
 Unlike other apps, the pack stays locked while Stripe isn't set up: people can join the waitlist instead.
 """
 import json
@@ -16,7 +18,7 @@ import anvil.server
 import anvil.users
 from anvil.tables import app_tables
 
-from . import Audio, DemoData, Lifetime
+from . import Audio, DemoData, Extras, Lifetime, Team, TeamSales
 from . import common as C
 from . import pack_public as P
 
@@ -41,27 +43,36 @@ def has_pack(user):
     if C.is_admin(user):
         return True
     s = Lifetime.settings()
-    return any(Lifetime._active(r, s) for r in app_tables.lifetime_purchases.search(user=user))
+    return any(Lifetime._active(r, s) for r in app_tables.lifetime_purchases.search(user=user)) or Team.has_seat(user)
+
+
+def find(oid, user):
+    """The teaser of any objection this person may know about (the pack, the week's, French, their team's), or None."""
+    return dict(BY_ID[oid]) if oid in BY_ID else Extras.find(oid, user)
 
 
 def may_hear(user, oid):
+    o = find(oid, user)
+    return bool(o and (o.get("free") or o.get("team") or has_pack(user)))
+
+
+def audio_of(oid, user):
     o = BY_ID.get(oid)
-    return bool(o and (o.get("free") or has_pack(user)))
+    if o is None:
+        return Extras.audio(oid, user)
+    return Audio.free_urls(oid) if o.get("free") else Audio.paid_urls(oid)
 
 
-def details_of(oid):
+def details_of(oid, user=None):
     """The model answer and coaching notes for one objection, or None when the paid answers aren't imported."""
+    if oid not in BY_ID:
+        return Extras.details(oid, user)
     if oid in P.FREE:
         return dict(P.FREE[oid])
     row = app_tables.pack_items.get(oid=oid)
     if row is None or not isinstance(row["details"], dict):
         return None
     return {k: row["details"].get(k) for k in DETAIL_KEYS}
-
-
-def teaser(oid):
-    o = BY_ID.get(oid)
-    return dict(o) if o else None
 
 
 @anvil.server.callable
@@ -75,12 +86,15 @@ def get_catalog(have_version=None):
 @anvil.server.callable
 def pack_status():
     user = anvil.users.get_user()
+    if Team.ready():
+        Team.purge()   # recordings past their end date go, even when their team never comes back (at most hourly)
     s = Lifetime.settings()
     waiting = bool(user is not None and app_tables.waitlist.get(user=user))
     return {"has_pack": has_pack(user), "gate_on": Lifetime.gate_on(s), "price": s["price"],
             "currency": s["currency"], "total": len(P.ITEMS), "free": len(FREE_IDS), "free_ids": FREE_IDS,
             "imported": len(app_tables.pack_items.search()), "audio": Audio.status(), "waitlisted": waiting,
-            "open": bool(C.get_setting("pack_open")), "version": P.VERSION}
+            "open": bool(C.get_setting("pack_open")), "version": P.VERSION, "team": TeamSales.offer(user),
+            "french": len(Extras.french_items())}
 
 
 @anvil.server.callable
@@ -88,17 +102,22 @@ def get_objection(oid):
     """One objection for the Drill page: always the teaser; the answer, clips, your note and practice state when
     you may hear it."""
     DemoData.ensure_loaded()
-    o = teaser(C.text(oid, 12))
+    user = anvil.users.get_user()
+    o = find(C.text(oid, 12), user)
     if o is None:
         return C.fail("That objection doesn't exist.")
-    user = anvil.users.get_user()
     out = {"ok": True, "item": o, "locked": not may_hear(user, o["id"]), "details": None, "audio": None,
-           "note": "", "practice": None, "signed_in": user is not None}
+           "note": "", "practice": None, "signed_in": user is not None, "team": None}
     if out["locked"]:
         return out
-    out["details"] = details_of(o["id"])
-    out["audio"] = Audio.free_urls(o["id"]) if o.get("free") else Audio.paid_urls(o["id"])
+    out["details"] = details_of(o["id"], user)
+    out["audio"] = audio_of(o["id"], user)
     if user is not None:
+        m = Team.membership(user)
+        if m is not None:
+            boss = app_tables.team_members.get(team=m["team"], role="manager")
+            out["team"] = {"name": m["team"]["name"], "manager": boss["name"] if boss else "", "me": m["role"] == "manager",
+                           "keep": Team.KEEP_DAYS}
         n = app_tables.notes.get(user=user, oid=o["id"])
         out["note"] = n["text"] if n else ""
         p = app_tables.practice.get(user=user, oid=o["id"])
@@ -127,7 +146,8 @@ def admin_pack():
     return {"total": len(P.ITEMS), "free_ids": FREE_IDS, "imported": len(app_tables.pack_items.search()),
             "paid": len(P.ITEMS) - len(FREE_IDS), "audio": Audio.status(), "audio_base": Audio.public_base(),
             "open": bool(C.get_setting("pack_open")), "version": P.VERSION, "ratings": ratings,
-            "waitlist": len(rows),
+            "waitlist": len(rows), "week": Extras.admin_week(), "teams": TeamSales.admin_teams(),
+            "french": len([o for o in Extras.french_items() if not o.get("free")]),
             "waitlist_recent": [{"email": r["email"], "when": C.iso(r["created"])}
                                 for r in sorted(rows, key=lambda r: r["created"], reverse=True)[:20]]}
 
@@ -175,6 +195,8 @@ def admin_pack_import(media):
         return C.fail("That file isn't valid JSON.")
     if not isinstance(data, dict) or not isinstance(data.get("items"), list):
         return C.fail("That isn't a pack file (it needs an \"items\" list).")
+    if data.get("kind") == "french":   # french-pack.json: its own table, so neither import can wipe the other
+        return Extras.import_french(data["items"])
     return import_items(data["items"])
 
 

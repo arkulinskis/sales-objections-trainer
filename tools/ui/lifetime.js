@@ -22,10 +22,16 @@
     await sleep(300);
     const inputs = () => $$('.au-card input[type=text], .au-card input[type=email], .au-card input[type=password]').filter((i) => i.offsetParent);
     const pw = 'Hb-local-admin-Kq7-2026';
-    type(inputs()[0], 'admin@example.com'); type(inputs()[1], pw);
-    $$('.anvil-role-btn-block button').find((b) => /Sign in/.test(b.textContent)).click();
-    await sleep(3000);
-    if (location.hash.indexOf('#auth') === 0 || location.hash === '') {  // no account yet in this local database: create it
+    // the local admin may already exist, made by the app's own smoke test with its own password: try those first
+    const tries = [pw, 'Local-smoke-Admin-7Qx-' + location.port];
+    const onAuth = () => location.hash.indexOf('#auth') === 0 || location.hash === '';
+    for (const p of tries) {
+      if (!onAuth()) break;
+      type(inputs()[0], 'admin@example.com'); type(inputs()[1], p);
+      $$('.anvil-role-btn-block button').find((b) => /Sign in/.test(b.textContent)).click();
+      await sleep(3000);
+    }
+    if (onAuth()) {  // no account yet in this local database: create it
       $$('.ui-seg button').find((b) => /Create account/.test(b.textContent)).click();
       await sleep(500);
       const i = inputs(); type(i[0], 'Local Admin'); type(i[1], 'admin@example.com'); type(i[2], pw);

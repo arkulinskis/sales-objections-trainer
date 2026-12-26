@@ -295,6 +295,264 @@ db_schema:
     indexes: []
     server: full
     title: Full pack waitlist
+  pack_extra:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: oid
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: lang
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      name: teaser
+      type: simpleObject
+    - admin_ui: {order: 3, width: 200}
+      name: details
+      type: simpleObject
+    - admin_ui: {order: 4, width: 200}
+      name: clip
+      type: bool
+    - admin_ui: {order: 5, width: 200}
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: Extra packs (French)
+  ramp_weeks:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: team
+      target: teams
+      type: link_single
+    - admin_ui: {order: 1, width: 200}
+      name: member
+      target: team_members
+      type: link_single
+    - admin_ui: {order: 2, width: 200}
+      name: week
+      type: number
+    - admin_ui: {order: 3, width: 200}
+      name: status
+      type: string
+    - admin_ui: {order: 4, width: 200}
+      name: snapshot
+      type: simpleObject
+    - admin_ui: {order: 5, width: 200}
+      name: rep_note
+      type: string
+    - admin_ui: {order: 6, width: 200}
+      name: manager_note
+      type: string
+    - admin_ui: {order: 7, width: 200}
+      name: signed_by
+      type: string
+    - admin_ui: {order: 8, width: 200}
+      name: asked_at
+      type: datetime
+    - admin_ui: {order: 9, width: 200}
+      name: signed_at
+      type: datetime
+    indexes: []
+    server: full
+    title: Ramp plan sign-offs
+  take_comments:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: take
+      target: team_takes
+      type: link_single
+    - admin_ui: {order: 1, width: 200}
+      name: user
+      target: users
+      type: link_single
+    - admin_ui: {order: 2, width: 200}
+      name: name
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      name: at
+      type: number
+    - admin_ui: {order: 4, width: 200}
+      name: text
+      type: string
+    - admin_ui: {order: 5, width: 200}
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Comments on sent recordings
+  take_votes:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: take
+      target: team_takes
+      type: link_single
+    - admin_ui: {order: 1, width: 200}
+      name: user
+      target: users
+      type: link_single
+    - admin_ui: {order: 2, width: 200}
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Votes on the best answers shelf
+  team_items:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: team
+      target: teams
+      type: link_single
+    - admin_ui: {order: 1, width: 200}
+      name: oid
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      name: data
+      type: simpleObject
+    - admin_ui: {order: 3, width: 200}
+      name: clip
+      type: media
+    - admin_ui: {order: 4, width: 200}
+      name: by
+      target: users
+      type: link_single
+    - admin_ui: {order: 5, width: 200}
+      name: created
+      type: datetime
+    - admin_ui: {order: 6, width: 200}
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: A team's own objections
+  team_members:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: team
+      target: teams
+      type: link_single
+    - admin_ui: {order: 1, width: 200}
+      name: user
+      target: users
+      type: link_single
+    - admin_ui: {order: 2, width: 200}
+      name: name
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      name: role
+      type: string
+    - admin_ui: {order: 4, width: 200}
+      name: joined
+      type: datetime
+    - admin_ui: {order: 5, width: 200}
+      name: ramp_start
+      type: datetime
+    indexes: []
+    server: full
+    title: Team members
+  team_orders:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: user
+      target: users
+      type: link_single
+    - admin_ui: {order: 1, width: 200}
+      name: session
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      name: seats
+      type: number
+    - admin_ui: {order: 3, width: 200}
+      name: price
+      type: number
+    - admin_ui: {order: 4, width: 200}
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Team pack orders
+  team_takes:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: team
+      target: teams
+      type: link_single
+    - admin_ui: {order: 1, width: 200}
+      name: member
+      target: team_members
+      type: link_single
+    - admin_ui: {order: 2, width: 200}
+      name: user
+      target: users
+      type: link_single
+    - admin_ui: {order: 3, width: 200}
+      name: oid
+      type: string
+    - admin_ui: {order: 4, width: 200}
+      name: clip
+      type: media
+    - admin_ui: {order: 5, width: 200}
+      name: seconds
+      type: number
+    - admin_ui: {order: 6, width: 200}
+      name: measures
+      type: simpleObject
+    - admin_ui: {order: 7, width: 200}
+      name: message
+      type: string
+    - admin_ui: {order: 8, width: 200}
+      name: created
+      type: datetime
+    - admin_ui: {order: 9, width: 200}
+      name: expires
+      type: datetime
+    - admin_ui: {order: 10, width: 200}
+      name: shelf
+      type: string
+    - admin_ui: {order: 11, width: 200}
+      name: shelf_at
+      type: datetime
+    - admin_ui: {order: 12, width: 200}
+      name: heard_at
+      type: datetime
+    - admin_ui: {order: 13, width: 200}
+      name: rep_seen
+      type: datetime
+    indexes: []
+    server: full
+    title: Recordings sent to a manager
+  teams:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: name
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: owner
+      target: users
+      type: link_single
+    - admin_ui: {order: 2, width: 200}
+      name: code
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      name: licence
+      type: string
+    - admin_ui: {order: 4, width: 200}
+      name: seats
+      type: number
+    - admin_ui: {order: 5, width: 200}
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Teams
 metadata: {description: '1,000 voiced B2B sales objections with model answers. Hear the buyer, record your answer, hear what works for that medium.', logo_img: 'asset:icon-512.png', title: 'Sales Objections Trainer: B2B objection practice'}
 name: Sales Objections Trainer
 native_deps:
@@ -355,6 +613,8 @@ native_deps:
 
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="zp7q4xj" data-button="false" data-label="Submit feedback" async></script>
+    <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
+    <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=9f44059932">
     <link rel="stylesheet" href="_/theme/app.css?v=23a694051d">
     <script src="_/theme/sot-audio.js?v=688aa8bb19"></script>

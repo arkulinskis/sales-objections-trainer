@@ -4,19 +4,20 @@ Spaced repetition (Leitner boxes 1-5): after hearing the model answer you rate y
   nailed -> one box up (max 5), due after BOX_DAYS of the new box
   close  -> same box (at least 1), due after half that time
   missed -> box 1, due again in 10 minutes (it comes back in the same session)
-Recordings never reach the server: they stay in the browser (IndexedDB, sot-audio.js).
+Recordings stay in the browser (IndexedDB, sot-audio.js). The one exception is a take somebody sends to their team's
+manager on purpose (Team.take_send); nothing here ever sees it.
 """
 import datetime as dt
 
 import anvil.server
 from anvil.tables import app_tables
 
-from . import Pack
+from . import Pack, Team
 from . import common as C
 
 BOX_DAYS = {1: 1, 2: 3, 3: 7, 4: 16, 5: 35}
 RATINGS = ("nailed", "close", "missed")
-MODES = ("drill", "run", "review")
+MODES = ("drill", "run", "review", "chain", "warmup")
 
 
 def _aware(v):
@@ -40,6 +41,22 @@ def schedule(box, rating, when):
         nb = max(1, box)
         return nb, when + dt.timedelta(hours=BOX_DAYS[nb] * 12)
     return 1, when + dt.timedelta(minutes=10)
+
+
+def _visible(rows, user):
+    """Leave out rows about extras this person can't open any more (a team they left, a French one taken away).
+    The rows themselves stay."""
+    extra: dict = {}
+    out = []
+    for r in rows:
+        oid = r["oid"]
+        if oid not in Pack.BY_ID:
+            if oid not in extra:
+                extra[oid] = Pack.may_hear(user, oid)
+            if not extra[oid]:
+                continue
+        out.append(r)
+    return out
 
 
 @anvil.server.callable(require_user=True)
@@ -69,7 +86,7 @@ def practice_rate(oid, rating, seconds=0, mode="drill"):
 def note_save(oid, text):
     user = C.require_user()
     oid = C.text(oid, 12)
-    if oid not in Pack.BY_ID:
+    if Pack.find(oid, user) is None:
         return C.fail("That objection doesn't exist.")
     if not Pack.may_hear(user, oid):
         return C.fail("Notes are for objections you can practise.")
@@ -90,7 +107,7 @@ def note_save(oid, text):
 def star_toggle(oid):
     user = C.require_user()
     oid = C.text(oid, 12)
-    if oid not in Pack.BY_ID:
+    if Pack.find(oid, user) is None:
         return C.fail("That objection doesn't exist.")
     p = _state(user, oid, create=True)
     p["starred"] = not p["starred"]
@@ -112,7 +129,7 @@ def streak(dates, today):
 def get_today():
     user = C.require_user()
     now = C.now()
-    rows = list(app_tables.practice.search(user=user))
+    rows = _visible(app_tables.practice.search(user=user), user)
     tried = [p for p in rows if (p["reps"] or 0) > 0]
     due = sorted([p for p in tried if p["due"] is not None and _aware(p["due"]) <= now], key=lambda p: p["due"])
     attempts = list(app_tables.attempts.search(user=user))
@@ -130,11 +147,11 @@ def get_today():
     seen = set(p["oid"] for p in tried)
     has = Pack.has_pack(user)
     fresh = [o["id"] for o in Pack.P.ITEMS if o["id"] not in seen and (has or o.get("free"))][:200]
-    notes = sorted(app_tables.notes.search(user=user), key=lambda n: n["updated"], reverse=True)
+    notes = sorted(_visible(app_tables.notes.search(user=user), user), key=lambda n: n["updated"], reverse=True)
     return {"due": [p["oid"] for p in due][:100], "due_count": len(due), "tried": len(tried),
             "mastered": len([p for p in tried if (p["box"] or 0) >= 4]), "attempts": len(attempts),
             "week": len(week), "streak": streak(dates, now.date()), "cats": cats, "fresh": fresh,
-            "has_pack": has, "notes": len(notes),
+            "has_pack": has, "notes": len(notes), "team": Team.badge(user),
             "minutes": int(sum((a["seconds"] or 0) for a in attempts) / 60),
             "recent_notes": [{"oid": n["oid"], "text": n["text"][:160], "updated": C.iso(n["updated"])}
                              for n in notes[:3]]}
@@ -144,12 +161,12 @@ def get_today():
 def get_review():
     user = C.require_user()
     now = C.now()
-    rows = list(app_tables.practice.search(user=user))
+    rows = _visible(app_tables.practice.search(user=user), user)
     due = sorted([p for p in rows if (p["reps"] or 0) > 0 and p["due"] is not None and _aware(p["due"]) <= now],
                  key=lambda p: p["due"])
     soon = sorted([p for p in rows if (p["reps"] or 0) > 0 and p["due"] is not None and _aware(p["due"]) > now],
                   key=lambda p: p["due"])
-    notes = sorted(app_tables.notes.search(user=user), key=lambda n: n["updated"], reverse=True)
+    notes = sorted(_visible(app_tables.notes.search(user=user), user), key=lambda n: n["updated"], reverse=True)
     return {"due": [{"oid": p["oid"], "box": p["box"] or 0, "last": p["last_rating"] or ""} for p in due],
             "soon": [{"oid": p["oid"], "box": p["box"] or 0, "due": C.iso(p["due"])} for p in soon[:50]],
             "starred": [p["oid"] for p in rows if p["starred"]],
@@ -165,12 +182,12 @@ def notes_export():
     out = ["# My objection notes", "", "Sales Objections Trainer, exported %s" % C.now().strftime("%d %b %Y"), ""]
     rows = sorted(app_tables.notes.search(user=user), key=lambda n: n["oid"])
     for n in rows:
-        o = Pack.BY_ID.get(n["oid"])
+        o = Pack.find(n["oid"], user)
         if not o:
             continue
         out += ["## %s: \"%s\"" % (o["id"], o["objection"]), "", "*%s*" % o["situation"], "", "**My note:** " + n["text"], ""]
-        if has or o.get("free"):
-            d = Pack.details_of(o["id"])
+        if has or o.get("free") or o.get("team"):
+            d = Pack.details_of(o["id"], user)
             if d:
                 out += ["**Model answer:** " + (d.get("response") or ""), ""]
     if not rows:
