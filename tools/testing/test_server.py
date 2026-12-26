@@ -368,6 +368,7 @@ assert len(tt) == 1 and tt[0]["name"] == "Rita" and tt[0]["heard"] is False and 
 assert anvil.server.call("take_clip", tk).get_bytes() == WEBM
 o_ = ok(call("take_open", tk))["take"]
 assert o_["measures"]["wait"] == 1.4 and o_["message"] == "Too fast?"
+__import__("time").sleep(.05)   # Windows clocks tick every 16 ms: a comment must be later than the sending
 c1 = ok(call("take_comment", tk, 7.25, "Stop here and ask."))["take"]["comments"][0]
 assert c1["at"] == 7.2 and c1["name"] == "Bea"
 assert ok(call("take_comment", tk, 9999, "End"))["take"]["comments"][-1]["at"] == 21.4, "a comment can't sit past the end"
