@@ -618,6 +618,8 @@ native_deps:
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="zp7q4xj" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
     <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
+    <link rel="stylesheet" href="_/theme/yv-voice.css?v=11fa3ee836">
+    <script defer src="_/theme/yv-player.js?v=4f228fd0b4"></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=9f44059932">
     <link rel="stylesheet" href="_/theme/app.css?v=23a694051d">
     <link rel="stylesheet" href="_/theme/so.css?v=d9adcb75d0">
