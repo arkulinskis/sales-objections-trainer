@@ -8,7 +8,7 @@ PRICE = 49
 APP_NAME = "Sales Objections Trainer: the full pack"
 FREE = ["10 objections with model answers and voice clips", "Recording, the pause meter, notes, review boxes and hands-free runs",
         "Chains, warm-ups and the objection of the week", "A team of three: you and two reps", "The research playbook"]
-PAID = ["43 recordings: the course read aloud, 46 minutes",
+PAID = ["90 recordings: the course read aloud, 79 minutes",
         "All 1,000 objections for software, SaaS and services deals", "Every model answer with why it works",
         "2,000 voice clips: every buyer line and every answer", "The Québec French library, as it is added to the app",
         "Every future update to the pack"]
